@@ -112,7 +112,7 @@
       <sc-if value="{{hasKindBadges}}" hint-placeholder-val="{{true}}">
         <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
           <sc-for list="{{kindBadges}}" as="kb" hint-placeholder-count="2">
-            <span style="{{kb.style}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{kb.icon}}"></path></svg>{{kb.label}}</span>
+            <span style="{{kb.style}}">{{kb.label}}</span>
           </sc-for>
         </div>
       </sc-if>
@@ -412,45 +412,81 @@
 
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
-        <div class="sec-title">Jogando agora</div>
-        <sc-if value="{{canEditGames}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{openPlaying}}" style="padding: 0; border: none; background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; color: {{accentText}};">Editar</button></sc-if>
+        <div class="sec-title">Estante digital</div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="font-size: 12px; font-weight: 600; color: var(--t-muted,#A1A1AA);">{{libD.countLabel}}</div>
+          <sc-if value="{{canEditGames}}" hint-placeholder-val="{{true}}">
+            <button class="hit" type="button" onClick="{{openReviewNew}}" style="position: relative; height: 30px; padding: 0 11px 0 9px; border-radius: 10px; border: 1px solid rgba(var(--t-ink,255,255,255),0.16); background: transparent; color: var(--t-text,#ECEDEE); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar</button>
+          </sc-if>
+        </div>
       </div>
-      <sc-if value="{{playEmpty}}" hint-placeholder-val="{{false}}"><div style="font-size: 13px; color: var(--t-muted2,#8E8E99);">Nada em andamento por enquanto.</div></sc-if>
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <sc-for list="{{data.digital.playing}}" as="g" hint-placeholder-count="2">
-          <div style="display: flex; gap: 12px; align-items: center; background: var(--t-card,#18181B); border-radius: 14px; padding: 12px; box-shadow: inset 0px 0px 1px 0px rgba(var(--t-ink,255,255,255),0.15);">
-            <div style="width: 48px; height: 64px; flex-shrink: 0; border-radius: 8px; background-color: {{g.bg}}; background-image: {{g.img}}; background-size: cover; background-position: center;"></div>
-            <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 7px; min-width: 0;">
-              <div style="display: flex; flex-direction: column; gap: 2px;">
-                <div style="font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{g.title}}</div>
-                <div style="font-size: 12px; color: var(--t-muted,#A1A1AA);">{{g.meta}}</div>
-              </div>
-              <div style="display: flex; align-items: center; gap: 10px;">
-                <div style="flex-grow: 1; height: 6px; border-radius: 999px; background: var(--t-line,#3F3F46); overflow: hidden;">
-                  <div style="height: 6px; border-radius: 999px; width: {{g.pct}}; background: {{accent}};"></div>
+      <div style="display: flex; gap: 8px;">
+        <div style="position: relative; flex: 1; min-width: 0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--t-faint,#71717A)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 13px; top: 50%; transform: translateY(-50%);"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input class="ed-field" aria-label="Buscar na estante digital" placeholder="Buscar por nome do jogo" value="{{libD.q}}" onInput="{{libD.onQ}}" style="height: 44px; padding: 0 12px 0 38px; font-size: 13.5px;">
+        </div>
+        <button class="hit" type="button" aria-label="Ordenar estante" aria-expanded="{{libD.sortExpanded}}" onClick="{{libD.toggleSort}}" style="{{libD.sortStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"></path></svg></button>
+        <button class="hit" type="button" aria-label="{{libD.viewAria}}" onClick="{{libD.toggleView}}" style="position: relative; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 1px solid rgba(var(--t-ink,255,255,255),0.1); background: var(--t-card,#18181B); color: var(--t-sec,#D4D4D8); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+          <sc-if value="{{libD.isList}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></sc-if>
+          <sc-if value="{{libD.isGrid}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg></sc-if>
+        </button>
+      </div>
+      <div class="no-sb" style="display: flex; gap: 8px; align-items: center; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px;">
+        <sc-for list="{{libD.filters}}" as="f" hint-placeholder-count="3">
+          <sc-if value="{{f.isToggle}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{f.toggle}}" aria-pressed="{{f.pressed}}" style="{{f.style}}">{{f.label}}<span style="font-size: 11px; font-weight: 600; opacity: 0.7;">{{f.count}}</span></button></sc-if><sc-if value="{{f.isMenu}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="{{f.style}}"><span style="display: inline-flex;">{{f.iconSort}}</span>{{f.label}}<sc-if value="{{f.hasCount}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 600; opacity: 0.7;">{{f.count}}</span></sc-if><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if>
+        </sc-for>
+      </div>
+      <sc-if value="{{libD.menuOpen}}" hint-placeholder-val="{{false}}">
+        <div role="menu" aria-label="{{libD.menuTitle}}" style="margin-top: -4px; background: var(--t-card,#18181B); border-radius: 14px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.18), inset 0 0 0 1px rgba(var(--t-ink,255,255,255),0.08); display: flex; flex-direction: column;">
+          <sc-for list="{{libD.menuItems}}" as="mi" hint-placeholder-count="5">
+            <button type="button" role="menuitemradio" aria-checked="{{mi.checked}}" onClick="{{mi.pick}}" style="{{mi.style}}">
+              <sc-if value="{{mi.hasIcon}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{mi.iconColor}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{mi.icon}}"></path></svg></sc-if>
+              <span style="flex: 1; text-align: left;">{{mi.label}}</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--t-muted,#A1A1AA);">{{mi.count}}</span>
+              <span style="width: 18px; display: flex; justify-content: flex-end; color: {{accent}};"><sc-if value="{{mi.on}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{libD.empty}}" hint-placeholder-val="{{false}}"><div style="padding: 14px 0; font-size: 13px; color: var(--t-muted2,#8E8E99);">{{libD.emptyText}}</div></sc-if>
+      <sc-if value="{{libD.isList}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{libD.items}}" as="g" hint-placeholder-count="4">
+            <div style="display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(var(--t-ink,255,255,255),0.08);">
+              <button type="button" onClick="{{g.open}}" aria-label="Abrir página de {{g.title}}" style="flex: none; width: 46px; height: 62px; padding: 0; border: none; cursor: pointer; border-radius: 7px; background-color: {{g.bg}}; background-image: {{g.img}}; background-size: cover; background-position: center; box-shadow: inset 0px 0px 0px 1px rgba(var(--t-ink,255,255,255),0.08);"></button>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px;">
+                <div style="display: flex; align-items: flex-start; gap: 6px;">
+                  <div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px;">
+                    <span style="font-size: 14.5px; font-weight: 700; line-height: 1.25; margin-right: 2px;">{{g.title}}</span>
+                    <span style="{{g.pillStyle}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="{{g.color}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.icon}}"></path></svg>{{g.statusLabel}}</span>
+                    <sc-if value="{{g.hasReview}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 6px; background: rgba(var(--t-ink,255,255,255),0.07); font-size: 10.5px; font-weight: 700; color: var(--t-sec,#D4D4D8);"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Resenha</span></sc-if>
+                  </div>
+                  <sc-if value="{{canEditGames}}" hint-placeholder-val="{{true}}">
+                    <button class="hit" type="button" onClick="{{g.edit}}" aria-label="Editar {{g.title}} na estante" style="position: relative; flex: none; width: 30px; height: 26px; margin-top: -2px; padding: 0; border: none; border-radius: 8px; background: transparent; color: var(--t-muted,#A1A1AA); cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+                  </sc-if>
                 </div>
-                <div style="font-size: 11.5px; font-weight: 600; color: var(--t-muted,#A1A1AA);">{{g.pct}}</div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 12px; color: var(--t-muted,#A1A1AA);">
+                  <sc-if value="{{g.hasPlat}}" hint-placeholder-val="{{true}}"><span style="height: 18px; padding: 0 6px; border-radius: 5px; display: inline-flex; align-items: center; background: rgba(var(--t-ink,255,255,255),0.07); font-size: 10.5px; font-weight: 700; color: var(--t-sec,#D4D4D8);">{{g.platText}}</span></sc-if>
+                  <sc-if value="{{g.hasRating}}" hint-placeholder-val="{{true}}"><span role="img" aria-label="{{g.ratingAria}}" style="display: inline-flex; gap: 1px;"><sc-for list="{{g.stars}}" as="st" hint-placeholder-count="5"><svg width="11" height="11" viewBox="0 0 24 24" fill="{{st.fill}}" stroke="{{st.stroke}}" stroke-width="2" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2Z"></path></svg></sc-for></span></sc-if>
+                  <sc-if value="{{g.hasTime}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{g.time}}</span></sc-if>
+                  <sc-if value="{{g.hasDate}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>{{g.date}}</span></sc-if>
+                </div>
               </div>
             </div>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-
-    <div style="display: flex; flex-direction: column; gap: 12px;">
-      <div class="sec-title">Estante digital</div>
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
-        <sc-for list="{{data.digital.shelf}}" as="g" hint-placeholder-count="6">
-          <div style="display: flex; flex-direction: column; gap: 6px;">
-            <div style="aspect-ratio: 3 / 4; border-radius: 8px; background-color: {{g.bg}}; background-image: {{g.img}}; background-size: cover; background-position: center; box-shadow: inset 0px 0px 0px 1px rgba(var(--t-ink,255,255,255),0.08);"></div>
-            <div style="font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{g.title}}</div>
-            <div style="display: flex; align-items: center; gap: 4px;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="{{accent}}"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2Z"></path></svg>
-              <span style="font-size: 11px; font-weight: 600; color: var(--t-muted,#A1A1AA);">{{g.rating}}</span>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{libD.isGrid}}" hint-placeholder-val="{{false}}">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+          <sc-for list="{{libD.items}}" as="g" hint-placeholder-count="6">
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+              <button type="button" onClick="{{g.gridTap}}" aria-label="{{g.gridAria}}" style="display: block; width: 100%; padding: 0; border: none; cursor: pointer; aspect-ratio: 3 / 4; border-radius: 8px; background-color: {{g.bg}}; background-image: {{g.img}}; background-size: cover; background-position: center; box-shadow: inset 0px 0px 0px 1px rgba(var(--t-ink,255,255,255),0.08);"></button>
+              <div style="font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{g.title}}</div>
+              <span style="{{g.pillStyle}}; align-self: flex-start;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="{{g.color}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.icon}}"></path></svg>{{g.statusLabel}}</span>
             </div>
-          </div>
-        </sc-for>
-      </div>
+          </sc-for>
+        </div>
+      </sc-if>
     </div>
 
   </div>
@@ -482,19 +518,83 @@
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 12px;">
-      <div class="sec-title">Estante física</div>
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
-        <sc-for list="{{data.analog.shelf}}" as="g" hint-placeholder-count="6">
-          <div style="display: flex; flex-direction: column; gap: 6px;">
-            <div style="aspect-ratio: 1 / 1; border-radius: 8px; background-color: {{g.bg}}; background-image: {{g.img}}; background-size: cover; background-position: center; box-shadow: inset 0px 0px 0px 5px rgba(0,0,0,0.28), inset 0px 0px 0px 6px rgba(var(--t-ink,255,255,255),0.09);"></div>
-            <div style="font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{g.title}}</div>
-            <div style="display: flex; align-items: center; gap: 4px;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="{{accent}}"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2Z"></path></svg>
-              <span style="font-size: 11px; font-weight: 600; color: var(--t-muted,#A1A1AA);">{{g.rating}}</span>
-            </div>
-          </div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <div class="sec-title">Estante física</div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="font-size: 12px; font-weight: 600; color: var(--t-muted,#A1A1AA);">{{libA.countLabel}}</div>
+          <sc-if value="{{canEditGames}}" hint-placeholder-val="{{true}}">
+            <button class="hit" type="button" onClick="{{openReviewNew}}" style="position: relative; height: 30px; padding: 0 11px 0 9px; border-radius: 10px; border: 1px solid rgba(var(--t-ink,255,255,255),0.16); background: transparent; color: var(--t-text,#ECEDEE); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar</button>
+          </sc-if>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <div style="position: relative; flex: 1; min-width: 0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--t-faint,#71717A)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 13px; top: 50%; transform: translateY(-50%);"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input class="ed-field" aria-label="Buscar na estante física" placeholder="Buscar por nome do jogo" value="{{libA.q}}" onInput="{{libA.onQ}}" style="height: 44px; padding: 0 12px 0 38px; font-size: 13.5px;">
+        </div>
+        <button class="hit" type="button" aria-label="Ordenar estante" aria-expanded="{{libA.sortExpanded}}" onClick="{{libA.toggleSort}}" style="{{libA.sortStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"></path></svg></button>
+        <button class="hit" type="button" aria-label="{{libA.viewAria}}" onClick="{{libA.toggleView}}" style="position: relative; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 1px solid rgba(var(--t-ink,255,255,255),0.1); background: var(--t-card,#18181B); color: var(--t-sec,#D4D4D8); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+          <sc-if value="{{libA.isList}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></sc-if>
+          <sc-if value="{{libA.isGrid}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg></sc-if>
+        </button>
+      </div>
+      <div class="no-sb" style="display: flex; gap: 8px; align-items: center; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px;">
+        <sc-for list="{{libA.filters}}" as="f" hint-placeholder-count="3">
+          <sc-if value="{{f.isToggle}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{f.toggle}}" aria-pressed="{{f.pressed}}" style="{{f.style}}">{{f.label}}<span style="font-size: 11px; font-weight: 600; opacity: 0.7;">{{f.count}}</span></button></sc-if><sc-if value="{{f.isMenu}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="{{f.style}}"><span style="display: inline-flex;">{{f.iconSort}}</span>{{f.label}}<sc-if value="{{f.hasCount}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 600; opacity: 0.7;">{{f.count}}</span></sc-if><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if>
         </sc-for>
       </div>
+      <sc-if value="{{libA.menuOpen}}" hint-placeholder-val="{{false}}">
+        <div role="menu" aria-label="{{libA.menuTitle}}" style="margin-top: -4px; background: var(--t-card,#18181B); border-radius: 14px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.18), inset 0 0 0 1px rgba(var(--t-ink,255,255,255),0.08); display: flex; flex-direction: column;">
+          <sc-for list="{{libA.menuItems}}" as="mi" hint-placeholder-count="5">
+            <button type="button" role="menuitemradio" aria-checked="{{mi.checked}}" onClick="{{mi.pick}}" style="{{mi.style}}">
+              <sc-if value="{{mi.hasIcon}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{mi.iconColor}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{mi.icon}}"></path></svg></sc-if>
+              <span style="flex: 1; text-align: left;">{{mi.label}}</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--t-muted,#A1A1AA);">{{mi.count}}</span>
+              <span style="width: 18px; display: flex; justify-content: flex-end; color: {{accent}};"><sc-if value="{{mi.on}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{libA.empty}}" hint-placeholder-val="{{false}}"><div style="padding: 14px 0; font-size: 13px; color: var(--t-muted2,#8E8E99);">{{libA.emptyText}}</div></sc-if>
+      <sc-if value="{{libA.isList}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{libA.items}}" as="g" hint-placeholder-count="4">
+            <div style="display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(var(--t-ink,255,255,255),0.08);">
+              <button type="button" onClick="{{g.open}}" aria-label="Abrir página de {{g.title}}" style="flex: none; width: 52px; height: 52px; padding: 0; border: none; cursor: pointer; border-radius: 7px; background-color: {{g.bg}}; background-image: {{g.img}}; background-size: cover; background-position: center; box-shadow: inset 0px 0px 0px 4px rgba(0,0,0,0.28), inset 0px 0px 0px 5px rgba(var(--t-ink,255,255,255),0.09);"></button>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px;">
+                <div style="display: flex; align-items: flex-start; gap: 6px;">
+                  <div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px;">
+                    <span style="font-size: 14.5px; font-weight: 700; line-height: 1.25; margin-right: 2px;">{{g.title}}</span>
+                    <span style="{{g.pillStyle}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="{{g.color}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.icon}}"></path></svg>{{g.statusLabel}}</span>
+                    <sc-if value="{{g.hasReview}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 6px; background: rgba(var(--t-ink,255,255,255),0.07); font-size: 10.5px; font-weight: 700; color: var(--t-sec,#D4D4D8);"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Resenha</span></sc-if>
+                  </div>
+                  <sc-if value="{{canEditGames}}" hint-placeholder-val="{{true}}">
+                    <button class="hit" type="button" onClick="{{g.edit}}" aria-label="Editar {{g.title}} na estante" style="position: relative; flex: none; width: 30px; height: 26px; margin-top: -2px; padding: 0; border: none; border-radius: 8px; background: transparent; color: var(--t-muted,#A1A1AA); cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+                  </sc-if>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 12px; color: var(--t-muted,#A1A1AA);">
+                  <sc-if value="{{g.hasPlat}}" hint-placeholder-val="{{true}}"><span style="height: 18px; padding: 0 6px; border-radius: 5px; display: inline-flex; align-items: center; background: rgba(var(--t-ink,255,255,255),0.07); font-size: 10.5px; font-weight: 700; color: var(--t-sec,#D4D4D8);">{{g.platText}}</span></sc-if>
+                  <sc-if value="{{g.hasRating}}" hint-placeholder-val="{{true}}"><span role="img" aria-label="{{g.ratingAria}}" style="display: inline-flex; gap: 1px;"><sc-for list="{{g.stars}}" as="st" hint-placeholder-count="5"><svg width="11" height="11" viewBox="0 0 24 24" fill="{{st.fill}}" stroke="{{st.stroke}}" stroke-width="2" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2Z"></path></svg></sc-for></span></sc-if>
+                  <sc-if value="{{g.hasSecond}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 8h.01M16 16h.01M12 12h.01"></path></svg>{{g.second}}</span></sc-if>
+                  <sc-if value="{{g.hasTime}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{g.time}}</span></sc-if>
+                  <sc-if value="{{g.hasDate}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>{{g.date}}</span></sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{libA.isGrid}}" hint-placeholder-val="{{false}}">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+          <sc-for list="{{libA.items}}" as="g" hint-placeholder-count="6">
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+              <button type="button" onClick="{{g.gridTap}}" aria-label="{{g.gridAria}}" style="display: block; width: 100%; padding: 0; border: none; cursor: pointer; aspect-ratio: 1 / 1; border-radius: 8px; background-color: {{g.bg}}; background-image: {{g.img}}; background-size: cover; background-position: center; box-shadow: inset 0px 0px 0px 4px rgba(0,0,0,0.28), inset 0px 0px 0px 5px rgba(var(--t-ink,255,255,255),0.09);"></button>
+              <div style="font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{g.title}}</div>
+              <span style="{{g.pillStyle}}; align-self: flex-start;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="{{g.color}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.icon}}"></path></svg>{{g.statusLabel}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 12px;">
@@ -641,7 +741,7 @@
               <button type="button" onClick="{{it.open}}" style="width: 100%; padding: 9px 0; border: none; border-bottom: 1px solid rgba(var(--t-ink,255,255,255),0.05); background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px;">
                 <div style="width: 30px; height: 40px; flex-shrink: 0; border-radius: 6px; background-color: {{it.bg}}; background-image: {{it.img}}; background-size: cover; background-position: center;"></div>
                 <div style="flex: 1; min-width: 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{it.title}}</div>
-                <span style="height: 20px; padding: 0 8px; border-radius: 999px; background: var(--t-card3,#27272A); display: flex; align-items: center; font-size: 11px; font-weight: 600; color: var(--t-muted,#A1A1AA);">{{it.kind}}</span>
+                <span style="height: 20px; padding: 0 8px; border-radius: 999px; background: {{it.kindBg}}; display: flex; align-items: center; font-size: 11px; font-weight: 600; color: {{it.kindFg}};">{{it.kind}}</span>
               </button>
             </sc-for>
             <sc-if value="{{l.isEmpty}}" hint-placeholder-val="{{false}}">
@@ -992,6 +1092,19 @@
           </div>
         </sc-if>
       </div>
+      <sc-if value="{{rv.hasGame}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 22px;">
+      <div>
+        <span class="ed-label">Status</span>
+        <div role="radiogroup" aria-label="Status do jogo" style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <sc-for list="{{lb.statusOpts}}" as="o" hint-placeholder-count="5">
+            <button type="button" role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="{{o.style}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{o.iconColor}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg>{{o.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{lb.details}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; gap: 22px;">
       <div>
         <div class="ed-label">Sua nota</div>
         <div style="display: flex; align-items: center; gap: 10px;">
@@ -1006,6 +1119,44 @@
         </div>
       </div>
       <div>
+        <span class="ed-label">{{lb.platLabel}} <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></span>
+        <div role="radiogroup" aria-label="{{lb.platLabel}}" style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <sc-for list="{{lb.platOpts}}" as="p" hint-placeholder-count="5">
+            <button type="button" role="radio" aria-checked="{{p.checked}}" onClick="{{p.pick}}" style="{{p.style}}">{{p.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <span class="ed-label">Período jogado <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></span>
+        <div style="{{lb.dateWrap}}">
+          <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; color: var(--t-muted,#A1A1AA);">Início
+            <input id="pf-ini" type="date" class="ed-field" value="{{lb.start}}" max="{{lb.today}}" onChange="{{lb.onStart}}" style="height: 46px; padding: 0 10px; font-size: 13.5px; min-width: 0;">
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; color: var(--t-muted,#A1A1AA);">Conclusão
+            <input id="pf-fim" type="date" class="ed-field" value="{{lb.end}}" max="{{lb.today}}" onChange="{{lb.onEnd}}" style="height: 46px; padding: 0 10px; font-size: 13.5px; min-width: 0;">
+          </label>
+        </div>
+        <button type="button" role="checkbox" aria-checked="{{lb.noDateChecked}}" onClick="{{lb.toggleNoDate}}" style="margin-top: 10px; min-height: 36px; padding: 0; border: none; background: transparent; color: var(--t-sec,#D4D4D8); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 9px;"><span style="{{lb.noDateBox}}"><sc-if value="{{lb.noDate}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>Não lembro</button>
+      </div>
+      <div>
+        <span class="ed-label">Tempo de jogo <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></span>
+        <div style="{{lb.timeWrap}}">
+          <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; color: var(--t-muted,#A1A1AA);">Horas
+            <input type="text" inputmode="numeric" class="ed-field" placeholder="0" value="{{lb.h}}" onInput="{{lb.onH}}" style="height: 46px; padding: 0 12px; min-width: 0;">
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; color: var(--t-muted,#A1A1AA);">Minutos
+            <input type="text" inputmode="numeric" class="ed-field" placeholder="0" value="{{lb.m}}" onInput="{{lb.onM}}" style="height: 46px; padding: 0 12px; min-width: 0;">
+          </label>
+          <sc-if value="{{lb.isAnalog}}" hint-placeholder-val="{{false}}">
+            <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; color: var(--t-muted,#A1A1AA);">Partidas
+              <input type="text" inputmode="numeric" class="ed-field" placeholder="0" value="{{lb.plays}}" onInput="{{lb.onPlays}}" style="height: 46px; padding: 0 12px; min-width: 0;">
+            </label>
+          </sc-if>
+        </div>
+        <button type="button" role="checkbox" aria-checked="{{lb.noTimeChecked}}" onClick="{{lb.toggleNoTime}}" style="margin-top: 10px; min-height: 36px; padding: 0; border: none; background: transparent; color: var(--t-sec,#D4D4D8); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 9px;"><span style="{{lb.noTimeBox}}"><sc-if value="{{lb.noTime}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>Não lembro</button>
+      </div>
+
+      <div>
         <label for="ed-rv-text" class="ed-label" style="display: block;">O que achou? <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></label>
         <textarea id="ed-rv-text" class="ed-field" rows="4" placeholder="Conte como foi a experiência, sem spoilers." value="{{rv.text}}" onInput="{{rv.onText}}" style="resize: none; line-height: 1.5;"></textarea>
         <div style="text-align: right; font-size: 11.5px; color: var(--t-muted2,#8E8E99); margin-top: 6px;">{{rv.textCount}}/280</div>
@@ -1018,6 +1169,10 @@
           </sc-for>
         </div>
       </div>
+      </div>
+      </sc-if>
+      </div>
+      </sc-if>
       <sc-if value="{{rv.canDelete}}" hint-placeholder-val="{{false}}">
         <button type="button" onClick="{{rv.remove}}" style="align-self: flex-start; padding: 0; border: none; background: transparent; cursor: pointer; color: var(--t-red,#F31260); font-size: 13px; font-weight: 700;">Excluir avaliação</button>
       </sc-if>
@@ -1037,7 +1192,7 @@
           <button type="button" onClick="{{r.pick}}" style="width: 100%; padding: 8px 6px; border: none; border-radius: 10px; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px;">
             <div style="width: 36px; height: 48px; flex-shrink: 0; border-radius: 6px; background-color: {{r.bg}}; background-image: {{r.img}}; background-size: cover; background-position: center;"></div>
             <div style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.title}}</div>
-            <span style="height: 20px; padding: 0 8px; border-radius: 999px; background: var(--t-card3,#27272A); display: flex; align-items: center; font-size: 11px; font-weight: 600; color: var(--t-muted,#A1A1AA);">{{r.kind}}</span>
+            <span style="height: 20px; padding: 0 8px; border-radius: 999px; background: {{r.kindBg}}; display: flex; align-items: center; font-size: 11px; font-weight: 600; color: {{r.kindFg}};">{{r.kind}}</span>
           </button>
         </sc-for>
       </div>
@@ -1101,9 +1256,131 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"savePlatforms":{"editor":null},"platforms":{"editor":null},"accent":{"editor":"color","default":"#006FEE","options":["#006FEE","#9353D3","#17C964","#F5A524"],"section":"Tema"},"person":{"editor":null},"following":{"editor":null},"toggleFollow":{"editor":null},"showActions":{"editor":null},"back":{"editor":null},"message":{"editor":null},"rate":{"editor":null},"pass":{"editor":null},"like":{"editor":null},"navigate":{"editor":null},"openGame":{"editor":null},"openReview":{"editor":null},"avatarUri":{"editor":null},"handle":{"editor":null},"location":{"editor":null},"showLocation":{"editor":null},"saveLocation":{"editor":null},"openSettings":{"editor":null},"initialName":{"editor":null},"initialBio":{"editor":null},"saveProfile":{"editor":null},"avatars":{"editor":null},"openAvatar":{"editor":null},"openRoom":{"editor":null},"repEnabled":{"editor":null},"visitRoom":{"editor":null},"roomInfo":{"editor":null},"lists":{"editor":null},"createList":{"editor":null},"deleteList":{"editor":null},"myReviews":{"editor":null},"cfg":{"editor":null},"publishReview":{"editor":null},"deleteReview":{"editor":null},"saveCfg":{"editor":null},"$preview":{"width":390,"height":776}}'>
+<script type="text/x-dc" data-dc-script data-props='{"fresh":{"editor":null},"library":{"editor":null},"saveLibEntry":{"editor":null},"savePlatforms":{"editor":null},"platforms":{"editor":null},"accent":{"editor":"color","default":"#006FEE","options":["#006FEE","#9353D3","#17C964","#F5A524"],"section":"Tema"},"person":{"editor":null},"following":{"editor":null},"toggleFollow":{"editor":null},"showActions":{"editor":null},"back":{"editor":null},"message":{"editor":null},"rate":{"editor":null},"pass":{"editor":null},"like":{"editor":null},"navigate":{"editor":null},"openGame":{"editor":null},"openReview":{"editor":null},"avatarUri":{"editor":null},"handle":{"editor":null},"location":{"editor":null},"showLocation":{"editor":null},"saveLocation":{"editor":null},"openSettings":{"editor":null},"initialName":{"editor":null},"initialBio":{"editor":null},"saveProfile":{"editor":null},"avatars":{"editor":null},"openAvatar":{"editor":null},"openRoom":{"editor":null},"repEnabled":{"editor":null},"visitRoom":{"editor":null},"roomInfo":{"editor":null},"lists":{"editor":null},"createList":{"editor":null},"deleteList":{"editor":null},"myReviews":{"editor":null},"cfg":{"editor":null},"publishReview":{"editor":null},"deleteReview":{"editor":null},"saveCfg":{"editor":null},"$preview":{"width":390,"height":776}}'>
 class Component extends DCLogic {
+
+  // ---- campos da estante (status, plataforma, período, tempo) — compartilhado ----
+  isRpgTitle(t) { return ['Dungeons & Dragons', 'Tormenta20', 'Ordem Paranormal RPG', 'Chamado de Cthulhu', 'Vampiro: A Máscara', 'Pathfinder', "Baldur's Gate 3", 'Clair Obscur: Expedition 33', 'Elden Ring', 'Disco Elysium'].indexOf(t) >= 0; }
+  lbStatusDefs() {
+    return [
+      { k: 'jogando', label: 'Jogando', rgb: '0,111,238', icon: 'M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.98 3.59l-.9 7.2A3 3 0 0 0 4.78 19c.97 0 1.88-.48 2.44-1.27L8.5 16h7l1.28 1.73A3 3 0 0 0 19.22 19a3 3 0 0 0 2.98-3.21l-.9-7.2A4 4 0 0 0 17.32 5Z' },
+      { k: 'zerado', label: 'Zerado', rgb: '147,83,211', icon: 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7' },
+      { k: 'backlog', label: 'Backlog', rgb: '113,113,122', icon: 'm19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z' },
+      { k: 'abandonado', label: 'Abandonado', rgb: '243,18,96', icon: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM4.93 4.93l14.14 14.14' },
+      { k: 'desejo', label: 'Lista de Desejos', rgb: '245,165,36', icon: 'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z' }
+    ];
+  }
+  lbPlatDefs(mode) { return mode === 'analog' ? ['Presencial', 'Online'] : ['PC', 'PlayStation', 'Xbox', 'Nintendo Switch', 'Mobile']; }
+  lbInit(e) {
+    e = e || {};
+    return { status: e.status || null, plat: e.plat || '', start: e.start || '', end: e.end || '', noDate: !!e.noDate, h: e.h ? String(e.h) : '', m: e.m ? String(e.m) : '', noTime: !!e.noTime, plays: e.plays ? String(e.plays) : '' };
+  }
+  lbEntryFor(mode, title) {
+    const lib = this.props.library || {};
+    return lib[mode + '|' + title] || null;
+  }
+  lbDetails(d) { return !!d && d.status !== 'backlog' && d.status !== 'desejo'; }
+  lbVals(d, set, mode, accent) {
+    d = d || this.lbInit(null);
+    const digits = (v, n) => String(v || '').replace(/\D/g, '').slice(0, n);
+    const today = (() => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); })();
+    const chip = (on, rgb) => 'height: 40px; padding: 0 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--t-text,#ECEDEE); border: 1.5px solid ' + (on ? 'rgb(' + rgb + ')' : 'rgba(var(--t-ink,255,255,255),0.12)') + '; background: ' + (on ? 'rgba(' + rgb + ',0.14)' : 'transparent') + ';';
+    const box = (on) => 'flex: none; width: 22px; height: 22px; border-radius: 7px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background: ' + (on ? accent : 'transparent') + '; border: 2px solid ' + (on ? accent : 'var(--t-faint2,#52525B)') + ';';
+    return {
+      statusOpts: this.lbStatusDefs().map((o) => {
+        const on = d.status === o.k;
+        return { label: o.label, icon: o.icon, iconColor: 'rgb(' + o.rgb + ')', checked: on ? 'true' : 'false', style: chip(on, o.rgb), pick: () => set({ status: o.k }) };
+      }),
+      noStatus: !d.status,
+      details: this.lbDetails(d),
+      isAnalog: mode === 'analog',
+      platLabel: mode === 'analog' ? 'Onde jogou' : 'Plataforma jogada',
+      platOpts: this.lbPlatDefs(mode).map((p) => { const on = d.plat === p; return { label: p, checked: on ? 'true' : 'false', style: chip(on, '0,111,238'), pick: () => set({ plat: on ? '' : p }) }; }),
+      start: d.start, end: d.end, today: today,
+      onStart: (e) => set({ start: e.target.value }),
+      onEnd: (e) => set({ end: e.target.value }),
+      noDate: d.noDate, noDateChecked: d.noDate ? 'true' : 'false', noDateBox: box(d.noDate),
+      toggleNoDate: () => set({ noDate: !d.noDate }),
+      dateWrap: 'display: grid; grid-template-columns: 1fr 1fr; gap: 10px; opacity: ' + (d.noDate ? 0.4 : 1) + '; pointer-events: ' + (d.noDate ? 'none' : 'auto') + ';',
+      h: d.h, m: d.m,
+      onH: (e) => set({ h: digits(e.target.value, 4) }),
+      onM: (e) => { const v = digits(e.target.value, 2); set({ m: v === '' ? '' : String(Math.min(59, +v)) }); },
+      noTime: d.noTime, noTimeChecked: d.noTime ? 'true' : 'false', noTimeBox: box(d.noTime),
+      toggleNoTime: () => set({ noTime: !d.noTime }),
+      timeWrap: 'display: grid; grid-template-columns: ' + (mode === 'analog' ? '1fr 1fr 1fr' : '1fr 1fr') + '; gap: 10px; opacity: ' + (d.noTime ? 0.4 : 1) + '; pointer-events: ' + (d.noTime ? 'none' : 'auto') + ';',
+      plays: d.plays, onPlays: (e) => set({ plays: digits(e.target.value, 4) })
+    };
+  }
+  lbEntry(d, mode, title, art, rating, hasReview) {
+    const det = this.lbDetails(d);
+    return { mode: mode, game: title, art: art, status: d.status, rating: det ? (rating || 0) : 0, plat: det ? d.plat : '',
+      start: det && !d.noDate ? d.start : '', end: det && !d.noDate ? d.end : '', noDate: !!d.noDate,
+      h: det && !d.noTime ? (+d.h || 0) : 0, m: det && !d.noTime ? (+d.m || 0) : 0, noTime: !!d.noTime, plays: det ? (+d.plays || 0) : 0,
+      hasReview: !!hasReview, at: Date.now() };
+  }
   loadDel() { try { const v = JSON.parse(window.localStorage.getItem('circulo-deleted-testimonials') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  loadLib() { try { const v = JSON.parse(window.localStorage.getItem('circulo-lib-status') || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+  saveLib(obj) { try { window.localStorage.setItem('circulo-lib-status', JSON.stringify(obj)); } catch (e) {} }
+  libStatuses(mode) {
+    return [
+      { k: 'jogando', label: 'Jogando', dot: '#006FEE', desc: mode === 'analog' ? 'Está na mesa com frequência agora.' : 'Em andamento agora.' },
+      { k: 'zerado', label: 'Zerado', dot: '#17C964', desc: mode === 'analog' ? 'Já joguei partidas completas e conheço bem.' : 'Terminei o jogo.' },
+      { k: 'backlog', label: 'Backlog', dot: '#A1A1AA', desc: 'Tenho, mas ainda não comecei.' },
+      { k: 'abandonado', label: 'Abandonado', dot: '#F31260', desc: 'Parei e não pretendo voltar.' },
+      { k: 'desejo', label: 'Lista de Desejos', dot: '#F5A524', desc: 'Ainda não tenho e quero jogar.' }
+    ];
+  }
+  libRow(mode, x) {
+    const g = this.game(x[0], this.hash(x[0]) % 14);
+    return Object.assign(g, { mode: mode, status: x[1], rating: x[2] || 0, plat: x[3] || '', ach: mode === 'digital' ? (x[4] || 0) : 0, achT: mode === 'digital' ? (x[5] || 0) : 0, plays: mode === 'analog' ? (x[4] || 0) : 0, h: x[6] || 0, m: x[7] || 0, start: x[8] || '', end: x[9] || '' });
+  }
+  otherRow(mode, t) {
+    const h = this.hash(t + 'st');
+    const st = ['zerado', 'zerado', 'jogando', 'backlog', 'abandonado', 'desejo'][h % 6];
+    const det = st !== 'backlog' && st !== 'desejo';
+    const plats = mode === 'analog' ? ['Presencial', 'Presencial', 'Online'] : ['PC', 'PlayStation', 'Nintendo Switch', 'Xbox'];
+    const yr = 2025 + (h % 2), mo = 1 + (h % 11), dd = 1 + (h % 26);
+    const iso = (y, m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    return this.libRow(mode, [t, st, det ? 3 + (h % 3) : 0, det ? plats[h % plats.length] : '', det ? (mode === 'analog' ? 3 + h % 30 : 5 + h % 30) : 0, det && mode === 'digital' ? 40 + h % 20 : 0, det ? 4 + h % 60 : 0, det ? (h * 7) % 60 : 0, det ? iso(yr, mo, dd) : '', det && st !== 'jogando' ? iso(yr, Math.min(12, mo + 1), dd) : '']);
+  }
+  libSave = (entry) => {
+    if (this.props.saveLibEntry) this.props.saveLibEntry(entry);
+    else this.setState((p) => ({ libLocal: Object.assign({}, p.libLocal, { [entry.mode + '|' + entry.game]: entry }) }));
+  };
+  libMerged(mode, base) {
+    const lib = Object.assign({}, this.state.libLocal || {}, this.props.library || {});
+    const mine = (this.props.myReviews || []).filter((r) => r.mode === mode);
+    const rows = base.map((r) => Object.assign({}, r));
+    Object.keys(lib).forEach((k) => {
+      const e = lib[k];
+      if (e.mode !== mode) return;
+      let r = rows.filter((x) => x.title === e.game)[0];
+      if (!r) { r = Object.assign(this.game(e.game, e.art !== undefined ? e.art : this.hash(e.game) % 14), { mode: mode, ach: 0, achT: 0 }); rows.push(r); }
+      Object.assign(r, { status: e.status, rating: e.rating || 0, plat: e.plat || '', start: e.start || '', end: e.end || '', h: e.h || 0, m: e.m || 0, plays: mode === 'analog' ? (e.plays || 0) : r.plays, at: e.at, noDate: e.noDate, noTime: e.noTime });
+      if (e.status === 'backlog' || e.status === 'desejo') Object.assign(r, { rating: 0, plat: '', start: '', end: '', h: 0, m: 0, plays: 0 });
+    });
+    rows.forEach((r) => {
+      const rv = mine.filter((m) => m.game === r.title)[0];
+      if (rv) { r.hasReview = true; if (!lib[mode + '|' + r.title]) r.rating = rv.rating; }
+    });
+    return rows;
+  }
+  openLibEdit = (row) => {
+    const ex = (this.props.myReviews || []).filter((m) => m.game === row.title && m.mode === row.mode)[0];
+    const lbd = this.lbInit({ status: row.status, plat: row.plat, start: row.start, end: row.end, noDate: row.noDate, h: row.h, m: row.m, noTime: row.noTime, plays: row.plays });
+    this.setState({ rvDraft: { mode: row.mode, q: '', game: row.title, rating: ex ? ex.rating : (row.rating || 0), text: ex ? (ex.text || '') : '', tags: ex ? (ex.tags || []).slice() : [], existingId: ex ? ex.id : null, editing: true, lib: true, lb: lbd, base: row }, sheet: { view: 'review', back: null, pickFor: null } });
+  };
+  libItem(t, st, rating) { return this.game(t, this.hash(t) % 14, { status: st, rating: rating || '' }); }
+  setLibStatus = (k) => {
+    const sf = this.state.statusFor;
+    if (!sf) return;
+    const next = Object.assign({}, this.state.libStatus);
+    next[sf.mode + '|' + sf.title] = k;
+    this.saveLib(next);
+    const lbl = (this.libStatuses(sf.mode).find((o) => o.k === k) || {}).label || '';
+    this.setState({ libStatus: next, sheet: null, statusFor: null });
+    this.flash(sf.title + ' agora está em ' + lbl + '.');
+  };
   saveDel(arr) { try { window.localStorage.setItem('circulo-deleted-testimonials', JSON.stringify(arr)); } catch (e) {} }
   constructor(props) {
     super(props);
@@ -1127,7 +1404,14 @@ class Component extends DCLogic {
       drag: null,
       repOpen: false,
       hiddenSeeds: [],
-      cfgLocal: null
+      cfgLocal: null,
+      libFilter: { digital: { status: 'todos', plat: 'todas' }, analog: { status: 'todos', plat: 'todas' } },
+      libSort: { digital: 'recentes', analog: 'recentes' },
+      libView: { digital: 'list', analog: 'list' },
+      libQ: { digital: '', analog: '' },
+      libMenu: null,
+      libLocal: {},
+      statusFor: null
     };
   }
 
@@ -1312,7 +1596,7 @@ class Component extends DCLogic {
   }
 
   digitalSet() {
-    return ['Hollow Knight', 'Portal 2', 'Frostpunk', 'It Takes Two', 'Firewatch', 'Counter-Strike 2', 'Outer Wilds', 'Stardew Valley', 'Celeste', 'Disco Elysium', 'Elden Ring', 'A Short Hike'];
+    return ['Hollow Knight', 'Portal 2', 'Frostpunk', 'It Takes Two', 'Firewatch', 'Counter-Strike 2', 'Outer Wilds', 'Stardew Valley', 'Celeste', 'Disco Elysium', 'Elden Ring', 'A Short Hike', 'Minecraft', 'Fortnite', 'Roblox', 'League of Legends', 'EA Sports FC 26', 'Hades II', 'Balatro', 'Baldur\'s Gate 3', 'Clair Obscur: Expedition 33', 'Hollow Knight: Silksong', 'Split Fiction', 'Mario Kart World', 'Marvel Rivals', 'Peak', 'Animal Crossing: New Horizons', 'Valorant', 'Overcooked 2', 'Terraria', 'Spiritfarer'];
   }
 
   norm(s) {
@@ -1432,10 +1716,18 @@ class Component extends DCLogic {
       : ['Rápido', 'Estratégico', 'Bom com amigos', 'Regras complexas', 'Cooperativo', 'Competitivo'];
   }
 
-  openReviewNew = () => this.setState({ rvDraft: { mode: this.state.tab === 'analog' ? 'analog' : 'digital', q: '', game: null, rating: 0, text: '', tags: [], existingId: null }, sheet: { view: 'review', back: null, pickFor: null } });
+  openReviewNew = () => this.setState({ rvDraft: { mode: this.state.tab === 'analog' ? 'analog' : 'digital', q: '', game: null, rating: 0, text: '', tags: [], existingId: null, lb: this.lbInit(null) }, sheet: { view: 'review', back: null, pickFor: null } });
   setRv = (patch) => this.setState((p) => ({ rvDraft: Object.assign({}, p.rvDraft, patch) }));
 
-  openReviewEdit = (title, rating, meta) => this.setState({ rvDraft: { mode: meta.mode, q: '', game: title, rating: rating, text: meta.text || '', tags: (meta.tags || []).slice(), existingId: meta.id, seed: !!meta.seed, editing: true }, sheet: { view: 'review', back: null, pickFor: null } });
+  openReviewEdit = (title, rating, meta) => this.setState({ rvDraft: { mode: meta.mode, q: '', game: title, rating: rating, text: meta.text || '', tags: (meta.tags || []).slice(), existingId: meta.id, seed: !!meta.seed, editing: true, lb: this.lbFromRow(meta.mode, title) }, sheet: { view: 'review', back: null, pickFor: null } });
+  lbFromRow(mode, title) {
+    const e = this.lbEntryFor(mode, title) || (this.state.libLocal || {})[mode + '|' + title];
+    if (e) return this.lbInit(e);
+    const d = this.ownData ? null : null;
+    const base = (this._lastRows && this._lastRows[mode]) || [];
+    const r = base.filter((x) => x.title === title)[0];
+    return r ? this.lbInit({ status: r.status, plat: r.plat, start: r.start, end: r.end, h: r.h, m: r.m, plays: r.plays }) : this.lbInit({ status: 'zerado' });
+  }
 
   removeRv = () => {
     const r = this.state.rvDraft;
@@ -1452,15 +1744,24 @@ class Component extends DCLogic {
 
   pickReviewGame = (title) => {
     const ex = (this.props.myReviews || []).filter((m) => m.game === title)[0];
-    this.setRv({ game: title, q: '', rating: ex ? ex.rating : 0, text: ex ? (ex.text || '') : '', tags: ex ? (ex.tags || []).slice() : [], existingId: ex ? ex.id : null });
+    this.setRv({ game: title, q: '', rating: ex ? ex.rating : 0, text: ex ? (ex.text || '') : '', tags: ex ? (ex.tags || []).slice() : [], existingId: ex ? ex.id : null, lb: this.lbFromRow(this.state.rvDraft ? this.state.rvDraft.mode : 'digital', title) });
   };
 
   publishRv = () => {
     const r = this.state.rvDraft;
-    if (!r || !r.game || r.rating < 1 || !this.props.publishReview) return;
+    const d = (r && r.lb) || this.lbInit(null);
+    if (!r || !r.game || !d.status) return;
+    const willReview = this.lbDetails(d) && r.rating >= 1;
+    this.libSave(this.lbEntry(d, r.mode, r.game, this.hash(r.game) % 14, r.rating, willReview || !!r.existingId));
+    if (!willReview) {
+      this.setState({ sheet: null, rvDraft: null, tab: r.mode });
+      this.flash(r.lib ? 'Estante atualizada.' : 'Jogo salvo na sua estante.');
+      return;
+    }
+    if (!this.props.publishReview) { this.setState({ sheet: null, rvDraft: null }); return; }
     if (r.existingId && this.props.deleteReview) this.props.deleteReview(r.existingId);
     if (r.seed) this.setState((p) => ({ hiddenSeeds: p.hiddenSeeds.concat([r.game]) }));
-    this.props.publishReview({ id: 'me' + Date.now(), mode: r.mode, game: r.game, gameIdx: this.hash(r.game) % 14, rating: r.rating, text: (r.text || '').trim(), tags: r.tags.slice() });
+    this.props.publishReview({ id: 'me' + Date.now(), mode: r.mode, game: r.game, gameIdx: this.hash(r.game) % 14, rating: r.rating, text: (r.text || '').trim(), tags: r.tags.slice(), playedOn: d.noDate ? '' : (d.end || d.start || '') });
     this.setState({ sheet: null, rvDraft: null, tab: r.mode });
     this.flash(r.existingId || r.seed ? 'Avaliação atualizada.' : 'Avaliação publicada.');
   };
@@ -1482,7 +1783,7 @@ class Component extends DCLogic {
   }
 
   coverId(title) {
-    const ids = {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de"};
+    const ids = {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de","Overcooked 2":"08358ae88bb5038010ec6a4b29955341","Terraria":"37b60466878dc8bbff14cd1244d38a48","Spiritfarer":"629594ec048e06391d5e857ee7eedeb0","Valorant":"0e54fb099968bd0be86a9f11816aea5b","Minecraft":"72916fb011b937d5cc4484eb544b083e","Fortnite":"f88993be9efaade42973d54da7bc1cdc","Roblox":"a011c0a3b459c0e4862e8c067b108ffa","League of Legends":"2bd3229816ab366a964f85867ec3e7cb","EA Sports FC 26":"f1a2fd35f7d34560cb66ff1a85c03912","Hades II":"c7a0a91859a3f9d57f33fa3b26d516e7","Balatro":"876ec694c0b9782ffcf763b90b957483","Baldur's Gate 3":"6490507b2eb068db99c6cefe6167390f","Clair Obscur: Expedition 33":"4dd7e97fa238c7df3ecdc38e7ca7eca5","Hollow Knight: Silksong":"da218c12c9c3cecc1559235193e9eb1b","Split Fiction":"3d412176c0e6c80c640a2ff9570d5b93","Mario Kart World":"376c72f8268aeb287b74c7d348428ce6","Marvel Rivals":"f399a215df449a526854bb16557e7592","Peak":"ae6b819d861516471db5bac86fb802af","Animal Crossing: New Horizons":"e41a2a7f39a18c962a58f16fd7d7ba9a","Flip 7":"1cb51113d2898c17aa115e4cc0e416fa","Bomb Busters":"a02207c9f69133a74666be0f21a2450d","Ark Nova":"c175bedb524ebead22a41802545ce3da","Brass: Birmingham":"979c7a808a5137f33364a9df2d1414f0","Harmonies":"7695216e80ca93c012b261c81a1f03c4","Sky Team":"302ebd955c99e2f026c10c1069b5ec6c","Heat: Pedal to the Metal":"b9b502cc0ed7a001d04a28d7c85c43aa","Dixit":"0b6a1f17cf0de43902145e7edfe7c1b9","Codenames":"92364de14103f5f849081e41580fe25f","Everdell":"d53a372fecb74622625e7513cf3d38f4","Scythe":"cad56f4980b9715315fa094de182183a","Love Letter":"9f25a857418386fe80f6dce639fd13ff","Dungeons & Dragons":"ef8ec394327e884431515f5d322a182b","Tormenta20":"f163fee498d320fb99ed9f00bc1700f8","Ordem Paranormal RPG":"839bbaec37d25c462840b6ff43caaa51","Chamado de Cthulhu":"2134bc5d9cead0fc198f1147cb62aac7","Vampiro: A Máscara":"7830fb7a374652ac29735b76024a2cff","Pathfinder":"7c57a8550ea4ac5799b97d29713a4670"};
     return ids[title];
   }
 
@@ -1550,11 +1851,14 @@ class Component extends DCLogic {
   }
 
   analogSet() {
-    return ['Ticket to Ride', 'Coup', 'Catan', '7 Wonders', 'Cascadia', 'Azul', 'Terraforming Mars', 'Agricola', 'Cartographers', 'The Resistance: Avalon', 'Pandemic', 'Wingspan', 'Santorini', 'Splendor', 'Camel Up', 'Cosmic Encounter', 'Century: Spice Road', 'Patchwork', 'Carcassonne'];
+    return ['Ticket to Ride', 'Coup', 'Catan', '7 Wonders', 'Cascadia', 'Azul', 'Terraforming Mars', 'Agricola', 'Cartographers', 'The Resistance: Avalon', 'Pandemic', 'Wingspan', 'Santorini', 'Splendor', 'Camel Up', 'Cosmic Encounter', 'Century: Spice Road', 'Patchwork', 'Carcassonne', 'Dungeons & Dragons', 'Tormenta20', 'Ordem Paranormal RPG', 'Chamado de Cthulhu', 'Vampiro: A Máscara', 'Pathfinder', 'Flip 7', 'Bomb Busters', 'Ark Nova', 'Brass: Birmingham', 'Harmonies', 'Sky Team', 'Heat: Pedal to the Metal', 'Dixit', 'Codenames', 'Everdell', 'Scythe', 'Love Letter'];
   }
 
   kindOf(title) {
-    return this.analogSet().indexOf(title) >= 0 ? 'Mesa' : 'Digital';
+    return this.analogSet().indexOf(title) >= 0 ? 'Analógico' : 'Digital';
+  }
+  kindTone(title) {
+    return this.kindOf(title) === 'Analógico' ? { bg: 'rgba(245,165,36,0.18)', fg: 'var(--t-amber,#F5C451)' } : { bg: 'rgba(0,111,238,0.16)', fg: 'var(--t-accsoft,#8FC7FF)' };
   }
 
   reviewItem(title, rating, text, when, accent, artIdx, meta) {
@@ -1605,38 +1909,73 @@ class Component extends DCLogic {
     const bcounts = [1, 2, 4, 7, 11, 18, 22, 14, 6, 1];
     const bpeak = Math.max.apply(null, bcounts);
     const mine = this.props.myReviews || [];
-    const nd = 102 + mine.filter((m) => m.mode === 'digital').length;
-    const na = 86 + mine.filter((m) => m.mode === 'analog').length;
+    const fr = !!this.props.fresh;
+    const libAll = Object.values(this.props.library || {});
+    const libD = libAll.filter((e) => e.mode === 'digital').length, libA = libAll.filter((e) => e.mode === 'analog').length;
+    const nd = (fr ? 0 : 102) + mine.filter((m) => m.mode === 'digital').length;
+    const na = (fr ? 0 : 86) + mine.filter((m) => m.mode === 'analog').length;
+    const zeroHist = (accent2) => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0].map(() => ({ h: '4%', color: this.soft(accent2, 0.2) }));
+    const freshAvg = (mode) => { const rs = mine.filter((m) => m.mode === mode); return rs.length ? (rs.reduce((a, m) => a + m.rating, 0) / rs.length).toFixed(1).replace('.', ',') : '—'; };
     return {
-      name: this.state.nome,
+      name: this.props.initialName || this.state.nome,
       handle: this.props.handle || '@carolguimaraes',
-      bio: this.state.bio,
+      bio: this.props.initialBio !== undefined && this.props.initialBio !== null ? this.props.initialBio : this.state.bio,
       city: this.props.location !== undefined ? this.props.location : 'Rio de Janeiro, RJ',
-      since: 'Desde mar. 2026',
+      since: fr ? 'Desde nov. 2026' : 'Desde mar. 2026',
       lists: this.props.lists ? this.props.lists.map((l) => ({ id: l.id, title: l.title, desc: l.desc, titles: l.titles })) : this.ownLists(),
-      stats: { jogos: '145', seguindo: '318', seguidores: '672' },
-      rep: { n: 24, carry: 2.0, chill: 2.8, rage: 0.6, again: 2.7 },
-      testimonials: [
+      stats: fr ? { jogos: String(libD + libA), seguindo: '0', seguidores: '0' } : { jogos: '145', seguindo: '318', seguidores: '672' },
+      rep: fr ? { n: 0, carry: 0, chill: 0, rage: 0, again: 0 } : { n: 24, carry: 2.0, chill: 2.8, rage: 0.6, again: 2.7 },
+      testimonials: fr ? [] : [
         { from: 'Rafa Bittencourt', handle: '@rafabtt', pal: 2, text: 'Mesa boa, explica as regras com paciência e nunca deixa ninguém perdido.' },
         { from: 'Camila Duarte', handle: '@cadu.plays', pal: 3, text: 'Parceira de ranked tranquila. Jogaria de novo, sem dúvida.' }
       ],
       digital: {
-        total: 112, notas: nd, avg: '4,2', empty: false, hasContent: true,
+        total: fr ? libD : 112, notas: nd, avg: fr ? freshAvg('digital') : '4,2', empty: false, hasContent: true,
         favorites: cfg.favD.map((x) => this.game(x.t, this.hash(x.t) % 14, { on: x.on })),
         playing: cfg.playing.map((x) => this.game(x.t, this.hash(x.t) % 14, { meta: x.hours > 0 ? x.hours + ' h jogadas' : 'Acabou de começar', pct: x.pct + '%' })),
-        shelf: [this.game('Frostpunk', 1, { rating: '4,5' }), this.game('A Short Hike', 8, { rating: '3,5' }), this.game('Firewatch', 9, { rating: '5,0' }), this.game('Celeste', 7, { rating: '4,0' }), this.game('Disco Elysium', 13, { rating: '3,0' }), this.game('Elden Ring', 12, { rating: '4,5' })],
+        shelf: fr ? [] : [
+          ['Hollow Knight', 'jogando', 0, 'PC', 23, 63, 12, 40, '2026-10-02', ''],
+          ['Portal 2', 'jogando', 5, 'PC', 34, 51, 26, 15, '2026-09-14', ''],
+          ['Counter-Strike 2', 'jogando', 4, 'PC', 0, 0, 312, 8, '2025-11-03', ''],
+          ['Frostpunk', 'zerado', 5, 'PC', 20, 52, 30, 10, '2026-10-10', '2026-11-14'],
+          ['Firewatch', 'zerado', 5, 'PlayStation', 32, 32, 5, 12, '2026-11-02', '2026-11-05'],
+          ['Outer Wilds', 'zerado', 5, 'PC', 28, 31, 22, 5, '2026-06-01', '2026-06-29'],
+          ['It Takes Two', 'zerado', 5, 'PlayStation', 19, 20, 13, 48, '2026-04-11', '2026-05-20'],
+          ['A Short Hike', 'zerado', 3, 'Nintendo Switch', 0, 0, 4, 30, '2026-10-20', '2026-10-24'],
+          ['Stardew Valley', 'zerado', 4, 'Nintendo Switch', 0, 0, 140, 0, '2025-12-20', '2026-07-30'],
+          ['Celeste', 'zerado', 4, 'Nintendo Switch', 0, 0, 18, 30, '2026-02-20', '2026-03-08'],
+          ['Elden Ring', 'abandonado', 3, 'PlayStation', 14, 42, 38, 20, '2026-05-02', '2026-06-10'],
+          ['Disco Elysium', 'backlog'], ["Baldur's Gate 3", 'backlog'],
+          ['Hades II', 'desejo'], ['Balatro', 'desejo']
+        ].map((x) => this.libRow('digital', x)),
         reviews: this.ownReviews('digital', accent),
-        avgStars: this.avgStars(4, accent),
-        hist: counts.map((c) => ({ h: Math.round((c / peak) * 100) + '%', color: c === peak ? accent : this.soft(accent, 0.34) }))
+        avgStars: this.avgStars(fr ? 0 : 4, accent),
+        hist: fr ? zeroHist(accent) : counts.map((c) => ({ h: Math.round((c / peak) * 100) + '%', color: c === peak ? accent : this.soft(accent, 0.34) }))
       },
       analog: {
-        total: 33, notas: na, avg: '4,0', empty: false, hasContent: true,
+        total: fr ? libA : 33, notas: na, avg: fr ? freshAvg('analog') : '4,0', empty: false, hasContent: true,
         favorites: cfg.favA.map((x) => this.game(x.t, this.hash(x.t) % 14, { on: x.on })),
-        shelf: [this.game('Century: Spice Road', 1, { rating: '4,0' }), this.game('Azul', 4, { rating: '5,0' }), this.game('Agricola', 7, { rating: '4,0' }), this.game('Patchwork', 11, { rating: '4,5' }), this.game('Carcassonne', 12, { rating: '3,5' }), this.game('Coup', 13, { rating: '3,5' })],
+        shelf: fr ? [] : [
+          ['Ticket to Ride', 'jogando', 5, 'Presencial', 14, 0, 12, 30, '2026-03-15', ''],
+          ['Cartographers', 'jogando', 4, 'Presencial', 6, 0, 4, 10, '2026-08-22', ''],
+          ['Cascadia', 'zerado', 5, 'Presencial', 22, 0, 15, 0, '2025-09-06', ''],
+          ['Azul', 'zerado', 5, 'Presencial', 30, 0, 16, 40, '2025-05-10', ''],
+          ['The Resistance: Avalon', 'zerado', 4, 'Presencial', 18, 0, 9, 0, '2026-02-01', ''],
+          ['Catan', 'zerado', 4, 'Presencial', 41, 0, 60, 0, '2024-12-25', ''],
+          ['Patchwork', 'zerado', 4, 'Online', 25, 0, 6, 15, '2026-01-12', ''],
+          ['Terraforming Mars', 'zerado', 4, 'Presencial', 7, 0, 17, 0, '2025-10-18', ''],
+          ['7 Wonders', 'zerado', 4, 'Presencial', 12, 0, 8, 0, '2025-07-04', ''],
+          ['Century: Spice Road', 'zerado', 4, 'Presencial', 9, 0, 5, 0, '2025-11-22', ''],
+          ['Carcassonne', 'zerado', 3, 'Online', 33, 0, 13, 0, '2024-08-15', ''],
+          ['Coup', 'zerado', 3, 'Presencial', 40, 0, 6, 0, '2024-06-30', ''],
+          ['Agricola', 'abandonado', 3, 'Presencial', 2, 0, 4, 0, '2026-04-05', '2026-04-12'],
+          ['Pandemic', 'backlog'], ['Splendor', 'backlog'],
+          ['Wingspan', 'desejo'], ['Cosmic Encounter', 'desejo']
+        ].map((x) => this.libRow('analog', x)),
         diary: cfg.diary.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).map((d) => this.diaryItem(d, true)),
         reviews: this.ownReviews('analog', accent),
-        avgStars: this.avgStars(4, accent),
-        hist: bcounts.map((c) => ({ h: Math.round((c / bpeak) * 100) + '%', color: c === bpeak ? accent : this.soft(accent, 0.34) }))
+        avgStars: this.avgStars(fr ? 0 : 4, accent),
+        hist: fr ? zeroHist(accent) : bcounts.map((c) => ({ h: Math.round((c / bpeak) * 100) + '%', color: c === bpeak ? accent : this.soft(accent, 0.34) }))
       }
     };
   }
@@ -1665,7 +2004,7 @@ class Component extends DCLogic {
         total: dig.length, notas: 8 + this.hash(p.id) % 40, avg: avgD.toFixed(1).replace('.', ','), empty: dig.length === 0, hasContent: dig.length > 0,
         favorites: dig.slice(0, 4).map((t) => card(t)),
         playing: dig.slice(0, 2).map((t, i) => card(t, { meta: 'Cap. ' + (2 + i * 4) + ' · ' + (9 + i * 15) + ' h', pct: (34 + i * 33 + this.hash(t) % 9) + '%' })),
-        shelf: dig.slice(0, 6).map((t) => card(t, { rating: rate(t) })),
+        shelf: dig.slice(0, 9).map((t) => this.otherRow('digital', t)),
         reviews: this.otherReviews('digital', dig, accent),
         avgStars: this.avgStars(avgD, accent),
         hist: this.hist(avgD, accent, 1)
@@ -1673,7 +2012,7 @@ class Component extends DCLogic {
       analog: {
         total: ana.length, notas: 5 + this.hash(p.id + 'x') % 30, avg: avgA.toFixed(1).replace('.', ','), empty: ana.length === 0, hasContent: ana.length > 0,
         favorites: ana.slice(0, 4).map((t) => card(t)),
-        shelf: ana.slice(0, 6).map((t) => card(t, { rating: rate(t) })),
+        shelf: ana.slice(0, 9).map((t) => this.otherRow('analog', t)),
         diary: ana.slice(0, 3).map((t, i) => Object.assign(this.artFor(t, this.hash(t) % 14), { day: String(28 - i * 4), month: months[i], title: t, action: (3 + this.hash(t) % 3) + ' jogadores · ' + (this.hash(t) % 2 ? 'vitória' : 'derrota'), note: '', hasNote: false, canEdit: false, edit: () => {} })),
         reviews: this.otherReviews('analog', ana, accent),
         avgStars: this.avgStars(avgA, accent),
@@ -1757,7 +2096,7 @@ class Component extends DCLogic {
     if (isOther) {
       banner = { bg: person.bg, img: 'linear-gradient(118deg, rgba(255,255,255,0.07) 0 44%, rgba(0,0,0,0) 44%), radial-gradient(circle at 78% 26%, ' + person.body + ' 0 9%, rgba(0,0,0,0) 9%)' };
       avatar = { bg: person.bg, body: person.body, light: person.light };
-      if (person.friend) relTag = { label: 'Amigos', bg: 'rgba(0,111,238,0.16)', color: 'var(--t-accsoft,#8FC7FF)' };
+      if (person.friend) relTag = { label: 'Amigos', bg: 'rgba(var(--t-ink,255,255,255),0.1)', color: 'var(--t-sec,#D4D4D8)' };
       else if (person.followsYou && !following) relTag = { label: 'Segue você', bg: 'var(--t-card3,#27272A)', color: 'var(--t-sec,#D4D4D8)' };
       if (person.pct !== undefined) infoChips.push({ label: person.pct + '% de afinidade', bg: 'rgba(224,68,123,0.16)', color: 'var(--t-pink,#F38CB0)', hasDot: false, hasPin: false });
       infoChips.push({ label: person.city, bg: 'var(--t-card3,#27272A)', color: 'var(--t-sec,#D4D4D8)', hasDot: false, hasPin: true });
@@ -1796,7 +2135,7 @@ class Component extends DCLogic {
     });
     const lists = (data.lists || []).map((l, i) => {
       const open = this.state.openList === i;
-      const items = l.titles.map((t) => Object.assign({ title: t, kind: this.kindOf(t), open: () => { if (this.props.openGame) this.props.openGame(t, this.hash(t) % 14); } }, this.artFor(t, this.hash(t) % 14)));
+      const items = l.titles.map((t) => Object.assign({ title: t, kind: this.kindOf(t), kindBg: this.kindTone(t).bg, kindFg: this.kindTone(t).fg, open: () => { if (this.props.openGame) this.props.openGame(t, this.hash(t) % 14); } }, this.artFor(t, this.hash(t) % 14)));
       return {
         title: l.title, desc: l.desc, items: items, open: open, expanded: open ? 'true' : 'false',
         isEmpty: items.length === 0,
@@ -1813,7 +2152,7 @@ class Component extends DCLogic {
     const nlRows = !this.state.newListOpen ? [] : this.digitalSet().concat(this.analogSet()).filter((t) => !nlQ || this.norm(t).indexOf(nlQ) >= 0).map((t) => {
       const g = this.game(t, this.hash(t) % 14);
       const on = this.state.newListSel.indexOf(t) >= 0;
-      return { title: t, bg: g.bg, img: g.img, kind: this.kindOf(t) === 'Mesa' ? 'Jogo analógico' : 'Jogo digital', on: on, pressed: on ? 'true' : 'false',
+      return { title: t, bg: g.bg, img: g.img, kind: this.kindOf(t), on: on, pressed: on ? 'true' : 'false',
         toggle: () => this.setState((p) => ({ newListSel: p.newListSel.indexOf(t) >= 0 ? p.newListSel.filter((x) => x !== t) : p.newListSel.concat([t]) })),
         rowStyle: 'width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; border: none; border-radius: 12px; cursor: pointer; color: var(--t-text,#ECEDEE); font-family: inherit; background: ' + (on ? 'rgba(0,111,238,0.14)' : 'transparent') + ';',
         checkStyle: 'flex: none; width: 22px; height: 22px; border-radius: 7px; display: flex; align-items: center; justify-content: center; background: ' + (on ? accent : 'transparent') + '; border: 2px solid ' + (on ? accent : 'var(--t-faint2,#52525B)') + ';' };
@@ -1823,9 +2162,95 @@ class Component extends DCLogic {
     const withThumb = (list, analog) => (list || []).map((g) => Object.assign({}, g, { thumb: thumb(g, analog) }));
     const homeFavs = withThumb((data.digital.favorites || []).filter((g) => g.on !== false), false).concat(withThumb((data.analog.favorites || []).filter((g) => g.on !== false), false));
     const playingList = (data.digital.playing || []).slice(0, 3);
-    const homeShelfD = withThumb((data.digital.shelf || []).slice(0, 4), false);
-    const homeShelfA = withThumb((data.analog.shelf || []).slice(0, 4), true);
+    const homeShelfD = withThumb((data.digital.shelf || []).filter((g) => g.status !== 'desejo').slice(0, 4), false);
+    const homeShelfA = withThumb((data.analog.shelf || []).filter((g) => g.status !== 'desejo').slice(0, 4), true);
     const homeLists = lists.slice(0, 3);
+
+    // ---- biblioteca (estantes digital e física, espelhadas; modelo em lista) ----
+    const STD = this.lbStatusDefs();
+    const PLAT_SHORT = { PC: 'PC', PlayStation: 'PS', Xbox: 'XB', 'Nintendo Switch': 'Switch', Mobile: 'Mobile', Presencial: 'Presencial', Online: 'Online' };
+    const fmtD = (iso) => { if (!iso) return ''; const p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0].slice(2); };
+    this._lastRows = {};
+    const libFor = (mode) => {
+      const all = isOther ? (data[mode].shelf || []).map((r) => Object.assign({}, r)) : this.libMerged(mode, data[mode].shelf || []);
+      this._lastRows[mode] = all;
+      const f = (this.state.libFilter || {})[mode] || { status: 'todos', plat: 'todas', rpg: false };
+      const sort = (this.state.libSort || {})[mode] || 'recentes';
+      const view = (this.state.libView || {})[mode] || 'list';
+      const q = this.norm(((this.state.libQ || {})[mode]) || '');
+      const menu = this.state.libMenu && this.state.libMenu.mode === mode ? this.state.libMenu.which : null;
+      const setF = (patch) => this.setState((p) => ({ libFilter: Object.assign({}, p.libFilter, { [mode]: Object.assign({}, p.libFilter[mode], patch) }), libMenu: null }));
+      const recency = (r) => r.at || Date.parse(r.end || r.start || '2000-01-01') || 0;
+      let shown = all.filter((r) => (f.status === 'todos' || r.status === f.status) && (f.plat === 'todas' || r.plat === f.plat) && (!q || this.norm(r.title).indexOf(q) >= 0));
+      const sorters = {
+        recentes: (a, b) => recency(b) - recency(a),
+        nota: (a, b) => (b.rating || 0) - (a.rating || 0),
+        nome: (a, b) => a.title.localeCompare(b.title, 'pt-BR'),
+        tempo: (a, b) => ((b.h || 0) * 60 + (b.m || 0)) - ((a.h || 0) * 60 + (a.m || 0))
+      };
+      shown = shown.slice().sort(sorters[sort]);
+      const sortLabels = { recentes: 'Data (mais recentes)', nota: 'Nota', nome: 'Ordem alfabética', tempo: 'Tempo de jogo' };
+      const platList = this.lbPlatDefs(mode);
+      const fStyle = (on, right) => 'flex: none; height: 36px; padding: 0 10px 0 11px; border-radius: 11px; cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;' + (right ? ' margin-left: auto;' : '') + ' border: 1px solid ' + (on ? accent : 'rgba(var(--t-ink,255,255,255),0.12)') + '; background: ' + (on ? this.soft(accent, 0.12) : 'var(--t-card,#18181B)') + '; color: ' + (on ? accentText : 'var(--t-sec,#D4D4D8)') + ';';
+      const toggleMenu = (which) => () => this.setState((p) => ({ libMenu: p.libMenu && p.libMenu.mode === mode && p.libMenu.which === which ? null : { mode: mode, which: which } }));
+      const stDef = (k) => STD.filter((o) => o.k === k)[0];
+      const filters = [
+        { label: f.status === 'todos' ? 'Status' : stDef(f.status).label, count: String(f.status === 'todos' ? all.length : all.filter((r) => r.status === f.status).length), isMenu: true, isToggle: false, hasCount: true, iconSort: '', expanded: menu === 'status' ? 'true' : 'false', toggle: toggleMenu('status'), style: fStyle(f.status !== 'todos' || menu === 'status', false) },
+        { label: f.plat === 'todas' ? (mode === 'analog' ? 'Onde' : 'Plataforma') : f.plat, count: '', isMenu: true, isToggle: false, hasCount: false, iconSort: '', expanded: menu === 'plat' ? 'true' : 'false', toggle: toggleMenu('plat'), style: fStyle(f.plat !== 'todas' || menu === 'plat', false) }
+      ];
+      const miStyle = (on) => 'width: 100%; min-height: 44px; padding: 0 10px; border: none; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: ' + (on ? 700 : 600) + '; color: var(--t-text,#ECEDEE); background: ' + (on ? 'rgba(var(--t-ink,255,255,255),0.06)' : 'transparent') + '; display: flex; align-items: center; gap: 10px;';
+      let menuItems = [];
+      if (menu === 'status') menuItems = [{ k: 'todos', label: 'Todos', n: all.length }].concat(STD.map((o) => ({ k: o.k, label: o.label, n: all.filter((r) => r.status === o.k).length, icon: o.icon, rgb: o.rgb }))).map((o) => ({ label: o.label, count: String(o.n), on: f.status === o.k, checked: f.status === o.k ? 'true' : 'false', hasIcon: !!o.icon, icon: o.icon || '', iconColor: o.rgb ? 'rgb(' + o.rgb + ')' : 'currentColor', style: miStyle(f.status === o.k), pick: () => setF({ status: o.k }) }));
+      if (menu === 'plat') menuItems = [{ k: 'todas', label: 'Todas', n: all.length }].concat(platList.map((pl) => ({ k: pl, label: pl, n: all.filter((r) => r.plat === pl).length }))).map((o) => ({ label: o.label, count: String(o.n), on: f.plat === o.k, checked: f.plat === o.k ? 'true' : 'false', hasIcon: false, icon: '', iconColor: '', style: miStyle(f.plat === o.k), pick: () => setF({ plat: o.k }) }));
+      if (menu === 'sort') menuItems = Object.keys(sortLabels).map((k) => ({ label: sortLabels[k], count: '', on: sort === k, checked: sort === k ? 'true' : 'false', hasIcon: false, icon: '', iconColor: '', style: miStyle(sort === k), pick: () => this.setState((p) => ({ libSort: Object.assign({}, p.libSort, { [mode]: k }), libMenu: null })) }));
+      const items = shown.map((r) => {
+        const d = stDef(r.status) || STD[1];
+        const det = r.status !== 'backlog' && r.status !== 'desejo';
+        const hasAch = mode === 'digital' && r.achT > 0;
+        const pct = hasAch ? Math.round((r.ach / r.achT) * 100) : 0;
+        const time = (r.h || r.m) ? (r.h + 'h' + (r.m ? ' ' + String(r.m).padStart(2, '0') + 'm' : '')) : '';
+        const date = r.start && r.end ? fmtD(r.start) + ' → ' + fmtD(r.end) : fmtD(r.end || r.start);
+        const rating = Math.round(r.rating || 0);
+        const pill = 'display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 6px; background: rgba(' + d.rgb + ',0.14); font-size: 10.5px; font-weight: 700; color: var(--t-text,#ECEDEE); white-space: nowrap';
+        const edit = isOther ? () => {} : () => this.openLibEdit(r);
+        return {
+          title: r.title, bg: r.bg, img: r.img, open: r.open || (() => {}), isRpg: this.isRpgTitle(r.title),
+          statusLabel: d.label, color: 'rgb(' + d.rgb + ')', icon: d.icon, pillStyle: pill,
+          hasReview: !!r.hasReview,
+          hasPlat: det && !!r.plat, platText: PLAT_SHORT[r.plat] || r.plat,
+          hasRating: det && rating > 0, ratingAria: rating + ' de 5 estrelas',
+          stars: [1, 2, 3, 4, 5].map((n) => ({ fill: n <= rating ? accent : 'none', stroke: n <= rating ? accent : 'var(--t-faint2,#52525B)' })),
+          hasSecond: det && mode === 'analog' && r.plays > 0, second: r.plays + (r.plays === 1 ? ' partida' : ' partidas'),
+          hasTime: det && !!time, time: time,
+          hasDate: det && !!date, date: date,
+          
+          edit: edit,
+          gridTap: isOther ? (r.open || (() => {})) : edit,
+          gridAria: isOther ? r.title + ', ' + d.label : 'Editar ' + r.title + ' na estante (' + d.label + ')'
+        };
+      });
+      return {
+        countLabel: all.length + (all.length === 1 ? ' jogo' : ' jogos'),
+        q: (this.state.libQ || {})[mode] || '',
+        onQ: (e) => { const v = e.target.value; this.setState((p) => ({ libQ: Object.assign({}, p.libQ, { [mode]: v }) })); },
+        isList: view === 'list', isGrid: view === 'grid',
+        viewAria: view === 'list' ? 'Ver em grade' : 'Ver em lista',
+        toggleView: () => this.setState((p) => ({ libView: Object.assign({}, p.libView, { [mode]: view === 'list' ? 'grid' : 'list' }) })),
+        filters: filters,
+        sortExpanded: menu === 'sort' ? 'true' : 'false',
+        toggleSort: toggleMenu('sort'),
+        sortStyle: 'position: relative; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; border: 1px solid ' + (menu === 'sort' || sort !== 'recentes' ? accent : 'rgba(var(--t-ink,255,255,255),0.1)') + '; background: ' + (menu === 'sort' || sort !== 'recentes' ? this.soft(accent, 0.12) : 'var(--t-card,#18181B)') + '; color: ' + (menu === 'sort' || sort !== 'recentes' ? accentText : 'var(--t-sec,#D4D4D8)') + ';',
+        menuOpen: !!menu, menuTitle: menu === 'status' ? 'Filtrar por status' : (menu === 'plat' ? 'Filtrar por plataforma' : 'Ordenar'),
+        menuItems: menuItems,
+        empty: items.length === 0,
+        emptyText: all.length === 0 ? 'Sua estante ainda está vazia. Toque em Adicionar ou avalie um jogo para ele aparecer aqui.' : 'Nenhum jogo encontrado com esses filtros.',
+        items: items
+      };
+    };
+    const libD = libFor('digital');
+    const libA = libFor('analog');
+    const rdLb = (this.state.rvDraft && this.state.rvDraft.lb) || this.lbInit(null);
+    const lb = this.lbVals(rdLb, (patch) => this.setState((p) => ({ rvDraft: Object.assign({}, p.rvDraft, { lb: Object.assign({}, (p.rvDraft && p.rvDraft.lb) || this.lbInit(null), patch) }) })), (this.state.rvDraft && this.state.rvDraft.mode) || 'digital', accent);
 
     // ---- editores (só no próprio perfil) ----
     const sw = (on) => ({
@@ -1899,7 +2324,7 @@ class Component extends DCLogic {
     const q = this.norm(this.state.pickQ);
     const pickRows = pool.filter((t) => !q || this.norm(t).indexOf(q) >= 0).map((t) => {
       const g = this.game(t, this.hash(t) % 14);
-      return { title: t, bg: g.bg, img: g.img, kind: this.kindOf(t), pick: () => this.choosePick(t) };
+      return { title: t, bg: g.bg, img: g.img, kind: this.kindOf(t), kindBg: this.kindTone(t).bg, kindFg: this.kindTone(t).fg, pick: () => this.choosePick(t) };
     });
     const dr = this.state.diaryDraft || { id: null, t: '', date: '', players: 3, result: 'vitória', note: '' };
     const dg = dr.t ? this.game(dr.t, this.hash(dr.t) % 14) : null;
@@ -1925,10 +2350,10 @@ class Component extends DCLogic {
     const rv = {
       hasGame: !!rd.game, noGame: !rd.game,
       bg: rvg ? rvg.bg : 'var(--t-bg,#000000)', img: rvg ? rvg.img : 'none', title: rd.game || '',
-      kindLabel: rd.mode === 'analog' ? 'Jogo de mesa' : 'Jogo digital',
+      kindLabel: rd.mode === 'analog' ? 'Analógico' : 'Digital',
       hasExisting: !!rd.existingId && !rd.editing,
       canChange: !rd.editing,
-      canDelete: !!rd.editing,
+      canDelete: !!rd.editing && (!rd.lib || !!rd.existingId),
       remove: this.removeRv,
       clearGame: () => this.setRv({ game: null, existingId: null, rating: 0, text: '', tags: [] }),
       modeTabs: [['digital', 'Digital'], ['analog', 'Analógico']].map((o) => ({
@@ -1951,9 +2376,11 @@ class Component extends DCLogic {
         };
       })
     };
-    const rvBlocked = view === 'review' && (!rd.game || rd.rating < 1);
+    const rdLbS = (rd.lb || {}).status;
+    const rvWillReview = !!rdLbS && rdLbS !== 'backlog' && rdLbS !== 'desejo' && rd.rating >= 1;
+    const rvBlocked = view === 'review' && (!rd.game || !rdLbS);
     const pickTitles = { favD: 'Adicionar jogo digital', favA: 'Adicionar jogo de mesa', playing: 'Adicionar jogo digital', diary: 'Escolher jogo' };
-    const viewTitles = { custom: 'Personalizar perfil', favs: 'Editar favoritos', playing: 'Jogando agora', diary: dr.id ? 'Editar partida' : 'Registrar partida', review: (rd.existingId || rd.seed) ? 'Editar avaliação' : 'Nova avaliação', pick: pickTitles[pickFor] || 'Escolher jogo' };
+    const viewTitles = { status: 'Status na estante', custom: 'Personalizar perfil', favs: 'Editar favoritos', playing: 'Jogando agora', diary: dr.id ? 'Editar partida' : 'Registrar partida', review: rd.lib ? 'Editar na estante' : ((rd.existingId || rd.seed) ? 'Editar avaliação' : 'Nova avaliação'), pick: pickTitles[pickFor] || 'Escolher jogo' };
     const diaryBlocked = view === 'diary' && !dr.t;
 
 
@@ -1969,7 +2396,7 @@ class Component extends DCLogic {
       secAvaliacoes: sec === 'avaliacoes',
       secListas: sec === 'listas',
       secReputacao: sec === 'reputacao',
-      showRepStrip: isOther ? !!show.rep : this.props.repEnabled !== false,
+      showRepStrip: isOther ? !!show.rep : (this.props.repEnabled !== false && !this.props.fresh),
       dnStart: this.dnStart,
       dnMove: this.dnMove,
       dnEnd: this.dnEnd,
@@ -2029,6 +2456,9 @@ class Component extends DCLogic {
       shCustom: view === 'custom',
       shFavs: view === 'favs',
       shPlaying: view === 'playing',
+      lb: lb,
+      libD: libD,
+      libA: libA,
       shDiary: view === 'diary',
       shPick: view === 'pick',
       shTitle: viewTitles[view] || '',
@@ -2039,7 +2469,7 @@ class Component extends DCLogic {
       rv: rv,
       openReviewNew: this.openReviewNew,
       shDone: view === 'diary' ? this.saveDiary : (view === 'review' ? this.publishRv : this.closeSheet),
-      shDoneLabel: view === 'diary' ? (dr.id ? 'Salvar alterações' : 'Salvar partida') : (view === 'review' ? (!rd.game ? 'Escolha um jogo' : (rd.rating < 1 ? 'Dê uma nota' : ((rd.existingId || rd.seed) ? 'Salvar avaliação' : 'Publicar avaliação'))) : 'Concluído'),
+      shDoneLabel: view === 'diary' ? (dr.id ? 'Salvar alterações' : 'Salvar partida') : (view === 'review' ? (!rd.game ? 'Escolha um jogo' : (!rdLbS ? 'Escolha um status' : (rvWillReview ? ((rd.existingId || rd.seed) ? 'Salvar avaliação' : 'Publicar avaliação') : (rd.lib ? 'Salvar alterações' : 'Salvar na estante')))) : 'Concluído'),
       shDoneStyle: 'width: 100%; height: 48px; border: none; border-radius: 14px; font-size: 14.5px; font-weight: 700; cursor: pointer; background: ' + ((diaryBlocked || rvBlocked) ? 'var(--t-card3,#27272A)' : accent) + '; color: ' + ((diaryBlocked || rvBlocked) ? 'var(--t-faint,#71717A)' : '#FFFFFF') + ';',
       orderRows: orderRows,
       repSwitch: repSwitch,

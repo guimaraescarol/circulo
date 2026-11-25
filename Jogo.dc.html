@@ -54,7 +54,7 @@
   </div>
 
   <div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 16px 0;">
-    <span style="height: 26px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; background: rgba(0,111,238,0.16); color: var(--t-accsoft,#8FC7FF);">{{game.kindLabel}}</span>
+    <span style="height: 26px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; background: {{game.kindBg}}; color: {{game.kindColor}};">{{game.kindLabel}}</span>
     <sc-for list="{{game.genres}}" as="g" hint-placeholder-count="2">
       <span style="height: 26px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; background: var(--t-card3,#27272A); color: var(--t-sec,#D4D4D8);">{{g.label}}</span>
     </sc-for>
@@ -151,7 +151,7 @@
                 <rect x="9" y="17" width="6" height="2" fill="{{r.avAccent}}"></rect>
               <image href="{{r.avUri}}" x="0" y="0" width="24" height="24"></image></svg>
               <div style="display: flex; flex-direction: column; min-width: 0;">
-                <div style="font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.name}}</span><sc-if value="{{r.isFriend}}" hint-placeholder-val="{{false}}"><span style="height: 17px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: rgba(0,111,238,0.16); color: var(--t-accsoft,#8FC7FF); flex-shrink: 0;">Amigo</span></sc-if></div>
+                <div style="font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.name}}</span><sc-if value="{{r.isFriend}}" hint-placeholder-val="{{false}}"><span style="height: 17px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: rgba(var(--t-ink,255,255,255),0.1); color: var(--t-sec,#D4D4D8); flex-shrink: 0;">Amigo</span></sc-if></div>
                 <div style="font-size: 11px; color: var(--t-muted2,#8E8E99);">{{r.when}}</div>
               </div>
             </button>
@@ -235,6 +235,16 @@
   </div>
   <div style="flex: 1; overflow-y: auto; padding: 18px 16px 12px; display: flex; flex-direction: column; gap: 24px;">
     <div>
+      <span class="jg-label">Status</span>
+      <div role="radiogroup" aria-label="Status do jogo" style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{lb.statusOpts}}" as="o" hint-placeholder-count="5">
+          <button type="button" role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="{{o.style}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{o.iconColor}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg>{{o.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <sc-if value="{{lb.details}}" hint-placeholder-val="{{true}}">
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+    <div>
       <span class="jg-label">Sua nota</span>
       <div style="display: flex; align-items: center; gap: 10px;">
         <div style="display: flex; gap: 6px;">
@@ -248,23 +258,42 @@
       </div>
     </div>
     <div>
-      <label for="jg-text" class="jg-label">O que achou? <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></label>
-      <textarea id="jg-text" class="jg-field" rows="5" placeholder="Conte como foi a experiência, sem spoilers." value="{{sText}}" onInput="{{onText}}" style="resize: none; line-height: 1.5;"></textarea>
-      <div style="text-align: right; font-size: 11.5px; color: var(--t-muted2,#8E8E99); margin-top: 6px;">{{textCount}}/280</div>
-    </div>
-    <div>
-      <span class="jg-label">Quando você jogou? <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></span>
-      <div style="display: flex; gap: 8px;">
-        <button type="button" onClick="{{openDatePicker}}" aria-label="Escolher data" style="flex: 1; min-width: 0; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(var(--t-ink,255,255,255),0.1); background: var(--t-card,#18181B); color: var(--t-text,#ECEDEE); font-family: inherit; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--t-muted,#A1A1AA)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 11h18"></path></svg>
-          <span style="flex: 1; min-width: 0; color: {{dateColor}};">{{dateLabel}}</span>
-        </button>
-        <sc-if value="{{hasDate}}" hint-placeholder-val="{{false}}">
-          <button type="button" onClick="{{clearDate}}" aria-label="Remover data" style="flex: none; width: 46px; height: 46px; padding: 0; border-radius: 12px; border: 1px solid rgba(var(--t-ink,255,255,255),0.1); background: var(--t-card,#18181B); color: var(--t-muted,#A1A1AA); cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
-        </sc-if>
+      <span class="jg-label">{{lb.platLabel}} <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></span>
+      <div role="radiogroup" aria-label="{{lb.platLabel}}" style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{lb.platOpts}}" as="p" hint-placeholder-count="5">
+          <button type="button" role="radio" aria-checked="{{p.checked}}" onClick="{{p.pick}}" style="{{p.style}}">{{p.label}}</button>
+        </sc-for>
       </div>
     </div>
-
+    <div>
+      <span class="jg-label">Período jogado <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></span>
+      <div style="{{lb.dateWrap}}">
+        <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; color: var(--t-muted,#A1A1AA);">Início
+          <input id="jg-ini" type="date" class="jg-field" value="{{lb.start}}" max="{{lb.today}}" onChange="{{lb.onStart}}" style="height: 46px; padding: 0 10px; font-size: 13.5px; min-width: 0;">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; color: var(--t-muted,#A1A1AA);">Conclusão
+          <input id="jg-fim" type="date" class="jg-field" value="{{lb.end}}" max="{{lb.today}}" onChange="{{lb.onEnd}}" style="height: 46px; padding: 0 10px; font-size: 13.5px; min-width: 0;">
+        </label>
+      </div>
+      <button type="button" role="checkbox" aria-checked="{{lb.noDateChecked}}" onClick="{{lb.toggleNoDate}}" style="margin-top: 10px; min-height: 36px; padding: 0; border: none; background: transparent; color: var(--t-sec,#D4D4D8); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 9px;"><span style="{{lb.noDateBox}}"><sc-if value="{{lb.noDate}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>Não lembro</button>
+    </div>
+    <div>
+      <span class="jg-label">Tempo de jogo <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></span>
+      <div style="{{lb.timeWrap}}">
+        <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; color: var(--t-muted,#A1A1AA);">Horas
+          <input type="text" inputmode="numeric" class="jg-field" placeholder="0" value="{{lb.h}}" onInput="{{lb.onH}}" style="height: 46px; padding: 0 12px; min-width: 0;">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; color: var(--t-muted,#A1A1AA);">Minutos
+          <input type="text" inputmode="numeric" class="jg-field" placeholder="0" value="{{lb.m}}" onInput="{{lb.onM}}" style="height: 46px; padding: 0 12px; min-width: 0;">
+        </label>
+        <sc-if value="{{lb.isAnalog}}" hint-placeholder-val="{{false}}">
+          <label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 12px; color: var(--t-muted,#A1A1AA);">Partidas
+            <input type="text" inputmode="numeric" class="jg-field" placeholder="0" value="{{lb.plays}}" onInput="{{lb.onPlays}}" style="height: 46px; padding: 0 12px; min-width: 0;">
+          </label>
+        </sc-if>
+      </div>
+      <button type="button" role="checkbox" aria-checked="{{lb.noTimeChecked}}" onClick="{{lb.toggleNoTime}}" style="margin-top: 10px; min-height: 36px; padding: 0; border: none; background: transparent; color: var(--t-sec,#D4D4D8); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 9px;"><span style="{{lb.noTimeBox}}"><sc-if value="{{lb.noTime}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>Não lembro</button>
+    </div>
     <div>
       <span class="jg-label">Jogou com alguém? <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></span>
       <button type="button" onClick="{{openFriendPicker}}" aria-label="Escolher amigos" style="flex: 1; min-width: 0; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(var(--t-ink,255,255,255),0.1); background: var(--t-card,#18181B); color: var(--t-text,#ECEDEE); font-family: inherit; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left;" >
@@ -284,6 +313,13 @@
         </div>
       </sc-if>
     </div>
+    <div>
+      <label for="jg-text" class="jg-label">O que achou? <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></label>
+      <textarea id="jg-text" class="jg-field" rows="5" placeholder="Conte como foi a experiência, sem spoilers." value="{{sText}}" onInput="{{onText}}" style="resize: none; line-height: 1.5;"></textarea>
+      <div style="text-align: right; font-size: 11.5px; color: var(--t-muted2,#8E8E99); margin-top: 6px;">{{textCount}}/280</div>
+    </div>
+    </div>
+    </sc-if>
   </div>
   <div style="flex: none; padding: 12px 16px 16px; border-top: 1px solid rgba(var(--t-ink,255,255,255),0.08);">
     <button type="button" onClick="{{publish}}" style="{{publishStyle}}">{{publishLabel}}</button>
@@ -420,15 +456,74 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#006FEE","options":["#006FEE","#9353D3","#17C964","#F5A524"],"section":"Tema"},"game":{"editor":null},"myReviews":{"editor":null},"publishReview":{"editor":null},"deleteReview":{"editor":null},"friends":{"editor":null},"friendList":{"editor":null},"avatars":{"editor":null},"openPerson":{"editor":null},"openTopic":{"editor":null},"navigate":{"editor":null},"lists":{"editor":null},"toggleInList":{"editor":null},"createList":{"editor":null},"back":{"editor":null},"$preview":{"width":390,"height":776}}'>
+<script type="text/x-dc" data-dc-script data-props='{"myName":{"editor":null},"library":{"editor":null},"saveLibEntry":{"editor":null},"accent":{"editor":"color","default":"#006FEE","options":["#006FEE","#9353D3","#17C964","#F5A524"],"section":"Tema"},"game":{"editor":null},"myReviews":{"editor":null},"publishReview":{"editor":null},"deleteReview":{"editor":null},"friends":{"editor":null},"friendList":{"editor":null},"avatars":{"editor":null},"openPerson":{"editor":null},"openTopic":{"editor":null},"navigate":{"editor":null},"lists":{"editor":null},"toggleInList":{"editor":null},"createList":{"editor":null},"back":{"editor":null},"$preview":{"width":390,"height":776}}'>
 class Component extends DCLogic {
+
+  // ---- campos da estante (status, plataforma, período, tempo) — compartilhado ----
+  lbStatusDefs() {
+    return [
+      { k: 'jogando', label: 'Jogando', rgb: '0,111,238', icon: 'M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.98 3.59l-.9 7.2A3 3 0 0 0 4.78 19c.97 0 1.88-.48 2.44-1.27L8.5 16h7l1.28 1.73A3 3 0 0 0 19.22 19a3 3 0 0 0 2.98-3.21l-.9-7.2A4 4 0 0 0 17.32 5Z' },
+      { k: 'zerado', label: 'Zerado', rgb: '147,83,211', icon: 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7' },
+      { k: 'backlog', label: 'Backlog', rgb: '113,113,122', icon: 'm19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z' },
+      { k: 'abandonado', label: 'Abandonado', rgb: '243,18,96', icon: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM4.93 4.93l14.14 14.14' },
+      { k: 'desejo', label: 'Lista de Desejos', rgb: '245,165,36', icon: 'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z' }
+    ];
+  }
+  lbPlatDefs(mode) { return mode === 'analog' ? ['Presencial', 'Online'] : ['PC', 'PlayStation', 'Xbox', 'Nintendo Switch', 'Mobile']; }
+  lbInit(e) {
+    e = e || {};
+    return { status: e.status || null, plat: e.plat || '', start: e.start || '', end: e.end || '', noDate: !!e.noDate, h: e.h ? String(e.h) : '', m: e.m ? String(e.m) : '', noTime: !!e.noTime, plays: e.plays ? String(e.plays) : '' };
+  }
+  lbEntryFor(mode, title) {
+    const lib = this.props.library || {};
+    return lib[mode + '|' + title] || null;
+  }
+  lbDetails(d) { return !!d && d.status !== 'backlog' && d.status !== 'desejo'; }
+  lbVals(d, set, mode, accent) {
+    d = d || this.lbInit(null);
+    const digits = (v, n) => String(v || '').replace(/\D/g, '').slice(0, n);
+    const today = (() => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); })();
+    const chip = (on, rgb) => 'height: 40px; padding: 0 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--t-text,#ECEDEE); border: 1.5px solid ' + (on ? 'rgb(' + rgb + ')' : 'rgba(var(--t-ink,255,255,255),0.12)') + '; background: ' + (on ? 'rgba(' + rgb + ',0.14)' : 'transparent') + ';';
+    const box = (on) => 'flex: none; width: 22px; height: 22px; border-radius: 7px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background: ' + (on ? accent : 'transparent') + '; border: 2px solid ' + (on ? accent : 'var(--t-faint2,#52525B)') + ';';
+    return {
+      statusOpts: this.lbStatusDefs().map((o) => {
+        const on = d.status === o.k;
+        return { label: o.label, icon: o.icon, iconColor: 'rgb(' + o.rgb + ')', checked: on ? 'true' : 'false', style: chip(on, o.rgb), pick: () => set({ status: o.k }) };
+      }),
+      noStatus: !d.status,
+      details: this.lbDetails(d),
+      isAnalog: mode === 'analog',
+      platLabel: mode === 'analog' ? 'Onde jogou' : 'Plataforma jogada',
+      platOpts: this.lbPlatDefs(mode).map((p) => { const on = d.plat === p; return { label: p, checked: on ? 'true' : 'false', style: chip(on, '0,111,238'), pick: () => set({ plat: on ? '' : p }) }; }),
+      start: d.start, end: d.end, today: today,
+      onStart: (e) => set({ start: e.target.value }),
+      onEnd: (e) => set({ end: e.target.value }),
+      noDate: d.noDate, noDateChecked: d.noDate ? 'true' : 'false', noDateBox: box(d.noDate),
+      toggleNoDate: () => set({ noDate: !d.noDate }),
+      dateWrap: 'display: grid; grid-template-columns: 1fr 1fr; gap: 10px; opacity: ' + (d.noDate ? 0.4 : 1) + '; pointer-events: ' + (d.noDate ? 'none' : 'auto') + ';',
+      h: d.h, m: d.m,
+      onH: (e) => set({ h: digits(e.target.value, 4) }),
+      onM: (e) => { const v = digits(e.target.value, 2); set({ m: v === '' ? '' : String(Math.min(59, +v)) }); },
+      noTime: d.noTime, noTimeChecked: d.noTime ? 'true' : 'false', noTimeBox: box(d.noTime),
+      toggleNoTime: () => set({ noTime: !d.noTime }),
+      timeWrap: 'display: grid; grid-template-columns: ' + (mode === 'analog' ? '1fr 1fr 1fr' : '1fr 1fr') + '; gap: 10px; opacity: ' + (d.noTime ? 0.4 : 1) + '; pointer-events: ' + (d.noTime ? 'none' : 'auto') + ';',
+      plays: d.plays, onPlays: (e) => set({ plays: digits(e.target.value, 4) })
+    };
+  }
+  lbEntry(d, mode, title, art, rating, hasReview) {
+    const det = this.lbDetails(d);
+    return { mode: mode, game: title, art: art, status: d.status, rating: det ? (rating || 0) : 0, plat: det ? d.plat : '',
+      start: det && !d.noDate ? d.start : '', end: det && !d.noDate ? d.end : '', noDate: !!d.noDate,
+      h: det && !d.noTime ? (+d.h || 0) : 0, m: det && !d.noTime ? (+d.m || 0) : 0, noTime: !!d.noTime, plays: det ? (+d.plays || 0) : 0,
+      hasReview: !!hasReview, at: Date.now() };
+  }
   constructor(props) {
     super(props);
-    this.state = { tab: 'reviews', rf: 'todas', liked: {}, sheetOpen: false, sRating: 0, sText: '', sTags: [], sDate: '', sWith: [], pk: null, fQuery: '', calY: null, calM: null, saveOpen: false, creating: false, newName: '', toast: '' };
+    this.state = { tab: 'reviews', rf: 'todas', liked: {}, sheetOpen: false, sRating: 0, sText: '', sTags: [], sDate: '', sWith: [], lb: null, pk: null, fQuery: '', calY: null, calM: null, saveOpen: false, creating: false, newName: '', toast: '' };
   }
 
   coverId(title) {
-    const ids = {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de"};
+    const ids = {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de","Overcooked 2":"08358ae88bb5038010ec6a4b29955341","Terraria":"37b60466878dc8bbff14cd1244d38a48","Spiritfarer":"629594ec048e06391d5e857ee7eedeb0","Valorant":"0e54fb099968bd0be86a9f11816aea5b","Minecraft":"72916fb011b937d5cc4484eb544b083e","Fortnite":"f88993be9efaade42973d54da7bc1cdc","Roblox":"a011c0a3b459c0e4862e8c067b108ffa","League of Legends":"2bd3229816ab366a964f85867ec3e7cb","EA Sports FC 26":"f1a2fd35f7d34560cb66ff1a85c03912","Hades II":"c7a0a91859a3f9d57f33fa3b26d516e7","Balatro":"876ec694c0b9782ffcf763b90b957483","Baldur's Gate 3":"6490507b2eb068db99c6cefe6167390f","Clair Obscur: Expedition 33":"4dd7e97fa238c7df3ecdc38e7ca7eca5","Hollow Knight: Silksong":"da218c12c9c3cecc1559235193e9eb1b","Split Fiction":"3d412176c0e6c80c640a2ff9570d5b93","Mario Kart World":"376c72f8268aeb287b74c7d348428ce6","Marvel Rivals":"f399a215df449a526854bb16557e7592","Peak":"ae6b819d861516471db5bac86fb802af","Animal Crossing: New Horizons":"e41a2a7f39a18c962a58f16fd7d7ba9a","Flip 7":"1cb51113d2898c17aa115e4cc0e416fa","Bomb Busters":"a02207c9f69133a74666be0f21a2450d","Ark Nova":"c175bedb524ebead22a41802545ce3da","Brass: Birmingham":"979c7a808a5137f33364a9df2d1414f0","Harmonies":"7695216e80ca93c012b261c81a1f03c4","Sky Team":"302ebd955c99e2f026c10c1069b5ec6c","Heat: Pedal to the Metal":"b9b502cc0ed7a001d04a28d7c85c43aa","Dixit":"0b6a1f17cf0de43902145e7edfe7c1b9","Codenames":"92364de14103f5f849081e41580fe25f","Everdell":"d53a372fecb74622625e7513cf3d38f4","Scythe":"cad56f4980b9715315fa094de182183a","Love Letter":"9f25a857418386fe80f6dce639fd13ff","Dungeons & Dragons":"ef8ec394327e884431515f5d322a182b","Tormenta20":"f163fee498d320fb99ed9f00bc1700f8","Ordem Paranormal RPG":"839bbaec37d25c462840b6ff43caaa51","Chamado de Cthulhu":"2134bc5d9cead0fc198f1147cb62aac7","Vampiro: A Máscara":"7830fb7a374652ac29735b76024a2cff","Pathfinder":"7c57a8550ea4ac5799b97d29713a4670"};
     return ids[title];
   }
 
@@ -509,6 +604,43 @@ class Component extends DCLogic {
   // [título, modo, arte, estúdio, ano, gêneros, meta, descrição]
   games() {
     return [
+      ['Dungeons & Dragons', 'analog', 0, 'Wizards of the Coast', 2014, 'RPG|Fantasia|Narrativo', '3 a 6 jogadores · sessões de 3 a 4 h', 'O RPG de fantasia mais jogado do mundo: um mestre conduz a história e o grupo vive aventuras de masmorras e dragões.'],
+      ['Tormenta20', 'analog', 1, 'Jambô Editora', 2020, 'RPG|Fantasia|Nacional', '3 a 6 jogadores · sessões de 3 a 4 h', 'O maior RPG brasileiro, ambientado no mundo de Arton, com regras pensadas para iniciantes e veteranos.'],
+      ['Ordem Paranormal RPG', 'analog', 2, 'Jambô Editora', 2022, 'RPG|Terror|Investigação', '3 a 5 jogadores · sessões de 3 h', 'Agentes da Ordem investigam o paranormal num RPG de terror nascido da série de Cellbit.'],
+      ['Chamado de Cthulhu', 'analog', 3, 'Chaosium', 1981, 'RPG|Terror|Investigação', '2 a 6 jogadores · sessões de 3 a 4 h', 'Investigadores enfrentam horrores cósmicos inspirados em Lovecraft, onde a sanidade é um recurso.'],
+      ['Vampiro: A Máscara', 'analog', 4, 'Renegade Game Studios', 1991, 'RPG|Horror pessoal|Político', '3 a 5 jogadores · sessões de 3 a 4 h', 'Interprete vampiros escondidos entre os humanos, entre intrigas de clãs e a luta contra a própria Besta.'],
+      ['Pathfinder', 'analog', 5, 'Paizo', 2019, 'RPG|Fantasia|Tático', '3 a 6 jogadores · sessões de 3 a 4 h', 'RPG de fantasia com personagens muito customizáveis e combate tático por ações.'],
+      ['Minecraft', 'digital', 2, 'Mojang Studios', 2011, 'Sandbox|Sobrevivência|Construção', 'PC · Console · Mobile · Multijogador', 'Explore, minere e construa num mundo feito de blocos, sozinho ou com amigos em servidores.'],
+      ['Valorant', 'digital', 4, 'Riot Games', 2020, 'Tiro tático|Competitivo|Gratuito', 'PC · Console · Multijogador', 'Tiro tático 5 contra 5 em que cada agente tem habilidades próprias que mudam a forma de atacar e defender.'],
+      ['Fortnite', 'digital', 5, 'Epic Games', 2017, 'Battle royale|Construção|Gratuito', 'PC · Console · Mobile · Multijogador', 'Battle royale com construção, temporadas que mudam o mapa e modos criados pela comunidade.'],
+      ['Roblox', 'digital', 6, 'Roblox Corporation', 2006, 'Plataforma|Social|Gratuito', 'PC · Console · Mobile · Multijogador', 'Plataforma com milhões de experiências criadas pelos próprios jogadores, de obbys a simuladores.'],
+      ['League of Legends', 'digital', 3, 'Riot Games', 2009, 'MOBA|Competitivo|Gratuito', 'PC · Multijogador', 'Duas equipes de cinco campeões disputam o mapa até destruir o Nexus adversário.'],
+      ['EA Sports FC 26', 'digital', 7, 'EA Sports', 2025, 'Esporte|Futebol|Competitivo', 'PC · Console · Multijogador', 'Simulador de futebol com clubes licenciados, Ultimate Team e partidas online com amigos.'],
+      ['Hades II', 'digital', 8, 'Supergiant Games', 2025, 'Roguelike|Ação|Indie', 'PC · Console · Um jogador', 'Melinoë, irmã de Zagreus, enfrenta o Titã do Tempo num roguelike de ação com mitologia grega.'],
+      ['Balatro', 'digital', 9, 'LocalThunk', 2024, 'Roguelike|Cartas|Indie', 'PC · Console · Mobile · Um jogador', 'Roguelike de construção de baralho inspirado no pôquer, com coringas que quebram as regras.'],
+      ["Baldur's Gate 3", 'digital', 10, 'Larian Studios', 2023, 'RPG|Fantasia|Cooperativo', 'PC · Console · Um jogador e cooperativo', 'RPG baseado em Dungeons & Dragons, com escolhas que mudam a história e campanha cooperativa.'],
+      ['Clair Obscur: Expedition 33', 'digital', 11, 'Sandfall Interactive', 2025, 'RPG|Turnos|Fantasia', 'PC · Console · Um jogador', 'RPG por turnos com reações em tempo real, sobre uma expedição contra a Pintora que apaga a humanidade.'],
+      ['Hollow Knight: Silksong', 'digital', 12, 'Team Cherry', 2025, 'Ação|Aventura|Indie', 'PC · Console · Um jogador', 'Hornet escala um reino desconhecido num metroidvania desenhado à mão, sequência de Hollow Knight.'],
+      ['Split Fiction', 'digital', 13, 'Hazelight Studios', 2025, 'Ação|Aventura|Cooperativo', 'PC · Console · Cooperativo para 2 pessoas', 'Duas escritoras presas nas próprias histórias, uma de ficção científica e outra de fantasia, numa aventura só para duas pessoas.'],
+      ['Mario Kart World', 'digital', 0, 'Nintendo', 2025, 'Corrida|Festa|Multijogador', 'Nintendo Switch 2 · Multijogador', 'Corridas num mundo aberto e conectado, com até 24 pilotos por partida.'],
+      ['Marvel Rivals', 'digital', 1, 'NetEase Games', 2024, 'Tiro|Heróis|Gratuito', 'PC · Console · Multijogador', 'Tiro em equipes de seis heróis e vilões da Marvel, com cenários destrutíveis.'],
+      ['Peak', 'digital', 2, 'Aggro Crab · Landfall', 2025, 'Cooperativo|Escalada|Indie', 'PC · Cooperativo até 4 pessoas', 'Escalada cooperativa até o topo de uma ilha misteriosa, onde ninguém sobe sozinho.'],
+      ['Animal Crossing: New Horizons', 'digital', 3, 'Nintendo', 2020, 'Simulação|Social|Relaxante', 'Nintendo Switch · Um jogador e multijogador', 'Monte a vida numa ilha deserta, decore a casa e receba amigos para visitar.'],
+      ['Overcooked 2', 'digital', 4, 'Ghost Town Games', 2018, 'Cooperativo|Festa|Caos', 'PC · Console · Cooperativo até 4 pessoas', 'Cozinha caótica em equipe: cortar, cozinhar e servir antes que o tempo acabe.'],
+      ['Terraria', 'digital', 5, 'Re-Logic', 2011, 'Sandbox|Aventura|Cooperativo', 'PC · Console · Mobile · Multijogador', 'Explore, construa e enfrente chefes num mundo 2D gerado aleatoriamente.'],
+      ['Spiritfarer', 'digital', 6, 'Thunder Lotus', 2020, 'Gerenciamento|Narrativo|Cooperativo', 'PC · Console · Um jogador e cooperativo', 'Cuide de espíritos a bordo do seu barco antes de levá-los ao além.'],
+      ['Flip 7', 'analog', 7, 'The Op Games', 2024, 'Cartas|Festa|Sorte', '3 a 18 jogadores · 20 min', 'Jogo de cartas de arriscar: compre até virar sete números diferentes, mas um repetido zera a rodada.'],
+      ['Bomb Busters', 'analog', 8, 'Cocktail Games', 2024, 'Cooperativo|Dedução|Cartas', '2 a 5 jogadores · 30 min', 'Esquadrão antibombas cooperativo: deduza os fios dos parceiros sem poder mostrar as cartas.'],
+      ['Ark Nova', 'analog', 9, 'Feuerland Spiele', 2021, 'Estratégia|Cartas|Animais', '1 a 4 jogadores · 90 a 150 min', 'Planeje um zoológico moderno e apoie projetos de conservação com cartas e ações.'],
+      ['Brass: Birmingham', 'analog', 10, 'Roxley', 2018, 'Estratégia|Economia|Rotas', '2 a 4 jogadores · 60 a 120 min', 'Construa indústrias e rotas na Revolução Industrial, em duas eras de canais e ferrovias.'],
+      ['Harmonies', 'analog', 11, 'Libellud', 2024, 'Peças|Natureza|Família', '1 a 4 jogadores · 30 min', 'Monte paisagens com fichas coloridas e crie habitats para os animais do seu tabuleiro.'],
+      ['Sky Team', 'analog', 12, 'Le Scorpion Masqué', 2023, 'Cooperativo|Dados|2 jogadores', '2 jogadores · 15 min', 'Piloto e copiloto pousam um avião juntos usando dados, sem poder conversar sobre eles.'],
+      ['Heat: Pedal to the Metal', 'analog', 13, 'Days of Wonder', 2022, 'Corrida|Cartas|Gestão', '1 a 6 jogadores · 30 a 60 min', 'Corrida de carros dos anos 60 em que acelerar demais superaquece o motor.'],
+      ['Dixit', 'analog', 0, 'Libellud', 2008, 'Festa|Narrativa|Criatividade', '3 a 8 jogadores · 30 min', 'Descreva uma carta ilustrada com uma pista que nem todo mundo vai adivinhar.'],
+      ['Codenames', 'analog', 1, 'Czech Games Edition', 2015, 'Festa|Palavras|Equipes', '2 a 8 jogadores · 15 min', 'Dois espiões-mestres dão pistas de uma palavra para as equipes acharem os agentes certos.'],
+      ['Everdell', 'analog', 2, 'Starling Games', 2018, 'Estratégia|Cartas|Alocação', '1 a 4 jogadores · 40 a 80 min', 'Construa uma cidade de criaturas da floresta ao longo das quatro estações.'],
+      ['Scythe', 'analog', 3, 'Stonemaier Games', 2016, 'Estratégia|Território|Economia', '1 a 5 jogadores · 90 a 115 min', 'Facções disputam território numa Europa alternativa dos anos 1920, com mechs e fazendas.'],
+      ['Love Letter', 'analog', 4, 'Z-Man Games', 2012, 'Cartas|Dedução|Rápido', '2 a 6 jogadores · 20 min', 'Com só 16 cartas, faça sua carta chegar à princesa e elimine os rivais por dedução.'],
       ['Patchwork', 'analog', 3, 'Lookout Games', 2014, 'Estratégia abstrata|Quebra-cabeça|Economia', '2 jogadores · 15 a 30 min', 'Duelo para duas pessoas: compre retalhos e costure a colcha mais bonita e lucrativa.'],
       ['Carcassonne', 'analog', 4, 'Hans im Glück', 2000, 'Peças|Medieval|Território', '2 a 5 jogadores · 30 a 45 min', 'Monte a paisagem peça a peça e coloque seguidores em cidades, estradas e campos para pontuar.'],
       ['Hollow Knight', 'digital', 6, 'Team Cherry', 2017, 'Ação|Aventura|Indie', 'PC · Mac · Linux · Um jogador', 'Explore as cavernas de um reino de insetos arruinado, enfrente chefes difíceis e descubra o mapa aos poucos, em um metroidvania desenhado à mão.'],
@@ -723,7 +855,12 @@ class Component extends DCLogic {
 
   openSheet = (existing) => {
     const ex = existing && existing.rating ? existing : null;
-    this.setState({ sheetOpen: true, sRating: ex ? ex.rating : 0, sText: ex ? (ex.text || '') : '', sTags: ex ? (ex.tags || []).slice() : [], sDate: ex ? (ex.playedOn || '') : '', sWith: ex ? (ex.playedWith || []).slice() : [] });
+    const gi = this.gameInfo((this.props.game || { title: 'Ticket to Ride' }).title, (this.props.game || {}).art);
+    const le = this.lbEntryFor(gi.mode, gi.title);
+    const lb0 = this.lbInit(le);
+    if (!le && ex) lb0.status = 'zerado';
+    if (!le && ex && ex.playedOn) lb0.end = ex.playedOn;
+    this.setState({ lb: lb0, sheetOpen: true, sRating: ex ? ex.rating : ((le && le.rating) || 0), sText: ex ? (ex.text || '') : '', sTags: ex ? (ex.tags || []).slice() : [], sDate: ex ? (ex.playedOn || '') : '', sWith: ex ? (ex.playedWith || []).slice() : [] });
   };
   closeSheet = () => this.setState({ sheetOpen: false });
 
@@ -760,7 +897,7 @@ class Component extends DCLogic {
       const c = pal[p.pal % pal.length];
       return { id: r.id, handle: r.handle, name: p.name, avBg: c.bg, avBody: c.body, avAccent: c.accent, rating: r.rating, text: r.text, likes: r.likes, when: r.when, isMine: false, tags: [] };
     });
-    const mineRev = mine ? [{ id: mine.id, handle: '@marina.rolls', name: 'Carol Guimarães', avBg: pal[0].bg, avBody: pal[0].body, avAccent: pal[0].accent, rating: mine.rating, text: mine.text || '', likes: 0, when: mine.when || 'agora', isMine: true, tags: mine.tags || [], raw: mine }] : [];
+    const mineRev = mine ? [{ id: mine.id, handle: '@marina.rolls', name: this.props.myName || 'Carol Guimarães', avBg: pal[0].bg, avBody: pal[0].body, avAccent: pal[0].accent, rating: mine.rating, text: mine.text || '', likes: 0, when: mine.when || 'agora', isMine: true, tags: mine.tags || [], raw: mine }] : [];
 
     const friendRevs = rev.filter((r) => friends.indexOf(r.handle) >= 0);
     const friendsAvg = friendRevs.length ? friendRevs.reduce((a, r) => a + r.rating, 0) / friendRevs.length : 0;
@@ -865,12 +1002,15 @@ class Component extends DCLogic {
         onPick: () => this.setState({ sWith: on ? withSel.filter((h) => h !== f.handle) : withSel.concat([f.handle]) }) };
     });
     const withChips = withSel.map((h) => { const f = friendList.filter((x) => x.handle === h)[0]; return { first: f ? String(f.name).split(' ')[0] : h, uri: (this.props.avatars || {})[h] || '', onRemove: () => this.setState({ sWith: withSel.filter((x) => x !== h) }) }; });
-    const valid = s.sRating >= 1;
+    const lbD = s.lb || this.lbInit(null);
+    const lb = this.lbVals(lbD, (patch) => this.setState((p) => ({ lb: Object.assign({}, p.lb || this.lbInit(null), patch) })), info.mode, accent);
+    const willReview = lb.details && s.sRating >= 1;
+    const valid = !!lbD.status;
 
     return {
       accent: accent,
       art: art,
-      game: { title: info.title, studio: info.studio, year: info.year, kindLabel: info.mode === 'digital' ? 'Jogo digital' : 'Jogo de mesa', genres: info.genres.map((x) => ({ label: x })), meta: info.meta, desc: info.desc, credit: info.mode === 'analog' ? 'Dados e capa: BoardGameGeek' : 'Dados e capa: Steam' },
+      game: { title: info.title, studio: info.studio, year: info.year, kindLabel: info.mode === 'digital' ? 'Digital' : 'Analógico', kindBg: info.mode === 'digital' ? 'rgba(0,111,238,0.16)' : 'rgba(245,165,36,0.18)', kindColor: info.mode === 'digital' ? 'var(--t-accsoft,#8FC7FF)' : 'var(--t-amber,#F5C451)', genres: info.genres.map((x) => ({ label: x })), meta: info.meta, desc: info.desc, credit: info.mode === 'analog' ? 'Dados e capa: BoardGameGeek' : 'Dados e capa: Steam' },
       goBack: () => { if (this.props.back) this.props.back(); },
       stats: {
         avgLabel: avg.toFixed(1).replace('.', ','),
@@ -959,15 +1099,23 @@ class Component extends DCLogic {
       withChips: withChips,
       friendBtnLabel: withSel.length === 0 ? 'Marcar amigos' : (withSel.length === 1 ? '1 amigo marcado' : withSel.length + ' amigos marcados'),
       friendBtnColor: withSel.length === 0 ? 'var(--t-faint,#71717A)' : 'var(--t-text,#ECEDEE)',
-      publishLabel: valid ? (mine ? 'Salvar avaliação' : 'Publicar avaliação') : 'Dê uma nota',
+      lb: lb,
+      publishLabel: !valid ? 'Escolha um status' : (willReview ? (mine ? 'Salvar avaliação' : 'Publicar avaliação') : 'Salvar na estante'),
       publishStyle: 'width: 100%; height: 50px; border: none; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: ' + (valid ? 'pointer' : 'default') + '; background: ' + (valid ? accent : 'var(--t-card3,#27272A)') + '; color: ' + (valid ? '#FFFFFF' : 'var(--t-faint,#71717A)') + ';',
       publish: () => {
         if (!valid) return;
-        if (mine && this.props.deleteReview) this.props.deleteReview(mine.id);
-        const review = { id: 'me' + Date.now(), mode: info.mode, game: info.title, gameIdx: info.art, rating: s.sRating, text: (s.sText || '').trim(), tags: [], playedOn: s.sDate || '', playedWith: (s.sWith || []).slice() };
-        if (this.props.publishReview) this.props.publishReview(review);
-        this.setState({ sheetOpen: false, tab: 'reviews', rf: 'todas' });
-        this.flash('Avaliação publicada.');
+        if (this.props.saveLibEntry) this.props.saveLibEntry(this.lbEntry(lbD, info.mode, info.title, info.art, s.sRating, willReview || !!mine));
+        if (willReview) {
+          if (mine && this.props.deleteReview) this.props.deleteReview(mine.id);
+          const pd = lbD.noDate ? '' : (lbD.end || lbD.start || '');
+          const review = { id: 'me' + Date.now(), mode: info.mode, game: info.title, gameIdx: info.art, rating: s.sRating, text: (s.sText || '').trim(), tags: [], playedOn: pd, playedWith: (s.sWith || []).slice() };
+          if (this.props.publishReview) this.props.publishReview(review);
+          this.setState({ sheetOpen: false, tab: 'reviews', rf: 'todas' });
+          this.flash(mine ? 'Avaliação atualizada.' : 'Avaliação publicada.');
+        } else {
+          this.setState({ sheetOpen: false });
+          this.flash('Jogo salvo na sua estante.');
+        }
       },
       toastStyle: 'position: absolute; top: 14px; left: 50%; transform: translateX(-50%) translateY(' + (s.toast ? '0' : '-160%') + '); transition: transform .25s ease, opacity .25s ease; pointer-events: none; opacity: ' + (s.toast ? '1' : '0') + '; background: var(--t-card3,#28282C); border: 1px solid rgba(var(--t-ink,255,255,255),0.16); color: var(--t-text,#ECEDEE); font-size: 12.5px; font-weight: 600; padding: 10px 16px; border-radius: 999px; z-index: 60; white-space: nowrap;',
       toastText: s.toast,

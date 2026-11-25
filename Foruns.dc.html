@@ -31,6 +31,7 @@
   <sc-if value="{{showHome}}" hint-placeholder-val="{{true}}">
   <div style="position: absolute; inset: 0; overflow-y: auto; padding-bottom: 32px;">
 
+<div style="position: sticky; top: 0; z-index: 5; background: var(--t-bg,#000000); padding-bottom: 10px;">
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 0; height: 55px;">
       <div class="fr-title" style="font-size: 24px; font-weight: 700;">Fóruns</div>
       <button class="hit" type="button" onClick="{{openComposer}}" style="position: relative; height: 38px; padding: 0 14px 0 11px; border: none; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">
@@ -38,6 +39,7 @@
       </button>
     </div>
 
+</div>
     <div style="padding: 14px 16px 0;">
       <label style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; background: var(--t-card2,#212124); border: 1px solid rgba(var(--t-ink,255,255,255),0.08); border-radius: 12px;">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--t-muted,#A1A1AA)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
@@ -120,7 +122,7 @@
                 <rect x="9" y="17" width="6" height="2" fill="{{t.avAccent}}"></rect>
               <image href="{{t.avUri}}" x="0" y="0" width="24" height="24"></image></svg>
               <span style="font-size: 12px; font-weight: 600; color: var(--t-sec,#D4D4D8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;">{{t.authorName}}</span>
-              <sc-if value="{{t.isFriend}}" hint-placeholder-val="{{false}}"><span style="height: 17px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: rgba(0,111,238,0.16); color: var(--t-accsoft,#8FC7FF); flex-shrink: 0;">Amigo</span></sc-if>
+              <sc-if value="{{t.isFriend}}" hint-placeholder-val="{{false}}"><span style="height: 17px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: rgba(var(--t-ink,255,255,255),0.1); color: var(--t-sec,#D4D4D8); flex-shrink: 0;">Amigo</span></sc-if>
               <span style="flex: 1;"></span>
               <span style="display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--t-muted,#A1A1AA); flex-shrink: 0;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--t-muted,#A1A1AA)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"></path></svg>{{t.likeCount}}
@@ -191,7 +193,7 @@
           <rect x="9" y="17" width="6" height="2" fill="{{th.avAccent}}"></rect>
         <image href="{{th.avUri}}" x="0" y="0" width="24" height="24"></image></svg>
         <div style="display: flex; flex-direction: column; min-width: 0;">
-          <div style="font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 6px;">{{th.authorName}}<sc-if value="{{th.isFriend}}" hint-placeholder-val="{{false}}"><span style="height: 17px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: rgba(0,111,238,0.16); color: var(--t-accsoft,#8FC7FF);">Amigo</span></sc-if></div>
+          <div style="font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 6px;">{{th.authorName}}<sc-if value="{{th.isFriend}}" hint-placeholder-val="{{false}}"><span style="height: 17px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: rgba(var(--t-ink,255,255,255),0.1); color: var(--t-sec,#D4D4D8);">Amigo</span></sc-if></div>
           <div style="font-size: 11.5px; color: var(--t-muted2,#8E8E99);">iniciou esta discussão · {{th.when}}</div>
         </div>
       </button>
@@ -240,7 +242,7 @@
               <image href="{{r.avUri}}" x="0" y="0" width="24" height="24"></image></svg>
             </button>
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px;">
-              <div style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700;">{{r.name}}<sc-if value="{{r.isFriend}}" hint-placeholder-val="{{false}}"><span style="height: 17px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: rgba(0,111,238,0.16); color: var(--t-accsoft,#8FC7FF);">Amigo</span></sc-if><span style="font-weight: 500; color: var(--t-muted2,#8E8E99);">· {{r.when}}</span></div>
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700;">{{r.name}}<sc-if value="{{r.isFriend}}" hint-placeholder-val="{{false}}"><span style="height: 17px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: rgba(var(--t-ink,255,255,255),0.1); color: var(--t-sec,#D4D4D8);">Amigo</span></sc-if><span style="font-weight: 500; color: var(--t-muted2,#8E8E99);">· {{r.when}}</span></div>
               <div style="font-size: 13.5px; line-height: 1.5; color: var(--t-text,#E4E4E7); text-wrap: pretty;">{{r.text}}</div>
               <button type="button" onClick="{{r.toggleLike}}" style="align-self: flex-start; display: flex; align-items: center; gap: 5px; border: none; background: transparent; cursor: pointer; padding: 2px 0 0;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="{{r.likeFill}}" stroke="{{r.likeStroke}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"></path></svg>
@@ -327,7 +329,7 @@ class Component extends DCLogic {
   }
 
   coverId(title) {
-    const ids = {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de"};
+    const ids = {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de","Overcooked 2":"08358ae88bb5038010ec6a4b29955341","Terraria":"37b60466878dc8bbff14cd1244d38a48","Spiritfarer":"629594ec048e06391d5e857ee7eedeb0","Valorant":"0e54fb099968bd0be86a9f11816aea5b","Minecraft":"72916fb011b937d5cc4484eb544b083e","Fortnite":"f88993be9efaade42973d54da7bc1cdc","Roblox":"a011c0a3b459c0e4862e8c067b108ffa","League of Legends":"2bd3229816ab366a964f85867ec3e7cb","EA Sports FC 26":"f1a2fd35f7d34560cb66ff1a85c03912","Hades II":"c7a0a91859a3f9d57f33fa3b26d516e7","Balatro":"876ec694c0b9782ffcf763b90b957483","Baldur's Gate 3":"6490507b2eb068db99c6cefe6167390f","Clair Obscur: Expedition 33":"4dd7e97fa238c7df3ecdc38e7ca7eca5","Hollow Knight: Silksong":"da218c12c9c3cecc1559235193e9eb1b","Split Fiction":"3d412176c0e6c80c640a2ff9570d5b93","Mario Kart World":"376c72f8268aeb287b74c7d348428ce6","Marvel Rivals":"f399a215df449a526854bb16557e7592","Peak":"ae6b819d861516471db5bac86fb802af","Animal Crossing: New Horizons":"e41a2a7f39a18c962a58f16fd7d7ba9a","Flip 7":"1cb51113d2898c17aa115e4cc0e416fa","Bomb Busters":"a02207c9f69133a74666be0f21a2450d","Ark Nova":"c175bedb524ebead22a41802545ce3da","Brass: Birmingham":"979c7a808a5137f33364a9df2d1414f0","Harmonies":"7695216e80ca93c012b261c81a1f03c4","Sky Team":"302ebd955c99e2f026c10c1069b5ec6c","Heat: Pedal to the Metal":"b9b502cc0ed7a001d04a28d7c85c43aa","Dixit":"0b6a1f17cf0de43902145e7edfe7c1b9","Codenames":"92364de14103f5f849081e41580fe25f","Everdell":"d53a372fecb74622625e7513cf3d38f4","Scythe":"cad56f4980b9715315fa094de182183a","Love Letter":"9f25a857418386fe80f6dce639fd13ff","Dungeons & Dragons":"ef8ec394327e884431515f5d322a182b","Tormenta20":"f163fee498d320fb99ed9f00bc1700f8","Ordem Paranormal RPG":"839bbaec37d25c462840b6ff43caaa51","Chamado de Cthulhu":"2134bc5d9cead0fc198f1147cb62aac7","Vampiro: A Máscara":"7830fb7a374652ac29735b76024a2cff","Pathfinder":"7c57a8550ea4ac5799b97d29713a4670"};
     return ids[title];
   }
 
@@ -570,7 +572,7 @@ class Component extends DCLogic {
         likeCount: t.likes + (liked[likeKey] ? 1 : 0),
         likeFill: liked[likeKey] ? accent : 'none', likeStroke: liked[likeKey] ? accent : 'var(--t-muted,#A1A1AA)',
         replyCount: t.count + myR.length,
-        modeLabel: t.mode === 'analog' ? 'Jogo de mesa' : 'Jogo digital',
+        modeLabel: t.mode === 'analog' ? 'Analógico' : 'Digital',
         hasGame: !t.mine,
         coverCursor: t.mine ? 'default' : 'pointer',
         openGame: () => { if (!t.mine && this.props.openGame) this.props.openGame(t.game, t.art); },

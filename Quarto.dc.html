@@ -91,6 +91,26 @@
       </sc-if>
     </div>
     <sc-if value="{{decoHint}}" hint-placeholder-val="{{false}}"><div style="{{hintStyle}}">{{stageHint}}</div></sc-if>
+    <div style="position: absolute; left: 56px; top: 10px; z-index: 12; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;">
+      <button class="hit" type="button" onClick="{{todToggle}}" aria-label="Horário do quarto: {{todClock}}, {{todPhase}}" aria-expanded="{{todOpen}}" style="{{todBtnStyle}}">
+        <sc-if value="{{todDay}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+        <sc-if value="{{todNight}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+        <span>{{todClock}}</span>
+      </button>
+      <sc-if value="{{todOpen}}" hint-placeholder-val="{{false}}">
+        <div style="width: 236px; padding: 12px 12px 10px; border-radius: 16px; background: var(--t-card2,#212124); border: 1px solid rgba(var(--t-ink,255,255,255),0.12); box-shadow: 0 10px 28px rgba(0,0,0,0.4);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div style="min-width: 0;">
+              <div style="font-size: 13px; font-weight: 800; color: var(--t-text,#ECEDEE);">{{todPhase}} · {{todClock}}</div>
+              <div style="font-size: 11px; color: var(--t-muted,#A1A1AA);">Luz do quarto segue a hora</div>
+            </div>
+            <button type="button" onClick="{{todNow}}" aria-pressed="{{todNotManual}}" style="flex: none; height: 30px; padding: 0 12px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 700; border: 1px solid {{accent}}; background: {{accent}}; color: #FFFFFF;">Agora</button>
+          </div>
+          <input type="range" min="0" max="1439" step="5" value="{{todMin}}" onInput="{{todSlide}}" onChange="{{todSlide}}" aria-label="Simular horário do dia" style="width: 100%; height: 28px; margin-top: 8px; accent-color: #F5C451; cursor: pointer;">
+          <div style="display: flex; justify-content: space-between; font-size: 10.5px; color: var(--t-muted2,#8E8E99);"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>24h</span></div>
+        </div>
+      </sc-if>
+    </div>
     <sc-if value="{{musicChipOn}}" hint-placeholder-val="{{true}}">
       <div style="position: absolute; right: 12px; top: 10px; z-index: 12; display: flex; align-items: center; gap: 6px;">
         <button class="hit" type="button" onClick="{{chipTap}}" aria-label="Música do quarto" style="position: relative; height: 36px; max-width: 170px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid rgba(var(--t-ink,255,255,255),0.16); background: rgba(var(--t-bg2rgb,9,9,11),0.78); color: var(--t-text,#ECEDEE); cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 12.5px; font-weight: 700;">
@@ -142,6 +162,37 @@
     </sc-if>
     <sc-if value="{{showTipsBtn}}" hint-placeholder-val="{{true}}">
       <button class="hit" type="button" aria-label="Como usar o quarto" aria-expanded="{{tipsExpanded}}" onClick="{{toggleTips}}" style="position: absolute; left: 12px; top: 10px; z-index: 12; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid rgba(var(--t-ink,255,255,255),0.16); background: {{tipsBtnBg}}; color: var(--t-text,#ECEDEE); cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 11v5.5M12 7.6h.01"></path></svg></button>
+    </sc-if>
+    <sc-if value="{{gameOpen}}" hint-placeholder-val="{{false}}">
+      <div role="dialog" aria-label="Fliperama: jogo da cobrinha" style="position: absolute; inset: 0; z-index: 40; background: rgba(6,8,10,0.86); display: flex; align-items: center; justify-content: center; padding: 14px;">
+        <div style="width: 100%; max-width: 330px; border-radius: 22px; background: #1B1B22; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 0 0 3px #2B2B36, 0 18px 50px rgba(0,0,0,0.55), 0 0 36px rgba(232,111,160,0.22); padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 10px; color: #ECEDEE;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="flex: 1; min-width: 0; font-size: 13px; font-weight: 700; color: #ECEDEE; font-variant-numeric: tabular-nums; white-space: nowrap;"><span style="color: #E86FA0; font-weight: 800;">{{gameScore}}</span> pts · recorde {{gameBest}}</div>
+            <button class="hit" type="button" aria-label="Reiniciar" onClick="{{gameRestart}}" style="position: relative; width: 32px; height: 32px; padding: 0; border: none; border-radius: 10px; background: #2B2B36; color: #ECEDEE; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg></button>
+            <button class="hit" type="button" aria-label="Pausar" onClick="{{gamePause}}" style="position: relative; width: 32px; height: 32px; padding: 0; border: none; border-radius: 10px; background: #2B2B36; color: #ECEDEE; cursor: pointer; font-size: 13px; font-weight: 800;">{{gamePauseGlyph}}</button>
+            <button class="hit" type="button" aria-label="Fechar jogo" onClick="{{gameClose}}" style="position: relative; width: 32px; height: 32px; padding: 0; border: none; border-radius: 10px; background: #2B2B36; color: #ECEDEE; cursor: pointer; font-size: 16px; line-height: 1;">×</button>
+          </div>
+          <div style="position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; border: 3px solid #0B0B10; background: #112019; touch-action: none;">
+            <img class="qt-px" src="{{gameBoard}}" onPointerDown="{{gameDown2}}" onPointerUp="{{gameUp2}}" alt="Tabuleiro da cobrinha" style="position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none;">
+            <sc-if value="{{gameMsg}}" hint-placeholder-val="{{true}}">
+              <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; background: linear-gradient(to top, rgba(8,12,10,0.82) 0%, rgba(8,12,10,0.55) 40%, rgba(8,12,10,0) 70%); text-align: center; padding: 14px 16px 18px; pointer-events: none;">
+                <div style="font-size: 18px; font-weight: 800; color: #ECEDEE;">{{gameMsgTitle}}</div>
+                <div style="font-size: 12px; color: #B8C2BC; line-height: 1.4;">{{gameMsgSub}}</div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 14px;">
+            <div style="display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); gap: 6px;">
+              <span></span>
+              <button class="hit" type="button" aria-label="Cima" onClick="{{gameUp}}" style="position: relative; border: none; border-radius: 12px; background: #2B2B36; color: #ECEDEE; cursor: pointer; font-size: 16px;">▲</button>
+              <span></span>
+              <button class="hit" type="button" aria-label="Esquerda" onClick="{{gameLeft}}" style="position: relative; border: none; border-radius: 12px; background: #2B2B36; color: #ECEDEE; cursor: pointer; font-size: 16px;">◀</button>
+              <button class="hit" type="button" aria-label="Baixo" onClick="{{gameDown}}" style="position: relative; border: none; border-radius: 12px; background: #2B2B36; color: #ECEDEE; cursor: pointer; font-size: 16px;">▼</button>
+              <button class="hit" type="button" aria-label="Direita" onClick="{{gameRight}}" style="position: relative; border: none; border-radius: 12px; background: #2B2B36; color: #ECEDEE; cursor: pointer; font-size: 16px;">▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </sc-if>
     <sc-if value="{{tipsOpen}}" hint-placeholder-val="{{false}}">
       <button type="button" aria-label="Fechar dicas" onClick="{{toggleTips}}" style="position: absolute; inset: 0; z-index: 10; padding: 0; border: none; background: rgba(0,0,0,0.35); cursor: default;"></button>
@@ -380,7 +431,7 @@
         <span style="font-size: 12.5px; color: var(--t-muted,#A1A1AA);">{{inviteSub}}</span>
         <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--t-muted,#A1A1AA); flex: none;">
           <span style="display: inline-flex; align-items: center; gap: 4px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #17C964;"></span>Disponível</span>
-          <span style="display: inline-flex; align-items: center; gap: 4px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5A524;"></span>Ausente</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5A524;"></span>Ocupado</span>
         </span>
       </div>
       <sc-for list="{{friendRows}}" as="fr" hint-placeholder-count="3">
@@ -524,7 +575,9 @@ class Component extends DCLogic {
       nextId: (props.room && props.room.nextId) || 30,
       floor: (props.room && props.room.floor) || 0, wall: (props.room && props.room.wall) || 0,
       me: { x: 2.5, y: 5.5, path: [], face: 1, step: 0 },
-      guests: [], bubbles: [], log: [], draft: '', inviteOpen: false, toast: '', unread: 0
+      guests: [], bubbles: [], log: [], draft: '', inviteOpen: false, toast: '', unread: 0,
+      todManual: null, todOpen: false, todTick: 0,
+      ceilOn: !!(props.room && props.room.ceil), game: null, gtick: 0
     };
   }
 
@@ -535,7 +588,8 @@ class Component extends DCLogic {
     if (!this.state.welcomeOpen) this.later(30000, () => this.setState({ glowOff: true }));
     this.later(60, () => this.syncMusic());
     this._vi = setInterval(() => this.syncMusic(), 400);
-    this.later(300, () => { const st = this.state; if (this.props.saveRoom && !st.visit) this.props.saveRoom({ items: st.items, floor: st.floor, wall: st.wall, nextId: st.nextId, v2: true, v3: true, lv: 2, tv: 1, name: st.roomName, privacy: st.privacy, preview: this.previewUri(), track: st.track }); });
+    this._ti = setInterval(() => { if (this.state.todManual == null) this.setState({ todTick: Date.now() }); }, 20000);
+    this.later(300, () => { const st = this.state; if (this.props.saveRoom && !st.visit) this.props.saveRoom({ items: st.items, floor: st.floor, wall: st.wall, nextId: st.nextId, v2: true, v3: true, v4: true, v5: true, ceil: st.ceilOn, lv: 2, tv: 1, name: st.roomName, privacy: st.privacy, preview: this.previewUri(), track: st.track }); });
   }
   componentDidUpdate(pp, ps) {
     const s = this.state;
@@ -543,9 +597,9 @@ class Component extends DCLogic {
     if (this.props.visitHandle && this.props.visitHandle !== pp.visitHandle && (!s.visit || s.visit.h !== this.props.visitHandle)) {
       const f = this.friendsDefs().find((x) => x.h === this.props.visitHandle); if (f) this.later(30, () => this.visitFriend(f, true));
     }
-    if (this.props.saveRoom && !s.visit && !ps.visit && (ps.items !== s.items || ps.floor !== s.floor || ps.wall !== s.wall || ps.roomName !== s.roomName || ps.privacy !== s.privacy || ps.track !== s.track)) this.props.saveRoom({ items: s.items, floor: s.floor, wall: s.wall, nextId: s.nextId, v2: true, v3: true, lv: 2, tv: 1, name: s.roomName, privacy: s.privacy, preview: this.previewUri(), track: s.track });
+    if (this.props.saveRoom && !s.visit && !ps.visit && (ps.items !== s.items || ps.floor !== s.floor || ps.wall !== s.wall || ps.roomName !== s.roomName || ps.privacy !== s.privacy || ps.track !== s.track || ps.ceilOn !== s.ceilOn)) this.props.saveRoom({ items: s.items, floor: s.floor, wall: s.wall, nextId: s.nextId, v2: true, v3: true, v4: true, v5: true, ceil: s.ceilOn, lv: 2, tv: 1, name: s.roomName, privacy: s.privacy, preview: this.previewUri(), track: s.track });
   }
-  componentWillUnmount() { if (this._vi) clearInterval(this._vi); this.musicStop(true); if (this._unlock) { window.removeEventListener('pointerdown', this._unlock); window.removeEventListener('keydown', this._unlock); } this.timers.forEach((t) => clearTimeout(t)); if (this.tick) clearInterval(this.tick); }
+  componentWillUnmount() { this.gameStop(); if (this._vi) clearInterval(this._vi); if (this._ti) clearInterval(this._ti); this.musicStop(true); if (this._unlock) { window.removeEventListener('pointerdown', this._unlock); window.removeEventListener('keydown', this._unlock); } this.timers.forEach((t) => clearTimeout(t)); if (this.tick) clearInterval(this.tick); }
   later(ms, fn) { const t = setTimeout(fn, ms); this.timers.push(t); return t; }
 
   // ---------- catálogo ----------
@@ -574,6 +628,7 @@ class Component extends DCLogic {
       quadro: { name: 'Quadro paisagem', cat: 'decoracao', wall: 2 },
       mapa: { name: 'Mapa de RPG', cat: 'decoracao', wall: 2 },
       relogio: { name: 'Relógio', cat: 'decoracao', wall: 1 },
+      interruptor: { name: 'Interruptor', cat: 'decoracao', wall: 1 },
       janela: { name: 'Janela', cat: 'decoracao', wall: 2 },
       tapete: { name: 'Tapete grande', cat: 'decoracao', W: 3, D: 3, flat: true },
       tapete2: { name: 'Tapete redondo', cat: 'decoracao', W: 2, D: 2, flat: true },
@@ -589,19 +644,32 @@ class Component extends DCLogic {
     for (const p of [2, 0, 4]) { w.pos = p; if (this.wallFits(items, w)) return items.concat([Object.assign({}, w)]); }
     return items;
   }
+  withSwitch(items) {
+    if (items.some((i) => i.type === 'interruptor')) return items;
+    const w = { id: 951, type: 'interruptor', wall: 'L', pos: 6, rot: 0 };
+    for (const wl of ['L', 'R']) for (const p of [6, 5, 4, 3, 1, 0, 2]) { w.wall = wl; w.pos = p; if (this.wallFits(items, w)) return items.concat([Object.assign({}, w)]); }
+    return items;
+  }
+  withArcade(items) {
+    if (items.some((i) => i.type === 'arcade')) return items;
+    const tries = [[0, 6, 1],[0, 1, 1], [6, 6, 0], [1, 0, 0], [6, 1, 0]];
+    for (const t of tries) { const a = { id: 952, type: 'arcade', x: t[0], y: t[1], rot: t[2] }; if (this.fits(items, a)) return items.concat([a]); }
+    return items;
+  }
   initialItems(room) {
     const defs = this.catalogDefs();
     if (!room || !room.items || room.lv !== 2) return this.defaultItems();
     let items = room.items.filter((i) => defs[i.type]).map((i) => (i.id >= 1000 ? Object.assign({}, i, { id: 950 }) : i));
     if (!room.v2) items = items.concat([{ id: 900, type: 'poster_peao', wall: 'L', pos: 2, rot: 0 }]);
     if (!room.v3) items = this.withWindow(items);
+    if (!room.v4) items = this.withSwitch(items);
+    if (!room.v5) items = this.withArcade(items);
     return items;
   }
   defaultItems() {
     return [
       { id: 1, type: 'cama', x: 6, y: 0, rot: 0 },
       { id: 2, type: 'estante', x: 2, y: 0, rot: 0 },
-      { id: 3, type: 'vaso', x: 0, y: 0, rot: 0 },
       { id: 4, type: 'luminaria', x: 5, y: 0, rot: 0 },
       { id: 5, type: 'rack', x: 0, y: 2, rot: 1 },
       { id: 6, type: 'tapete', x: 3, y: 3, rot: 0 },
@@ -610,7 +678,9 @@ class Component extends DCLogic {
       { id: 9, type: 'pufe2', x: 4, y: 5, rot: 0 },
       { id: 10, type: 'poster_peao', wall: 'L', pos: 2, rot: 0 },
       { id: 11, type: 'caixasom', x: 0, y: 4, rot: 1 },
-      { id: 12, type: 'janela', wall: 'R', pos: 2, rot: 0 }
+      { id: 12, type: 'janela', wall: 'R', pos: 2, rot: 0 },
+      { id: 13, type: 'interruptor', wall: 'L', pos: 6, rot: 0 },
+      { id: 14, type: 'arcade', x: 0, y: 1, rot: 1 }
     ];
   }
   floorsPal() {
@@ -838,6 +908,82 @@ class Component extends DCLogic {
     }
   }
 
+
+  // ---------- joguinho da cobrinha (fliperama) ----------
+  gameOpen() {
+    let best = 0; try { best = Number(localStorage.getItem('circulo-snake-best')) || 0; } catch (e) {}
+    this.gameStop();
+    this._g = { n: 16, snake: [[8, 8], [7, 8], [6, 8]], dir: [1, 0], next: [1, 0], food: [12, 8], score: 0, best: best, over: false, paused: false, started: false, dead: 0 };
+    this._g.food = this.gameFood();
+    this.setState({ game: true, menuFor: null, tipsOpen: false, shelfOpen: null, gtick: Date.now() });
+    this._gk = (e) => {
+      const m = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] }[e.key];
+      if (m) { e.preventDefault(); this.gameDir(m[0], m[1]); } else if (e.key === ' ' || e.key === 'p') { e.preventDefault(); this.gamePause(); } else if (e.key === 'Escape') this.gameClose();
+    };
+    window.addEventListener('keydown', this._gk);
+  }
+  gameStop() { if (this._gi) { clearTimeout(this._gi); this._gi = null; } if (this._gk) { window.removeEventListener('keydown', this._gk); this._gk = null; } }
+  gameClose = () => { this.gameStop(); this._g = null; this.setState({ game: null }); };
+  gameFood() { const g = this._g; let f; do { f = [Math.floor(Math.random() * g.n), Math.floor(Math.random() * g.n)]; } while (g.snake.some((q) => q[0] === f[0] && q[1] === f[1])); return f; }
+  gameDir(dx, dy) {
+    const g = this._g; if (!g || g.over) return;
+    if (g.dir[0] === -dx && g.dir[1] === -dy && g.snake.length > 1) return;
+    g.next = [dx, dy];
+    if (!g.started) { g.started = true; g.paused = false; this.gameLoop(); }
+    this.setState({ gtick: Date.now() });
+  }
+  gameLoop() {
+    const g = this._g; if (!g) return;
+    if (this._gi) clearTimeout(this._gi);
+    this._gi = setTimeout(() => this.gameStep(), Math.max(70, 150 - g.score * 4));
+  }
+  gameStep() {
+    const g = this._g; if (!g || g.over || g.paused) return;
+    g.dir = g.next; const h = g.snake[0], nh = [h[0] + g.dir[0], h[1] + g.dir[1]];
+    const eat = nh[0] === g.food[0] && nh[1] === g.food[1];
+    const body = eat ? g.snake : g.snake.slice(0, -1);
+    if (nh[0] < 0 || nh[1] < 0 || nh[0] >= g.n || nh[1] >= g.n || body.some((q) => q[0] === nh[0] && q[1] === nh[1])) {
+      g.over = true; g.dead = 1;
+      if (g.score > g.best) { g.best = g.score; try { localStorage.setItem('circulo-snake-best', String(g.best)); } catch (e) {} }
+      this.gameBeep(180, 0.25); this.setState({ gtick: Date.now() }); return;
+    }
+    g.snake.unshift(nh);
+    if (eat) { g.score += 1; g.food = this.gameFood(); this.gameBeep(660 + Math.min(g.score, 12) * 30, 0.08); } else g.snake.pop();
+    this.setState({ gtick: Date.now() }); this.gameLoop();
+  }
+  gameBeep(f, d) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      if (!this._ac) this._ac = new AC(); const ac = this._ac; if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(), gn = ac.createGain(), t = ac.currentTime;
+      o.type = 'square'; o.frequency.setValueAtTime(f, t); gn.gain.setValueAtTime(0.05, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(gn); gn.connect(ac.destination); o.start(t); o.stop(t + d + 0.02);
+    } catch (e) {}
+  }
+  gamePause = () => { const g = this._g; if (!g || g.over || !g.started) return; g.paused = !g.paused; if (!g.paused) this.gameLoop(); this.setState({ gtick: Date.now() }); };
+  gameRestart = () => { const best = this._g ? this._g.best : 0; this.gameOpen(); if (this._g) this._g.best = Math.max(best, this._g.best); };
+  gameUp = () => this.gameDir(0, -1);
+  gameDown = () => this.gameDir(0, 1);
+  gameLeft = () => this.gameDir(-1, 0);
+  gameRight = () => this.gameDir(1, 0);
+  gameDown2 = (e) => { this._gp = [e.clientX, e.clientY]; };
+  gameUp2 = (e) => {
+    if (!this._gp) return; const dx = e.clientX - this._gp[0], dy = e.clientY - this._gp[1]; this._gp = null;
+    if (Math.abs(dx) < 14 && Math.abs(dy) < 14) return;
+    if (Math.abs(dx) > Math.abs(dy)) this.gameDir(dx > 0 ? 1 : -1, 0); else this.gameDir(0, dy > 0 ? 1 : -1);
+  };
+  gameUri() {
+    const g = this._g; if (!g) return '';
+    const C = 4, n = g.n, b = this.buf(n * C, n * C, 0, 0), px = b.px, W = n * C;
+    const col = (c) => { const r = this.rgb(c); return ((255 << 24) | (r[2] << 16) | (r[1] << 8) | r[0]) >>> 0; };
+    const fill = (cx, cy, c, inset) => { const v = col(c); for (let y = inset; y < C - inset; y++) for (let x = inset; x < C - inset; x++) px[(cy * C + y) * W + cx * C + x] = v; };
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) fill(x, y, (x + y) % 2 ? '#1F3A2C' : '#1A3225', 0);
+    const f = g.food; fill(f[0], f[1], '#E5484D', 0); px[(f[1] * C) * W + f[0] * C] = 0; px[(f[1] * C) * W + f[0] * C + 3] = 0; px[(f[1] * C + 3) * W + f[0] * C] = 0; px[(f[1] * C + 3) * W + f[0] * C + 3] = 0; px[(f[1] * C + 1) * W + f[0] * C + 1] = col('#FFB3B5');
+    g.snake.forEach((q, i) => { fill(q[0], q[1], g.dead ? '#7A8A80' : (i === 0 ? '#9BF08A' : (i % 2 ? '#4CC46B' : '#3FB35E')), 0); });
+    const hd = g.snake[0]; if (hd) { const dk = col('#10261A'), o = g.dir[1] ? [[0, 1], [3, 1]] : [[1, 0], [1, 3]]; const e0 = g.dir[1] ? (g.dir[1] > 0 ? 2 : 1) : null; const E = g.dir[1] ? [[0, e0], [3, e0]] : [[g.dir[0] > 0 ? 2 : 1, 0], [g.dir[0] > 0 ? 2 : 1, 3]]; E.forEach((q) => { px[(hd[1] * C + q[1]) * W + hd[0] * C + q[0]] = dk; }); }
+    return this.toUri(b);
+  }
+
   // ---------- itens de parede ----------
   drawWall(b, it) {
     const d = this.catalogDefs()[it.type], T = this.T, span = d.wall * T, id = it.id, L = it.wall === 'L', base = it.pos * T, self = this;
@@ -883,6 +1029,13 @@ class Component extends DCLogic {
         R(5, 5, 38, 41, dk); R(6, 8, 38, 38, dk); W(5, 38, '#C23B3B');
         W(5, 43, dk); W(1, 38, dk); W(10, 38, dk); W(5, 33, dk);
         break;
+      case 'interruptor': {
+        const on = !!self._ceilOn;
+        R(3, 8, 32, 42, '#D8D8E0'); R(3, 8, 32, 32, '#9A9AA5'); R(8, 8, 32, 42, '#B4B4BE');
+        R(4, 6, 34, 40, '#40404C'); R(4, 6, on ? 37 : 34, on ? 40 : 37, on ? '#FFD36B' : '#8A8A96');
+        if (on) { W(2, 38, '#FFD36B'); W(9, 38, '#FFD36B'); W(5, 43, '#FFD36B'); }
+        break;
+      }
       case 'quadro':
         frame('#6B4630', '#8FC7E8');
         R(1, 22, 40, 44, '#B5DCF2');
@@ -897,7 +1050,7 @@ class Component extends DCLogic {
       case 'janela':
         for (let a = 2; a <= 23; a++) for (let z = 32; z <= 52; z++) {
           const edge = a < 4 || a > 21 || z < 34 || z > 50 || a === 12 || z === 42;
-          W(a, z, edge ? '#E9E9EE' : ((a + z) % 9 === 0 ? '#C9E7F7' : '#8FC7E8'));
+          if (edge) W(a, z, '#E9E9EE'); else self.drawSky(W, a, z, id, b, base, span, L);
         }
         R(1, 23, 31, 31, '#C9C9D1');
         break;
@@ -972,6 +1125,127 @@ class Component extends DCLogic {
   }
   lum(h) { const c = this.rgb(h); return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255; }
 
+// ---------- luz do dia ----------
+  todHour(s) {
+    if (s && s.todManual != null) return s.todManual;
+    const d = new Date(); return d.getHours() + d.getMinutes() / 60;
+  }
+  todKeys() {
+    return [
+      [0, [0.46, 0.54, 0.86], '#0A1030', '#1B2A5C', 0, 1, '#9DB4FF', 1, 0],
+      [5, [0.5, 0.58, 0.88], '#0E1638', '#2B3A78', 0, 1, '#9DB4FF', 1, 0],
+      [6.3, [0.92, 0.78, 0.82], '#3A3F85', '#F29A7A', 0.18, 0.55, '#FFB98A', 0.3, 0.5],
+      [7.6, [1.04, 0.96, 0.86], '#6FA8E8', '#FFD9A0', 0.65, 0.1, '#FFD9A0', 0, 1],
+      [10, [1.0, 1.0, 0.96], '#5AA9EE', '#BFE3FA', 0.9, 0, '#FFF1C4', 0, 1],
+      [13, [1.02, 1.02, 1.0], '#4FA0EA', '#B5DDF7', 1, 0, '#FFF6D8', 0, 1],
+      [16.5, [1.04, 0.98, 0.88], '#5AA0E0', '#F8DDA6', 0.8, 0, '#FFE0A0', 0, 1],
+      [18, [1.08, 0.84, 0.72], '#4B6FC0', '#FF9F5E', 0.55, 0.35, '#FF9A55', 0, 0.9],
+      [19.2, [0.78, 0.64, 0.82], '#2A2F78', '#E26A8A', 0.1, 0.85, '#E8788A', 0.5, 0.4],
+      [20.5, [0.55, 0.58, 0.86], '#10183F', '#33407E', 0, 1, '#9DB4FF', 1, 0],
+      [24, [0.46, 0.54, 0.86], '#0A1030', '#1B2A5C', 0, 1, '#9DB4FF', 1, 0]
+    ];
+  }
+  mixc(a, b, t) { const x = this.rgb(a), y = this.rgb(b); return this.hx(x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t); }
+  todFrame(h) {
+    const K = this.todKeys(); h = ((h % 24) + 24) % 24; let i = 0;
+    while (i < K.length - 2 && h >= K[i + 1][0]) i++;
+    const a = K[i], c = K[i + 1], t = (h - a[0]) / (c[0] - a[0]);
+    const L = (x, y) => x + (y - x) * t;
+    return { mul: [L(a[1][0], c[1][0]), L(a[1][1], c[1][1]), L(a[1][2], c[1][2])], top: this.mixc(a[2], c[2], t), bot: this.mixc(a[3], c[3], t),
+      sun: L(a[4], c[4]), lamp: L(a[5], c[5]), beamC: this.mixc(a[6], c[6], t), stars: L(a[7], c[7]), cloud: L(a[8], c[8]) };
+  }
+  todPhase(h) {
+    h = ((h % 24) + 24) % 24;
+    if (h < 5) return 'Madrugada'; if (h < 7) return 'Amanhecer'; if (h < 12) return 'Manhã'; if (h < 17.5) return 'Tarde'; if (h < 19.5) return 'Entardecer'; return 'Noite';
+  }
+  todLabel(h) { h = ((h % 24) + 24) % 24; const hh = Math.floor(h), mm = Math.floor((h - hh) * 60); return ('0' + hh).slice(-2) + ':' + ('0' + mm).slice(-2); }
+  ceilVal(s) { return s.visit ? !!s.visitCeil : !!s.ceilOn; }
+  applyLight(b, s) {
+    const hr = this._hr, k = this._k, st = s.deco ? 0.4 : 1, T = this.T, M = T * this.N, defsF = this.catalogDefs();
+    const ceil = this._ceil ? 1 : 0, CT = [1.06, 0.98, 0.84];
+    const mul = k.mul.map((m, ci) => { const m0 = 1 + (m - 1) * st; return ceil ? Math.max(m0, m0 + (CT[ci] - m0) * 0.88 * (st < 1 ? 0.6 : 1)) : m0; }), lamp = k.lamp * st, px = b.px, own = b.own, n = px.length;
+    const prot = {}; const GL = { luminaria: { z: 26, c: '#FFC870', r: 36, p: 0.6 }, rack: { z: 14, c: '#6FA8FF', r: 30, p: 0.42 }, setup: { z: 14, c: '#7FB0FF', r: 28, p: 0.38 }, arcade: { z: 20, c: '#E86FA0', r: 28, p: 0.42 } };
+    s.items.forEach((it) => { if (GL[it.type]) prot[it.id] = 0.7 * Math.min(1, lamp * 1.2); });
+    prot[1000] = 0.45; s.guests.forEach((g) => { prot[g.oid] = 0.45; });
+    const glass = new Uint8Array(n); (this._glassList || []).forEach((g) => { if (own[g[0]] === g[1]) glass[g[0]] = 1; });
+    for (let i = 0; i < n; i++) {
+      const v = px[i]; if (!v || glass[i]) continue;
+      const o = own[i], f = o >= 0 && prot[o] ? prot[o] : 0, g = 1 - f;
+      const r = (v & 255) * (f + g * mul[0]), gg = ((v >> 8) & 255) * (f + g * mul[1]), bl = ((v >> 16) & 255) * (f + g * mul[2]);
+      px[i] = ((255 << 24) | (Math.min(255, bl) << 16) | (Math.min(255, gg) << 8) | Math.min(255, r)) >>> 0;
+    }
+    const add = (i, c, I) => { const v = px[i]; if (!v) return; const r = Math.min(255, (v & 255) + c[0] * I), g = Math.min(255, ((v >> 8) & 255) + c[1] * I), bl = Math.min(255, ((v >> 16) & 255) + c[2] * I); px[i] = ((255 << 24) | (bl << 16) | (g << 8) | r) >>> 0; };
+    const mixTo = (i, c, I) => { const v = px[i]; if (!v) return; const r = (v & 255) + (c[0] - (v & 255)) * I, g = ((v >> 8) & 255) + (c[1] - ((v >> 8) & 255)) * I, bl = ((v >> 16) & 255) + (c[2] - ((v >> 16) & 255)) * I; px[i] = ((255 << 24) | (Math.round(bl) << 16) | (Math.round(g) << 8) | Math.round(r)) >>> 0; };
+    if (lamp > 0.02) {
+      s.items.forEach((it) => {
+        const gl = GL[it.type]; if (!gl) return;
+        const f = this.foot(it), wx = it.x * T + f.w * T / 2, wy = it.y * T + f.h * T / 2;
+        const cx = this.OX + Math.round(wx - wy), cy = this.OY + Math.floor((wx + wy) / 2) - gl.z, c = this.rgb(gl.c), rx = gl.r * 1.5, ry = gl.r * 0.85;
+        for (let y = Math.max(0, Math.floor(cy - ry)); y <= Math.min(b.h - 1, Math.ceil(cy + ry)); y++) {
+          for (let x = Math.max(0, Math.floor(cx - rx)); x <= Math.min(b.w - 1, Math.ceil(cx + rx)); x++) {
+            const nx = (x - cx) / rx, ny = (y - cy) / ry, d2 = nx * nx + ny * ny; if (d2 >= 1) continue;
+            const i = y * b.w + x; if (own[i] === it.id) continue;
+            const q = 1 - d2; add(i, c, q * q * gl.p * Math.min(1, lamp * 1.1));
+          }
+        }
+      });
+    }
+    if (ceil) {
+      const cx = this.OX, cy = this.OY + Math.round(M / 2), rx = 74, ry = 42, c = this.rgb('#FFD58A'), I = 0.2 * (st < 1 ? 0.6 : 1) * (0.55 + 0.45 * Math.min(1, 1.2 - Math.min(1, (k.sun || 0))));
+      for (let y = Math.max(0, cy - ry); y <= Math.min(b.h - 1, cy + ry); y++) for (let x = Math.max(0, cx - rx); x <= Math.min(b.w - 1, cx + rx); x++) {
+        const nx = (x - cx) / rx, ny = (y - cy) / ry, d2 = nx * nx + ny * ny; if (d2 >= 1) continue;
+        const i = y * b.w + x; if (own[i] >= 1000) continue; const q = 1 - d2; add(i, c, q * q * I);
+      }
+    }
+    if (k.sun > 0.04) {
+      const t = Math.max(0, Math.min(1, (hr - 6) / 12.5)), elev = Math.sin(Math.PI * t), slope = (hr - 12) / 6.5 * 0.6, cot = 1.25 + 1.6 * (1 - elev), bc = this.rgb(k.beamC), I = k.sun * 0.55 * st;
+      const flat = {}; s.items.forEach((q) => { if (defsF[q.type] && defsF[q.type].flat) flat[q.id] = 1; });
+      const pane = (a) => (a >= 4 && a <= 11) || (a >= 13 && a <= 21), zok = (z) => (z >= 35 && z <= 41) || (z >= 43 && z <= 49);
+      s.items.forEach((it) => {
+        if (it.type !== 'janela') return;
+        const isL = it.wall === 'L', base = it.pos * T, span = 2 * T;
+        for (let d = 1; d < M; d++) {
+          if (!zok(d / (cot * 1.25))) continue;
+          for (let e = 0; e < M; e++) {
+            const a = isL ? Math.round(base + span - 1 - (e - slope * d)) : Math.round(e - base - slope * d);
+            if (!pane(a)) continue;
+            const x = isL ? d : e, y = isL ? e : d;
+            const sx = this.OX + (x - y), sy = this.OY + Math.floor((x + y) / 2);
+            if (sx < 0 || sy < 0 || sx >= b.w || sy >= b.h) continue;
+            const i = sy * b.w + sx, ow = own[i]; if (ow >= 1000) continue;
+            mixTo(i, bc, (ow === -1 || flat[ow]) ? I : I * 0.5);
+          }
+        }
+      });
+    }
+  }
+  drawSky(W, a, z, id, b, base, span, L) {
+    const k = this._k || this.todFrame(13), hr = this._hr == null ? 13 : this._hr, self = this;
+    const col = (z0) => this.mixc(k.top, k.bot, Math.max(0, Math.min(1, (50 - z0) / 16)));
+    const isDay = hr >= 6 && hr < 18.5, t = isDay ? (hr - 6) / 12.5 : (((hr + 24 - 18.5) % 24) / 11.5);
+    const sa = 5 + t * 16, sz = 36 + Math.sin(Math.PI * t) * 10, dx = a - sa, dz = z - sz, d2 = dx * dx + dz * dz;
+    let c = col(z);
+    const STARS = ['5,47', '9,44', '16,48', '19,45', '7,38', '18,37', '21,49', '14,40'];
+    if (k.stars > 0.25 && STARS.indexOf(a + ',' + z) >= 0) c = (a + z) % 2 ? '#FFFFFF' : '#CFE0FF';
+    if (k.cloud > 0.05) {
+      const off = Math.floor(hr * 1.5) % 14, ca = ((a - off) % 24 + 24) % 24;
+      const CL = ['3,46', '4,46', '5,46', '4,47', '3,45', '16,40', '17,40', '18,40', '17,41', '15,39', '8,37', '9,37', '9,38'];
+      if (CL.indexOf(ca + ',' + z) >= 0) c = this.mixc(this.mixc(c, '#FFFFFF', 0.78 * k.cloud), k.beamC, 0.18);
+    }
+    if (isDay || hr < 6 || hr >= 18.5) {
+      const R2 = isDay ? 4 : 3.2;
+      if (d2 <= R2) {
+        if (isDay) c = this.mixc('#FFF3B0', '#FFFFFF', 0.3);
+        else { const mx = a - (sa + 1.2), mz = z - (sz + 0.8); c = (mx * mx + mz * mz <= 2.6 && k.stars > 0.9) ? col(z) : '#F2F2E4'; }
+      } else if (d2 <= R2 + 5 && (isDay ? k.sun > 0.1 : k.stars > 0.3)) c = this.mixc(c, isDay ? '#FFF1B8' : '#CFE0FF', isDay ? 0.4 : 0.22);
+    }
+    W(a, z, c);
+    if (this._glassList) {
+      const x = L ? 0 : base + a, y = L ? base + span - 1 - a : 0;
+      this._glassList.push([(b.oy + Math.floor((x + y) / 2) - z) * b.w + b.ox + (x - y), id]);
+    }
+  }
+
   // ---------- cena ----------
   buildBg(fl, wl) {
     const b = this.buf(this.BW, this.BH, this.OX, this.OY);
@@ -1022,6 +1296,7 @@ class Component extends DCLogic {
       if (it && !defs[it.type].wall) { const f = this.foot(it); const x0 = it.x * T, y0 = it.y * T, x1 = x0 + f.w * T, y1 = y0 + f.h * T;
         for (let x = x0; x < x1; x++) for (let y = y0; y < y1; y++) if (x === x0 || x === x1 - 1 || y === y0 || y === y1 - 1) this.P(b, x, y, 0, '#5AB0FF'); }
     }
+    this._hr = this.todHour(s); this._k = this.todFrame(this._hr); this._ceil = this.ceilVal(s); this._ceilOn = this._ceil; this._glassList = [];
     const objs = [];
     s.items.forEach((it) => { const dd = defs[it.type]; if (dd.wall) { objs.push({ k: -2000 + it.id, it: it }); return; } const f = this.foot(it); objs.push({ k: dd.flat ? -1000 + it.id : (it.x + f.w / 2) + (it.y + f.h / 2), it: it }); });
     objs.push({ k: s.me.x + s.me.y + 0.01, ch: s.me, cfg: this.myCfg(), id: 1000 });
@@ -1032,6 +1307,8 @@ class Component extends DCLogic {
       if (o.it) { this.drawItem(b, o.it); this.outline(b, o.it.id, o.it.id === s.sel ? '#5AB0FF' : '#1A1424'); }
       else { const p = this.scr(o.ch.x, o.ch.y); this.drawChar(b, p[0], p[1], o.cfg, o.ch.face, o.ch.step, o.id); this.outline(b, o.id, '#16121F'); }
     });
+    this.applyLight(b, s);
+    this._glassList = null; this._hr = null; this._k = null; this._ceil = null; this._ceilOn = null;
     this._own = b.own;
     return this.toUri(b, crop);
   }
@@ -1255,6 +1532,40 @@ class Component extends DCLogic {
         { w: 'triangle', v: 0.05, d: 16, g: 1, atk: 0.25, rel: 0.6, seq: 'C3+E3+G3+B3 A2+C3+E3+G3 D3+F3+A3+C4 G2+B2+D3+F3' },
         { w: 'sine', v: 0.08, d: 2, g: 0.9, rel: 0.4, seq: 'E5 - G5 - B5 - G5 - E5 - C5 - A4 - C5 - F5 - A5 - D5 - F5 - D5 - B4 - G4 - B4 -' }
       ], drums: { k: 'x.....x.x.......', s: '....x.......x...', h: '..x...x...x...x.' } },
+      { id: 'cafe', name: 'Café com Leite', style: 'Lo-fi jazzy', bpm: 72, parts: [
+        { w: 'triangle', v: 0.045, d: 16, g: 1, atk: 0.3, rel: 0.8, seq: 'D3+F3+A3+C4+E4 G2+B2+D3+F3+A3 C3+E3+G3+B3+D4 A2+C3+E3+G3' },
+        { w: 'sine', v: 0.14, d: 4, g: 0.9, rel: 0.3, seq: 'D2 - A2 F2 G2 - D3 B2 C2 - G2 E2 A1 - E2 C2' },
+        { w: 'sine', v: 0.07, d: 2, g: 0.8, rel: 0.6, seq: 'F5 - E5 - D5 - - A4 B4 - D5 - F5 - E5 - G5 - E5 - D5 - E5 - C5 - - E5 - D5 - C5' }
+      ], drums: { k: 'x.....x.x.......', s: '....x.......x...', h: '..x...x...x...x.' } },
+      { id: 'janela', name: 'Janela Embaçada', style: 'Ambiente com sinos', bpm: 64, parts: [
+        { w: 'sine', v: 0.1, d: 16, g: 1, atk: 0.4, rel: 1.4, seq: 'F2 E2 D2 C2' },
+        { w: 'triangle', v: 0.035, d: 16, g: 1, atk: 0.6, rel: 1.2, seq: 'F3+A3+C4+E4 E3+G3+B3+D4 D3+F3+A3+C4 C3+E3+G3+B3' },
+        { w: 'sine', v: 0.055, d: 2, g: 1, atk: 0.005, rel: 1.1, seq: 'F4 A4 C5 E5 C5 A4 C5 E5 E4 G4 B4 D5 B4 G4 B4 D5 D4 F4 A4 C5 A4 F4 A4 C5 C4 E4 G4 B4 G4 E4 G4 B4' }
+      ], drums: null },
+      { id: 'domingo', name: 'Domingo de Chuva', style: 'Lo-fi preguiçoso', bpm: 68, parts: [
+        { w: 'triangle', v: 0.05, d: 16, g: 1, atk: 0.25, rel: 0.7, seq: 'A2+C3+E3+G3+B3 F2+A2+C3+E3+G3 C3+E3+G3+B3+D4 G2+B2+D3+F3+A3' },
+        { w: 'sine', v: 0.13, d: 4, g: 0.85, rel: 0.3, seq: 'A1 - E2 A2 F1 - C2 F2 C2 - G2 C3 G1 - D2 G2' },
+        { w: 'sine', v: 0.07, d: 4, g: 0.9, rel: 0.7, seq: 'E5 - C5 - D5 E5 - G5 G5 - E5 D5 B4 - D5 -' }
+      ], drums: { k: 'x.......x.x.....', s: '....x.......x...', h: 'x...x...x...x...' } },
+      { id: 'estudo', name: 'Foco Suave', style: 'Piano lo-fi pra estudar', bpm: 66, parts: [
+        { w: 'triangle', v: 0.06, d: 4, g: 0.7, rel: 0.5, seq: 'C4+E4+G4+B4 - - E4+G4+B4 A3+C4+E4+G4 - - C4+E4+G4 D4+F4+A4+C5 - - F4+A4+C5 G3+B3+D4+F4 - - B3+D4+F4' },
+        { w: 'sine', v: 0.13, d: 8, g: 0.95, rel: 0.4, seq: 'C2 A1 D2 G1 C2 A1 D2 G1' },
+        { w: 'sine', v: 0.065, d: 2, g: 0.8, rel: 0.5, seq: 'G5 - E5 - C5 - - - E5 - C5 - A4 - - - F5 - D5 - A4 - - - D5 - B4 - G4 - - -' }
+      ], drums: { k: 'x.......x.......', h: '..x...x...x...x.' } },
+      { id: 'poente', name: 'Pôr do Sol', style: 'Chill quente', bpm: 84, parts: [
+        { w: 'sine', v: 0.06, d: 16, g: 1, atk: 0.35, rel: 0.9, seq: 'A2+C#3+E3+G#3 F#2+A2+C#3+E3 D3+F#3+A3+C#4 E2+G#2+B2+D3' },
+        { w: 'triangle', v: 0.08, d: 4, g: 0.9, atk: 0.04, rel: 0.5, seq: 'C#5 - E5 - D5 - C#5 B4 A4 - C#5 - B4 - G#4 -' },
+        { w: 'sine', v: 0.13, d: 8, g: 0.9, rel: 0.4, seq: 'A2 A1 F#2 F#1 D2 D3 E2 E1' }
+      ], drums: { k: 'x.....x.x.......', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' } },
+      { id: 'nuvens', name: 'Nuvens', style: 'Ambiente flutuante', bpm: 60, parts: [
+        { w: 'sine', v: 0.055, d: 16, g: 1, atk: 1.2, rel: 2.0, seq: 'C3+D#3+G3+B3+D4 G#2+C3+D#3+G3 F2+G#2+C3+G3+D4 G2+B2+D3+F3+G#3' },
+        { w: 'sine', v: 0.045, d: 4, g: 1, atk: 0.02, rel: 1.8, seq: 'G5 - - - D#5 - - - C5 - - - D5 - - - G5 - - - F5 - - - C5 - - - B4 - - -' }
+      ], drums: null },
+      { id: 'cobertor', name: 'Coberta e Chá', style: 'Caixinha de música', bpm: 68, parts: [
+        { w: 'sine', v: 0.075, d: 2, g: 0.6, atk: 0.004, rel: 1.0, seq: 'E5 G5 C6 G5 E5 G5 B5 G5 D5 G5 B5 G5 D5 F5 A5 F5 C5 E5 A5 E5 C5 E5 G5 E5 D5 F5 A5 F5 D5 G5 B5 G5' },
+        { w: 'triangle', v: 0.05, d: 16, g: 1, atk: 0.3, rel: 0.8, seq: 'C3+E3+G3+B3 G2+B2+D3+F3 A2+C3+E3+G3 F2+A2+C3+E3' },
+        { w: 'sine', v: 0.11, d: 8, g: 0.9, rel: 0.4, seq: 'C2 C2 G1 G1 A1 A1 F1 F1' }
+      ], drums: { k: 'x.......x.......' } },
       { id: 'arcade', name: 'Fliperama 87', style: 'Arcade acelerado', bpm: 150, parts: [
         { w: 'square', v: 0.06, d: 1, g: 0.7, seq: 'A4 C5 E5 A5 E5 C5 E5 A5 G4 B4 D5 G5 D5 B4 D5 G5 F4 A4 C5 F5 C5 A4 C5 F5 E4 G#4 B4 E5 B4 G#4 B4 E5' },
         { w: 'sawtooth', v: 0.08, d: 1, g: 0.6, seq: R('A2 A2 A3 A2', 2) + ' ' + R('G2 G2 G3 G2', 2) + ' ' + R('F2 F2 F3 F2', 2) + ' ' + R('E2 E2 E3 E2', 2) }
@@ -1469,7 +1780,7 @@ class Component extends DCLogic {
     return null;
   }
   coverIds() {
-    return {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de"};
+    return {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de","Overcooked 2":"08358ae88bb5038010ec6a4b29955341","Terraria":"37b60466878dc8bbff14cd1244d38a48","Spiritfarer":"629594ec048e06391d5e857ee7eedeb0","Valorant":"0e54fb099968bd0be86a9f11816aea5b","Minecraft":"72916fb011b937d5cc4484eb544b083e","Fortnite":"f88993be9efaade42973d54da7bc1cdc","Roblox":"a011c0a3b459c0e4862e8c067b108ffa","League of Legends":"2bd3229816ab366a964f85867ec3e7cb","EA Sports FC 26":"f1a2fd35f7d34560cb66ff1a85c03912","Hades II":"c7a0a91859a3f9d57f33fa3b26d516e7","Balatro":"876ec694c0b9782ffcf763b90b957483","Baldur's Gate 3":"6490507b2eb068db99c6cefe6167390f","Clair Obscur: Expedition 33":"4dd7e97fa238c7df3ecdc38e7ca7eca5","Hollow Knight: Silksong":"da218c12c9c3cecc1559235193e9eb1b","Split Fiction":"3d412176c0e6c80c640a2ff9570d5b93","Mario Kart World":"376c72f8268aeb287b74c7d348428ce6","Marvel Rivals":"f399a215df449a526854bb16557e7592","Peak":"ae6b819d861516471db5bac86fb802af","Animal Crossing: New Horizons":"e41a2a7f39a18c962a58f16fd7d7ba9a","Flip 7":"1cb51113d2898c17aa115e4cc0e416fa","Bomb Busters":"a02207c9f69133a74666be0f21a2450d","Ark Nova":"c175bedb524ebead22a41802545ce3da","Brass: Birmingham":"979c7a808a5137f33364a9df2d1414f0","Harmonies":"7695216e80ca93c012b261c81a1f03c4","Sky Team":"302ebd955c99e2f026c10c1069b5ec6c","Heat: Pedal to the Metal":"b9b502cc0ed7a001d04a28d7c85c43aa","Dixit":"0b6a1f17cf0de43902145e7edfe7c1b9","Codenames":"92364de14103f5f849081e41580fe25f","Everdell":"d53a372fecb74622625e7513cf3d38f4","Scythe":"cad56f4980b9715315fa094de182183a","Love Letter":"9f25a857418386fe80f6dce639fd13ff","Dungeons & Dragons":"ef8ec394327e884431515f5d322a182b","Tormenta20":"f163fee498d320fb99ed9f00bc1700f8","Ordem Paranormal RPG":"839bbaec37d25c462840b6ff43caaa51","Chamado de Cthulhu":"2134bc5d9cead0fc198f1147cb62aac7","Vampiro: A Máscara":"7830fb7a374652ac29735b76024a2cff","Pathfinder":"7c57a8550ea4ac5799b97d29713a4670"};
   }
   coverStyle(title, analog) {
     const id = this.coverIds()[title];
@@ -1495,7 +1806,7 @@ class Component extends DCLogic {
   }
   allConvos() { return (this.props.convos || []).concat(this.props.friendsExtra || []); }
   presColor(p) { return { online: '#17C964', busy: '#F5A524' }[p] || 'var(--t-faint2,#52525B)'; }
-  presLabel(p) { return { online: 'Disponível', busy: 'Ausente' }[p] || 'Offline'; }
+  presLabel(p) { return { online: 'Disponível', busy: 'Ocupado' }[p] || 'Offline'; }
   convInvite() {
     const key = this.state.convWith; if (!key || !this.props.sendTo || this.state.visit) return;
     this.props.sendTo(key, 'Convite para o meu quarto', { invite: { room: this.state.roomName || 'Meu quarto', from: 'me' } });
@@ -1523,6 +1834,9 @@ class Component extends DCLogic {
     if (txt === undefined) this.setState({ cDraft: '' });
   }
   chipTap = () => { this.setState({ musicOpen: true, menuFor: null, tipsOpen: false }); };
+  todToggle = () => this.setState((prev) => ({ todOpen: !prev.todOpen }));
+  todSlide = (e) => { const v = Math.max(0, Math.min(23.99, Number(e.target.value) / 60)); this.setState({ todManual: v }); };
+  todNow = () => this.setState({ todManual: null, todTick: Date.now() });
   setVol = (e) => { const v = Math.max(0, Math.min(100, Number(e.target.value) || 0)); try { window.localStorage.setItem('circulo-room-vol', String(v)); } catch (x) {} this.setState({ volume: v, muted: false }); };
   openShelf(kind) { this.setState({ shelfOpen: kind, menuFor: null, tipsOpen: false }); }
 
@@ -1536,12 +1850,15 @@ class Component extends DCLogic {
   onStage = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
     const lx = Math.floor((e.clientX - r.left) / r.width * this.BW), ly = Math.floor((e.clientY - r.top) / r.height * this.BH);
-    const own = this._own ? this._own[ly * this.BW + lx] : -1;
+    let own = this._own ? this._own[ly * this.BW + lx] : -1;
     const s = this.state;
+    if (this._own && !s.deco) { const sw = s.items.find((i) => i.type === 'interruptor'); if (sw && own !== sw.id) { for (let dy = -3; dy <= 3 && own !== sw.id; dy++) for (let dx = -3; dx <= 3; dx++) { const xx = lx + dx, yy = ly + dy; if (xx >= 0 && yy >= 0 && xx < this.BW && yy < this.BH && this._own[yy * this.BW + xx] === sw.id) { own = sw.id; break; } } } }
     if (s.menuFor) { this.setState({ menuFor: null }); return; }
     if (own > 1000) { const g = s.guests.find((q) => q.oid === own); if (g && !g.leaving) { this.setState({ menuFor: g.h }); return; } }
     if (!s.deco && own >= 0 && own < 1000) {
       const sit = s.items.find((i) => i.id === own);
+      if (sit && sit.type === 'interruptor') { if (s.visit) { this.flash('É o quarto do ' + s.visit.first); } else { this.setState({ ceilOn: !s.ceilOn, menuFor: null, tipsOpen: false }); this.flash(!s.ceilOn ? 'Luz do teto ligada' : 'Luz do teto desligada'); } return; }
+      if (sit && sit.type === 'arcade') { this.gameOpen(); return; }
       const sk = sit ? this.shelfKind(sit.type) : null;
       if (sk === 'music') { this.chipTap(); return; }
       if (sk) { this.openShelf(sk); return; }
@@ -1593,7 +1910,7 @@ class Component extends DCLogic {
   // ---------- render ----------
   renderVals() {
     const s = this.state, accent = this.props.accent ?? '#006FEE', self = this, defs = this.catalogDefs();
-    const sceneKey = JSON.stringify([s.items, s.sel, s.floor, s.wall, s.me.x, s.me.y, s.me.face, s.me.step, s.guests.map((g) => [g.h, g.x, g.y, g.face, g.step]), this.props.avatar]);
+    const sceneKey = JSON.stringify([s.items, s.sel, s.floor, s.wall, s.me.x, s.me.y, s.me.face, s.me.step, s.guests.map((g) => [g.h, g.x, g.y, g.face, g.step]), this.props.avatar, Math.round(this.todHour(s) * 20), !!s.deco, this.ceilVal(s)]);
     if (sceneKey !== this._sceneKey || !this._sceneUri) { const u = this.renderScene(s); if (u) { this._sceneUri = u; this._sceneKey = sceneKey; } }
     const th = this.thumbs();
     const shelfList = s.shelfOpen ? this.ownerShelf(s.shelfOpen) : [];
@@ -1685,7 +2002,7 @@ class Component extends DCLogic {
       const off = !here && (pend || full);
       return {
         name: f.name, status: here ? 'No seu quarto' : (pend ? 'Convite enviado…' : f.h), statusColor: here ? '#5AB0FF' : (pend ? '#F5A524' : 'var(--t-muted,#A1A1AA)'), thumb: this.charThumb(f.cfg),
-        dot: f.presence === 'busy' ? '#F5A524' : '#17C964', presenceLabel: f.presence === 'busy' ? 'Ausente' : 'Disponível',
+        dot: f.presence === 'busy' ? '#F5A524' : '#17C964', presenceLabel: f.presence === 'busy' ? 'Ocupado' : 'Disponível',
         btnLabel: here ? 'Expulsar' : (pend ? 'Enviado' : (full ? 'Lotado' : 'Convidar')),
         disabled: off,
         btnStyle: 'height: 40px; padding: 0 14px; min-width: 92px; border-radius: 11px; font-size: 13px; font-weight: 700; flex: none; ' + (here ? 'cursor: pointer; background: rgba(243,18,96,0.14); color: #FF6B81; border: 1px solid rgba(255,107,129,0.45);' : (off ? 'cursor: default; background: var(--t-card3,#2E2E33); color: var(--t-muted2,#8E8E96); border: none;' : 'cursor: pointer; background: ' + accent + '; color: #FFFFFF; border: none;')),
@@ -1837,12 +2154,22 @@ class Component extends DCLogic {
       musicOpen: !!s.musicOpen && !s.deco,
       closeMusic: () => self.setState({ musicOpen: false }),
       selectAll: (e) => { try { e.target.select(); } catch (x) {} },
+      todOpen: !!s.todOpen, todIsManual: s.todManual != null, todNotManual: s.todManual == null, todDay: (() => { const h = this.todHour(s); return h >= 6 && h < 18.5; })(), todNight: (() => { const h = this.todHour(s); return !(h >= 6 && h < 18.5); })(),
+      todToggle: this.todToggle, todSlide: this.todSlide, todNow: this.todNow, todMin: Math.round(this.todHour(s) * 60), todClock: this.todLabel(this.todHour(s)), todPhase: this.todPhase(this.todHour(s)),
+      todBtnStyle: 'position: relative; height: 36px; padding: 0 11px 0 9px; border: 1px solid ' + (s.todManual != null ? '#F5C451' : 'rgba(var(--t-ink,255,255,255),0.14)') + '; border-radius: 999px; background: var(--t-card2,#212124); color: ' + (s.todManual != null ? '#F5C451' : 'var(--t-text,#ECEDEE)') + '; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700;',
       musicNone: !s.track, isVisitMusic: !!s.visit, notVisitMusic: !s.visit, volVal: s.volume, setVol: this.setVol, volLabel: s.volume + '%',
       musicSub: s.visit ? ('Tocando agora no quarto de ' + s.visit.first) : 'Toca para quem visita seu quarto',
       layoutJson: JSON.stringify({ floor: s.floor, wall: s.wall, items: s.items }),
       pickNone: () => self.setState({ track: null }),
       musicList: this.musicTracks().map((t) => { const on = s.track === t.id; return { name: t.name, style: t.style, on: on, pick: () => self.setState({ track: t.id, muted: false }), rowStyle: 'width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px; border: none; border-radius: 13px; cursor: pointer; text-align: left; color: var(--t-text,#ECEDEE); font-family: inherit; background: ' + (on ? 'rgba(var(--t-ink,255,255,255),0.08)' : 'transparent') + ';' }; }),
       onStage: this.onStage,
+      gameOpen: !!s.game && !!this._g, gameBoard: s.game ? this.gameUri() : '',
+      gameScore: this._g ? this._g.score : 0, gameBest: this._g ? Math.max(this._g.best, this._g.score) : 0,
+      gamePauseGlyph: this._g && this._g.paused ? '▶' : 'II',
+      gameMsg: !!(this._g && (this._g.over || this._g.paused || !this._g.started)),
+      gameMsgTitle: this._g ? (this._g.over ? 'Fim de jogo' : this._g.paused ? 'Pausado' : 'Pronto?') : '',
+      gameMsgSub: this._g ? (this._g.over ? this._g.score + ' pts. Toque em ↻ para jogar de novo.' : this._g.paused ? 'Toque no ▶ para continuar.' : 'Deslize no tabuleiro ou use as setas.') : '',
+      gameUp: this.gameUp, gameDown: this.gameDown, gameLeft: this.gameLeft, gameRight: this.gameRight, gamePause: this.gamePause, gameClose: this.gameClose, gameRestart: this.gameRestart, gameDown2: this.gameDown2, gameUp2: this.gameUp2,
       shelfOpen: !!s.shelfOpen && !s.deco,
       closeShelf: () => self.setState({ shelfOpen: null }),
       shelfIsAnalog: s.shelfOpen === 'analog', shelfIsDigital: s.shelfOpen === 'digital',

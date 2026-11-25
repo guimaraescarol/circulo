@@ -101,22 +101,23 @@ class Component extends DCLogic {
 
   // ---------- catálogo de partes ----------
   defaults() {
-    return { skin: 1, head: 'A', blush: true, freckles: false, hair: 'franja', hairColor: 2, eyes: 'grande', eyeColor: 1, mouth: 'sorriso', top: 'moletom', topColor: 3, acc: { fones: true }, accColor: 0, bg: 0, pattern: 'nenhum' };
+    return { skin: 1, head: 'A', blush: true, freckles: false, hair: 'franja', hairColor: 2, eyes: 'grande', eyeColor: 1, mouth: 'sorriso', beard: 'nenhuma', top: 'moletom', topColor: 3, acc: { fones: true }, accColor: 0, bg: 0, pattern: 'nenhum' };
   }
   skins() { return ['#FBE0CE', '#F3C9A8', '#D9A07A', '#B97A55', '#8A5538', '#5A3524']; }
-  hairColors() { return ['#1B1B1F', '#4A2F27', '#7A4B34', '#B9814E', '#E6C27A', '#C23B3B', '#E97FB0', '#7E5BEF', '#3D7BFF', '#2FBF9B', '#E9E9EE', '#8E8E96']; }
-  eyeColors() { return ['#2B1D14', '#6B3F23', '#2F6F8F', '#3C8D4F', '#7A4FD0', '#C23B3B', '#E0A030', '#374151']; }
-  topColors() { return ['#18181B', '#F4F4F5', '#C23B3B', '#2F6FED', '#2FA672', '#E0A030', '#8E5BD9', '#E86FA0', '#6B7280', '#14532D']; }
+  hairColors() { return ['#1B1B1F', '#4A2F27', '#7A4B34', '#B9814E', '#E6C27A', '#C23B3B', '#E97FB0', '#7E5BEF', '#3D7BFF', '#2FBF9B', '#E9E9EE', '#8E8E96', '#A0522D', '#F2E8C9', '#F28C28', '#4F7A3A']; }
+  eyeColors() { return ['#2B1D14', '#6B3F23', '#2F6F8F', '#3C8D4F', '#7A4FD0', '#C23B3B', '#E0A030', '#374151', '#8FA3B8', '#A0782F', '#7FC8E8', '#9BD36A', '#E86FA0']; }
+  topColors() { return ['#18181B', '#F4F4F5', '#C23B3B', '#2F6FED', '#2FA672', '#E0A030', '#8E5BD9', '#E86FA0', '#6B7280', '#14532D', '#1E3A8A', '#7F1D1D', '#D6C3A3', '#F97316', '#7DD3FC', '#C4B5FD', '#A3E635']; }
   accColors() { return ['#F4F4F5', '#18181B', '#E0A030', '#E86FA0', '#2F6FED', '#C23B3B']; }
-  bgColors() { return ['#1F2A24', '#221E22', '#12161B', '#17111F', '#1A1114', '#101A17', '#F4EFE6', '#DCE6F5']; }
+  bgColors() { return ['#1F2A24', '#221E22', '#12161B', '#17111F', '#1A1114', '#101A17', '#F4EFE6', '#DCE6F5', '#0F2A4A', '#3B1F4A', '#4A1F2A', '#1F3B2E', '#FCE7F3', '#E0F2E9', '#FFF4CC', '#E9DDFB', '#2F6FED', '#E0A030', '#C23B3B', '#2FA672']; }
   heads() { return [['A', 'Rosto oval'], ['B', 'Rosto redondo']]; }
-  hairs() { return [['curto', 'Curto'], ['franja', 'Chanel com franja'], ['longo', 'Longo'], ['ondulado', 'Ondulado'], ['maria', 'Maria-chiquinha'], ['coque', 'Coque'], ['cacheado', 'Cacheado'], ['nenhum', 'Sem cabelo']]; }
-  eyesList() { return [['grande', 'Olhos grandes'], ['redondo', 'Olhos redondos'], ['sonolento', 'Olhos sonolentos'], ['feliz', 'Olhos felizes'], ['marcante', 'Olhos marcantes'], ['pontinho', 'Olhos pontinho']]; }
+  hairs() { return [['curto', 'Curto'], ['raspado', 'Raspado'], ['lateral', 'Risca lateral'], ['topete', 'Topete'], ['arrepiado', 'Arrepiado'], ['undercut', 'Undercut'], ['moicano', 'Moicano'], ['mullet', 'Mullet'], ['blackpower', 'Black power'], ['dreads', 'Dreads'], ['cacheado', 'Cacheado'], ['pixie', 'Pixie'], ['chanel', 'Chanel'], ['franja', 'Chanel com franja'], ['rabo', 'Rabo de cavalo'], ['longo', 'Longo'], ['ondulado', 'Ondulado'], ['trancas', 'Tranças'], ['maria', 'Maria-chiquinha'], ['coque', 'Coque'], ['nenhum', 'Sem cabelo']]; }
+  beards() { return [['nenhuma', 'Sem barba'], ['porfazer', 'Por fazer'], ['bigode', 'Bigode'], ['cavanhaque', 'Cavanhaque'], ['curta', 'Barba curta'], ['cheia', 'Barba cheia']]; }
+  eyesList() { return [['grande', 'Olhos grandes'], ['redondo', 'Olhos redondos'], ['sonolento', 'Olhos sonolentos'], ['feliz', 'Olhos felizes'], ['marcante', 'Olhos marcantes'], ['pontinho', 'Olhos pontinho'], ['delineado', 'Delineado'], ['cilios', 'Com cílios'], ['brilhante', 'Olhos brilhantes'], ['bravo', 'Determinado'], ['surpreso', 'Surpreso'], ['fechado', 'Olhos fechados'], ['piscando', 'Piscando']]; }
   mouths() { return [['sorriso', 'Sorriso'], ['neutra', 'Neutra'], ['aberta', 'Boca aberta'], ['gatinho', 'Gatinho'], ['pequena', 'Pequena'], ['torta', 'Sorriso de lado']]; }
-  tops() { return [['camiseta', 'Camiseta'], ['moletom', 'Moletom'], ['gola', 'Gola alta'], ['jaqueta', 'Jaqueta'], ['regata', 'Regata'], ['camisa', 'Camisa']]; }
+  tops() { return [['camiseta', 'Camiseta'], ['moletom', 'Moletom'], ['gola', 'Gola alta'], ['jaqueta', 'Jaqueta'], ['regata', 'Regata'], ['camisa', 'Camisa'], ['polo', 'Polo'], ['xadrez', 'Camisa xadrez'], ['time', 'Camisa de time'], ['social', 'Blazer e gravata'], ['sueter', 'Suéter'], ['colete', 'Colete'], ['havaiana', 'Camisa florida'], ['quimono', 'Quimono'], ['macacao', 'Jardineira'], ['vestido', 'Vestido']]; }
   accs() { return [['fones', 'Fones de ouvido'], ['oculos', 'Óculos'], ['brincos', 'Brincos'], ['gorro', 'Gorro'], ['orelhas', 'Orelhas de gato'], ['laco', 'Laço'], ['colar', 'Colar'], ['piercing', 'Piercing']]; }
-  patterns() { return [['nenhum', 'Liso'], ['bolinhas', 'Bolinhas'], ['listras', 'Listras'], ['xadrez', 'Xadrez'], ['estrelas', 'Estrelas']]; }
-  tabDefs() { return [['base', 'Base'], ['cabelo', 'Cabelo'], ['olhos', 'Olhos'], ['boca', 'Boca'], ['roupa', 'Roupa'], ['acessorios', 'Acessórios'], ['fundo', 'Fundo']]; }
+  patterns() { return [['nenhum', 'Liso'], ['bolinhas', 'Bolinhas'], ['listras', 'Listras'], ['xadrez', 'Xadrez'], ['estrelas', 'Estrelas'], ['degrade', 'Degradê'], ['diagonal', 'Diagonais'], ['pixels', 'Pixels'], ['coracoes', 'Corações'], ['controles', 'Controles'], ['dados', 'Dados']]; }
+  tabDefs() { return [['base', 'Base'], ['cabelo', 'Cabelo'], ['barba', 'Barba'], ['olhos', 'Olhos'], ['boca', 'Boca'], ['roupa', 'Roupa'], ['acessorios', 'Acessórios'], ['fundo', 'Fundo']]; }
 
   // ---------- cores ----------
   rgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
@@ -154,11 +155,17 @@ class Component extends DCLogic {
       else if (cfg.pattern === 'listras') { for (let x = 0; x < 32; x += 6) R(x, 0, x + 1, 31, pc); }
       else if (cfg.pattern === 'xadrez') { for (let y = 0; y < 32; y += 4) for (let x = 0; x < 32; x += 4) { if (((x + y) / 4) % 2 === 0) R(x, y, x + 3, y + 3, pc); } }
       else if (cfg.pattern === 'estrelas') { [[3, 4], [27, 6], [5, 24], [28, 22], [15, 28], [24, 29], [2, 14]].forEach((p) => { R(p[0], p[1] - 1, p[0], p[1] + 1, pc); R(p[0] - 1, p[1], p[0] + 1, p[1], pc); }); }
+      else if (cfg.pattern === 'degrade') { const tc = this.lum(bgC) > 0.5 ? this.dark(bgC, 0.22) : this.light(bgC, 0.22); for (let y = 0; y < 32; y += 4) R(0, y, 31, y + 3, this.mix(bgC, tc, y / 28)); }
+      else if (cfg.pattern === 'diagonal') { for (let k = -30; k < 32; k += 7) for (let t = 0; t < 32; t++) { const x = t + k; if (x >= 0 && x < 31) R(x, t, x + 1, t, pc); } }
+      else if (cfg.pattern === 'pixels') { [[2, 3], [9, 1], [17, 4], [26, 2], [29, 9], [4, 11], [24, 13], [1, 19], [28, 18], [6, 27], [12, 29], [21, 27], [27, 28], [15, 22]].forEach((p) => R(p[0], p[1], p[0] + 1, p[1] + 1, pc)); }
+      else if (cfg.pattern === 'coracoes') { [[2, 3], [25, 5], [3, 21], [25, 20], [13, 27]].forEach((p) => { const x = p[0], y = p[1]; R(x, y, x + 1, y, pc); R(x + 3, y, x + 4, y, pc); R(x, y + 1, x + 4, y + 1, pc); R(x + 1, y + 2, x + 3, y + 2, pc); R(x + 2, y + 3, x + 2, y + 3, pc); }); }
+      else if (cfg.pattern === 'controles') { [[1, 3], [24, 4], [1, 23], [24, 22]].forEach((p) => { const x = p[0], y = p[1]; R(x + 1, y, x + 5, y, pc); R(x, y + 1, x + 6, y + 2, pc); R(x, y + 3, x + 1, y + 3, pc); R(x + 5, y + 3, x + 6, y + 3, pc); R(x + 1, y + 1, x + 1, y + 1, bgC); R(x + 5, y + 2, x + 5, y + 2, bgC); }); }
+      else if (cfg.pattern === 'dados') { [[2, 3], [25, 4], [2, 23], [25, 22], [14, 27]].forEach((p, i) => { const x = p[0], y = p[1]; R(x, y, x + 4, y + 4, pc); R(x + 2, y + 2, x + 2, y + 2, bgC); if (i % 2 === 0) { R(x + 1, y + 1, x + 1, y + 1, bgC); R(x + 3, y + 3, x + 3, y + 3, bgC); } }); }
     }
     if (o.onlyBg) return out;
 
     // cabelo (atrás)
-    const hair = this.hairParts(cfg.hair, hairC, hairS, hairH);
+    const hair = this.hairParts(cfg.hair, hairC, hairS, hairH, this.mix(hairC, skin, 0.55));
     hair.back.forEach((r) => R(r[0], r[1], r[2], r[3], r[4]));
 
     // pescoço e tronco
@@ -180,8 +187,14 @@ class Component extends DCLogic {
 
     // sobrancelhas e olhos
     const brow = this.dark(hairC, 0.15);
-    if (cfg.eyes !== 'feliz') M(10, 10, 12, 10, brow);
-    this.eyes(cfg.eyes, eyeC, M);
+    if (cfg.eyes === 'bravo') { M(10, 9, 11, 9, brow); M(12, 10, 13, 10, brow); }
+    else if (cfg.eyes === 'surpreso') M(10, 9, 12, 9, brow);
+    else if (cfg.eyes !== 'feliz' && cfg.eyes !== 'fechado') M(10, 10, 12, 10, brow);
+    else if (cfg.eyes === 'fechado') M(10, 10, 12, 10, brow);
+    this.eyes(cfg.eyes, eyeC, M, R);
+
+    // barba
+    this.beard(cfg.beard, wide, hairC, this.mix(hairC, skin, 0.55), R, M);
 
     // boca
     this.mouth(cfg.mouth, R, M);
@@ -202,7 +215,7 @@ class Component extends DCLogic {
     return out;
   }
 
-  hairParts(style, m, s, h) {
+  hairParts(style, m, s, h, st) {
     const f = [];
     const b = [];
     const F = (x1, y1, x2, y2, c) => f.push([x1, y1, x2, y2, c || m]);
@@ -230,7 +243,58 @@ class Component extends DCLogic {
       B(5, 6, 26, 18); B(6, 19, 25, 20);
       F(8, 1, 23, 1); F(6, 2, 25, 3); F(5, 4, 26, 8); F(8, 9, 23, 9); F(9, 10, 11, 10); F(14, 10, 17, 10); F(20, 10, 22, 10); FM(5, 9, 7, 17); F(9, 2, 12, 2, h); F(19, 3, 22, 3, h);
     }
+    else if (style === 'raspado') {
+      F(11, 5, 20, 5, st); F(10, 6, 21, 6, st); F(9, 7, 22, 7, st); FM(9, 8, 9, 10, st); F(12, 6, 12, 6, m); F(16, 5, 16, 5, m); F(19, 6, 19, 6, m); F(14, 7, 14, 7, m);
+    } else if (style === 'lateral') {
+      dome(); F(8, 9, 23, 9); F(13, 10, 23, 10); FM(8, 10, 9, 12); F(12, 3, 12, 7, s); F(14, 4, 19, 4, h); F(15, 5, 17, 5, h);
+    } else if (style === 'topete') {
+      F(11, 0, 19, 0); F(9, 1, 21, 1); F(8, 2, 22, 4); F(8, 5, 23, 8); FM(8, 9, 9, 11); F(9, 5, 22, 5, s); F(12, 0, 15, 1, h); F(10, 2, 12, 3, h);
+    } else if (style === 'arrepiado') {
+      [9, 12, 15, 16, 19, 22].forEach((x) => F(x, x === 15 || x === 16 ? 0 : 1, x, 2)); F(8, 3, 23, 3); dome(); F(8, 9, 23, 9); [10, 13, 17, 21].forEach((x) => F(x, 10, x, 10)); FM(8, 10, 9, 11); F(12, 3, 14, 4, h);
+    } else if (style === 'undercut') {
+      FM(8, 8, 9, 11, st); F(11, 2, 21, 2); F(9, 3, 22, 4); F(10, 5, 23, 6); F(14, 7, 23, 8); F(19, 9, 23, 9); F(10, 5, 13, 5, s); F(13, 3, 17, 3, h);
+    } else if (style === 'moicano') {
+      FM(10, 7, 11, 8, st); F(14, 0, 17, 0); F(13, 1, 18, 8); F(13, 7, 18, 8, s); F(14, 1, 15, 4, h);
+    } else if (style === 'mullet') {
+      B(7, 9, 24, 25); B(7, 24, 24, 25, s);
+      dome(); F(8, 9, 23, 9); [10, 14, 18, 21].forEach((x) => F(x, 10, x + 1, 10)); FM(8, 10, 8, 14); F(11, 4, 14, 4, h);
+    } else if (style === 'blackpower') {
+      B(9, 0, 22, 0); B(6, 1, 25, 1); B(5, 2, 26, 3); B(4, 4, 27, 16); B(5, 17, 26, 18); B(7, 19, 24, 19); B(5, 16, 26, 18, s);
+      F(8, 2, 23, 3); F(7, 4, 24, 8); F(8, 9, 23, 9); FM(7, 9, 8, 12); [[9, 3], [14, 2], [20, 4], [11, 6], [17, 6], [22, 7], [6, 8], [25, 10], [5, 13]].forEach((p) => F(p[0], p[1], p[0], p[1], h));
+    } else if (style === 'dreads') {
+      B(10, 19, 12, 26); B(19, 19, 21, 26); B(11, 19, 11, 26, s); B(20, 19, 20, 26, s);
+      dome(); F(8, 9, 23, 9); FM(5, 8, 6, 24); FM(7, 8, 8, 26); FM(9, 9, 9, 12); FM(6, 8, 6, 24, s); FM(5, 24, 6, 24, h); FM(7, 26, 8, 26, h); F(11, 4, 14, 4, h); [11, 15, 19].forEach((x) => F(x, 5, x, 9, s));
+    } else if (style === 'pixie') {
+      dome(); F(8, 9, 17, 9); F(8, 10, 13, 10); F(8, 11, 10, 11); FM(8, 9, 8, 13); F(23, 9, 23, 11); F(11, 4, 14, 4, h); F(12, 5, 13, 5, h);
+    } else if (style === 'chanel') {
+      B(7, 8, 24, 20); B(7, 19, 24, 20, s);
+      F(10, 3, 21, 3); F(8, 4, 23, 4); F(7, 5, 24, 8); F(8, 9, 14, 9); F(17, 9, 23, 9); FM(7, 9, 8, 19); F(15, 3, 16, 7, s); F(11, 4, 13, 4, h);
+    } else if (style === 'rabo') {
+      B(23, 8, 26, 9, s); B(23, 10, 26, 20); B(24, 21, 25, 23); B(23, 18, 26, 20, s);
+      dome(); F(8, 9, 23, 9, s); FM(8, 9, 8, 11); F(11, 4, 14, 4, h); F(24, 11, 24, 16, h);
+    } else if (style === 'trancas') {
+      B(6, 8, 25, 29); for (let x = 7; x < 25; x += 2) B(x, 9, x, 29, s); B(6, 29, 25, 29, h);
+      F(10, 3, 21, 3); F(8, 4, 23, 4); F(7, 5, 24, 8); F(8, 9, 14, 9); F(17, 9, 23, 9); FM(6, 9, 8, 28); FM(7, 9, 7, 28, s); F(15, 3, 16, 8, s); F(11, 4, 13, 4, h);
+    }
     return { front: f, back: b };
+  }
+
+  beard(style, wide, c, st, R, M) {
+    if (!style || style === 'nenhuma') return;
+    const sx = wide ? 8 : 9;
+    const chin = wide ? [[9, 17, 22, 17], [10, 18, 21, 18], [11, 19, 20, 19], [13, 20, 18, 20]] : [[10, 18, 21, 18], [11, 19, 20, 19], [12, 20, 19, 20]];
+    if (style === 'porfazer') {
+      M(sx, 13, sx + 1, 16, st); chin.forEach((r) => R(r[0], r[1], r[2], r[3], st)); M(sx + 1, 17, 12, 17, st); R(13, 16, 18, 16, st);
+    } else if (style === 'bigode') {
+      R(13, 16, 18, 16, c); M(12, 17, 12, 17, c);
+    } else if (style === 'cavanhaque') {
+      R(13, 16, 18, 16, c); M(13, 17, 13, 18, c); R(14, 19, 17, 20, c); R(15, 21, 16, 21, c);
+    } else if (style === 'curta' || style === 'cheia') {
+      const top = style === 'cheia' ? 11 : 13;
+      M(sx, top, sx + 1, 17, c); chin.forEach((r) => R(r[0], r[1], r[2], r[3], c)); M(sx + 1, 16, 12, 17, c); R(13, 16, 18, 16, c); M(13, 17, 13, 17, c);
+      if (style === 'cheia') { R(11, 21, 20, 21, c); R(12, 22, 19, 22, c); R(14, 23, 17, 23, c); M(sx - 1, top + 1, sx - 1, 16, c); }
+      R(14, 18, 17, 18, this.dark(c, 0.25));
+    }
   }
 
   clothes(style, c, s, skin, R) {
@@ -249,10 +313,39 @@ class Component extends DCLogic {
       torso(skin); R(6, 30, 25, 31, this.dark(skin, 0.1)); R(9, 27, 22, 31, c); R(11, 23, 12, 26, c); R(19, 23, 20, 26, c); R(9, 30, 22, 31, s);
     } else if (style === 'camisa') {
       torso(c); R(6, 30, 25, 31, s); R(14, 23, 17, 23, skin); R(12, 23, 15, 24, '#F4F4F5'); R(16, 23, 19, 24, '#F4F4F5'); R(16, 26, 16, 26, s); R(16, 29, 16, 29, s);
+    } else if (style === 'polo') {
+      torso(c); R(6, 30, 25, 31, s); R(6, 25, 7, 28, s); R(24, 25, 25, 28, s); R(14, 23, 17, 23, skin); R(12, 23, 14, 24, this.light(c, 0.2)); R(17, 23, 19, 24, this.light(c, 0.2)); R(15, 24, 16, 27, s); R(15, 25, 15, 25, '#F4F4F5'); R(16, 27, 16, 27, '#F4F4F5');
+    } else if (style === 'xadrez') {
+      torso(c); for (let x = 7; x < 26; x += 3) R(x, 24, x, 31, s); for (let y = 25; y < 32; y += 3) R(6, y, 25, y, s); for (let x = 7; x < 26; x += 6) R(x, 25, x, 25, this.light(c, 0.35)); R(14, 23, 17, 23, skin); R(15, 24, 16, 24, skin); R(12, 23, 13, 24, this.light(c, 0.3)); R(18, 23, 19, 24, this.light(c, 0.3));
+    } else if (style === 'time') {
+      const st = this.lum(c) < 0.5 ? '#F4F4F5' : '#18181B';
+      torso(c); R(6, 25, 7, 31, st); R(24, 25, 25, 31, st); R(14, 23, 17, 23, skin); R(15, 24, 16, 24, skin); R(13, 23, 13, 24, st); R(18, 23, 18, 24, st);
+      R(12, 26, 12, 29, st); R(11, 27, 11, 27, st); R(14, 26, 16, 26, st); R(14, 29, 16, 29, st); R(14, 27, 14, 28, st); R(16, 27, 16, 28, st);
+    } else if (style === 'social') {
+      const tie = this.lum(c) > 0.3 && this.rgb(c)[0] > 150 && this.rgb(c)[1] < 90 ? '#18181B' : '#C23B3B';
+      torso(c); R(6, 30, 25, 31, s); R(13, 23, 18, 31, '#F4F4F5'); R(12, 23, 13, 27, s); R(18, 23, 19, 27, s); R(14, 27, 14, 31, s); R(17, 27, 17, 31, s);
+      R(15, 24, 16, 24, tie); R(15, 25, 16, 29, tie); R(15, 30, 16, 30, this.dark(tie, 0.2));
+    } else if (style === 'sueter') {
+      const bd = this.lum(c) < 0.5 ? this.light(c, 0.45) : this.dark(c, 0.3);
+      torso(c); R(6, 30, 25, 31, s); R(13, 23, 18, 23, s); R(14, 22, 17, 22, s); R(6, 26, 25, 27, bd); for (let x = 7; x < 25; x += 3) R(x, 28, x, 28, bd); for (let x = 8; x < 25; x += 3) R(x, 25, x, 25, bd);
+    } else if (style === 'colete') {
+      const inner = this.lum(c) < 0.45 ? '#E4E4E7' : '#3F3F46';
+      torso(inner); R(14, 23, 17, 23, skin); R(9, 24, 22, 31, c); R(9, 27, 22, 27, s); R(9, 30, 22, 30, s); R(15, 24, 16, 31, s); R(13, 24, 14, 24, inner); R(17, 24, 18, 24, inner); R(10, 25, 11, 25, this.light(c, 0.2));
+    } else if (style === 'havaiana') {
+      const fl = this.lum(c) > 0.55 ? '#C23B3B' : '#F5C451';
+      torso(c); R(6, 30, 25, 31, s); R(14, 23, 17, 24, skin); R(15, 25, 16, 25, skin); R(12, 23, 13, 25, this.light(c, 0.2)); R(18, 23, 19, 25, this.light(c, 0.2));
+      [[8, 26], [11, 30], [20, 26], [23, 29], [15, 28]].forEach((p) => { R(p[0], p[1] - 1, p[0], p[1] + 1, fl); R(p[0] - 1, p[1], p[0] + 1, p[1], fl); R(p[0], p[1], p[0], p[1], '#F4F4F5'); });
+    } else if (style === 'quimono') {
+      const bt = this.dark(c, 0.45);
+      torso(c); R(6, 30, 25, 31, s); R(14, 23, 17, 24, skin); R(15, 25, 15, 26, skin); [[13, 23], [13, 24], [14, 25], [14, 26], [15, 27], [16, 28]].forEach((p) => R(p[0], p[1], p[0], p[1], this.light(c, 0.35))); R(18, 23, 18, 25, this.light(c, 0.35)); R(6, 29, 25, 29, bt); R(19, 30, 20, 31, bt);
+    } else if (style === 'macacao') {
+      torso('#F4F4F5'); R(6, 30, 25, 31, '#D4D4D8'); R(13, 23, 18, 23, skin); R(10, 27, 21, 31, c); R(10, 24, 11, 26, c); R(20, 24, 21, 26, c); R(11, 27, 11, 27, '#E0A030'); R(20, 27, 20, 27, '#E0A030'); R(14, 28, 17, 29, s);
+    } else if (style === 'vestido') {
+      torso(skin); R(6, 30, 25, 31, this.dark(skin, 0.1)); R(9, 26, 22, 31, c); R(10, 25, 21, 25, c); R(10, 23, 10, 24, c); R(21, 23, 21, 24, c); R(9, 29, 22, 29, s); R(15, 26, 16, 26, this.light(c, 0.3));
     }
   }
 
-  eyes(style, c, M) {
+  eyes(style, c, M, R) {
     const dk = '#1A1218';
     if (style === 'grande') { M(10, 12, 12, 12, dk); M(10, 13, 12, 14, c); M(11, 14, 11, 14, dk); M(10, 13, 10, 13, '#FFFFFF'); }
     else if (style === 'redondo') { M(11, 12, 12, 14, c); M(11, 12, 11, 12, '#FFFFFF'); M(12, 14, 12, 14, dk); }
@@ -260,6 +353,13 @@ class Component extends DCLogic {
     else if (style === 'feliz') { M(10, 14, 10, 14, dk); M(11, 13, 12, 13, dk); M(13, 14, 13, 14, dk); }
     else if (style === 'marcante') { M(10, 12, 13, 12, dk); M(11, 13, 12, 14, c); M(11, 14, 11, 14, dk); M(11, 13, 11, 13, '#FFFFFF'); M(9, 13, 9, 13, dk); }
     else if (style === 'pontinho') { M(11, 13, 11, 14, dk); }
+    else if (style === 'delineado') { M(10, 12, 12, 12, dk); M(13, 11, 13, 12, dk); M(10, 13, 12, 13, c); M(11, 13, 11, 13, dk); M(10, 14, 11, 14, dk); }
+    else if (style === 'cilios') { M(11, 12, 12, 14, c); M(11, 12, 11, 12, '#FFFFFF'); M(12, 14, 12, 14, dk); M(10, 11, 10, 11, dk); M(12, 11, 12, 11, dk); M(13, 12, 13, 12, dk); }
+    else if (style === 'brilhante') { M(9, 12, 12, 12, dk); M(10, 13, 12, 14, c); M(10, 13, 10, 13, '#FFFFFF'); M(12, 14, 12, 14, '#FFFFFF'); M(11, 14, 11, 14, dk); }
+    else if (style === 'bravo') { M(10, 12, 12, 12, dk); M(11, 13, 12, 13, c); M(12, 13, 12, 13, dk); }
+    else if (style === 'surpreso') { M(10, 12, 12, 14, '#FFFFFF'); M(11, 13, 11, 13, c); M(11, 14, 11, 14, dk); M(10, 12, 10, 12, dk); }
+    else if (style === 'fechado') { M(10, 13, 10, 13, dk); M(11, 14, 12, 14, dk); }
+    else if (style === 'piscando') { R(10, 12, 12, 12, dk); R(10, 13, 12, 14, c); R(11, 14, 11, 14, dk); R(10, 13, 10, 13, '#FFFFFF'); R(19, 13, 19, 13, dk); R(20, 12, 20, 12, dk); R(21, 13, 21, 13, dk); }
   }
 
   mouth(style, R, M) {
@@ -305,7 +405,7 @@ class Component extends DCLogic {
       cfg: {
         skin: Math.floor(Math.random() * this.skins().length), head: this.pick(this.heads())[0], blush: Math.random() < 0.8, freckles: Math.random() < 0.25,
         hair: this.pick(this.hairs())[0], hairColor: Math.floor(Math.random() * this.hairColors().length),
-        eyes: this.pick(this.eyesList())[0], eyeColor: Math.floor(Math.random() * this.eyeColors().length), mouth: this.pick(this.mouths())[0],
+        eyes: this.pick(this.eyesList())[0], eyeColor: Math.floor(Math.random() * this.eyeColors().length), mouth: this.pick(this.mouths())[0], beard: Math.random() < 0.3 ? this.pick(this.beards().slice(1))[0] : 'nenhuma',
         top: this.pick(this.tops())[0], topColor: Math.floor(Math.random() * this.topColors().length),
         acc: accs, accColor: Math.floor(Math.random() * this.accColors().length),
         bg: Math.floor(Math.random() * this.bgColors().length), pattern: this.pick(this.patterns())[0]
@@ -358,7 +458,11 @@ class Component extends DCLogic {
     } else if (tab === 'cabelo') {
       swatches = sw(this.hairColors(), 'hairColor');
       items = this.hairs().map((h) => item(h[1], cfg.hair === h[0], { hair: h[0] }, [2, 0, 28, 28], { hair: h[0] }));
-      hint = 'A cor vale para o cabelo e as sobrancelhas.';
+      hint = 'A cor vale para o cabelo, as sobrancelhas e a barba.';
+    } else if (tab === 'barba') {
+      swatches = sw(this.hairColors(), 'hairColor');
+      items = this.beards().map((b) => item(b[1], (cfg.beard || 'nenhuma') === b[0], { beard: b[0] }, [5, 9, 22, 22], { beard: b[0] }));
+      hint = 'A cor segue a do cabelo.';
     } else if (tab === 'olhos') {
       swatches = sw(this.eyeColors(), 'eyeColor');
       items = this.eyesList().map((e) => item(e[1], cfg.eyes === e[0], { eyes: e[0] }, [6, 7, 20, 20], { eyes: e[0] }));

@@ -24,6 +24,7 @@
 <div style="position: relative; width: 390px; height: 776px; overflow: hidden; background: var(--t-bg,#000000);">
 <div style="width: 390px; height: 776px; overflow-y: auto; background: var(--t-bg,#000000); padding-bottom: 32px;">
 
+<div style="position: sticky; top: 0; z-index: 5; background: var(--t-bg,#000000); padding-bottom: 10px;">
   <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 0; width: 381px; height: 55px">
     
     <button class="hit" type="button" aria-label="Abrir menu" onClick="{{goMenu}}" style="position: relative; width: 38px; height: 38px; padding: 0; border: none; border-radius: 12px; background: var(--t-card2,#212124); color: var(--t-text,#ECEDEE); cursor: pointer; display: flex; align-items: center; justify-content: center;">
@@ -84,6 +85,7 @@
     </div>
   </div>
 
+</div>
   <div style="display: flex; gap: 8px; padding: 12px 16px 0;">
     <sc-for list="{{kindChips}}" as="c" hint-placeholder-count="3">
       <button class="hit" type="button" onClick="{{c.pick}}" style="position: relative; height: 30px; padding: 0 14px; border-radius: 999px; border: none; cursor: pointer; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; font-family: inherit; background: {{c.bg}}; color: {{c.color}}; box-shadow: inset 0px 0px 0px 1px {{c.ring}};">{{c.label}}
@@ -119,7 +121,7 @@
               <rect x="9" y="17" width="6" height="2" fill="{{it.avAccent}}"></rect>
             <image href="{{it.avUri}}" x="0" y="0" width="24" height="24"></image></svg>
             <div style="display: flex; flex-direction: column; min-width: 0;">
-              <div style="font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">{{it.reviewer}}</div>
+              <div style="font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{it.reviewer}}</span><sc-if value="{{it.isFriend}}" hint-placeholder-val="{{false}}"><span style="height: 17px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: rgba(var(--t-ink,255,255,255),0.1); color: var(--t-sec,#D4D4D8); flex-shrink: 0;">Amigo</span></sc-if></div>
               <div style="font-size: 11px; color: var(--t-muted2,#8E8E99);">publicou uma avaliação</div>
             </div>
             <span style="margin-left: auto; flex-shrink: 0; height: 20px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: {{it.kindBg}}; color: {{it.kindColor}};">{{it.kindLabel}}</span>
@@ -172,7 +174,7 @@
               <rect x="9" y="17" width="6" height="2" fill="{{it.avAccent}}"></rect>
             <image href="{{it.avUri}}" x="0" y="0" width="24" height="24"></image></svg>
             <div style="display: flex; flex-direction: column; min-width: 0;">
-              <div style="font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">{{it.reviewer}}</div>
+              <div style="font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{it.reviewer}}</span><sc-if value="{{it.isFriend}}" hint-placeholder-val="{{false}}"><span style="height: 17px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: rgba(var(--t-ink,255,255,255),0.1); color: var(--t-sec,#D4D4D8); flex-shrink: 0;">Amigo</span></sc-if></div>
               <div style="font-size: 11px; color: var(--t-muted2,#8E8E99);">iniciou uma discussão</div>
             </div>
             <span style="margin-left: auto; flex-shrink: 0; height: 20px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; background: {{it.kindBg}}; color: {{it.kindColor}};">{{it.kindLabel}}</span>
@@ -253,7 +255,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#006FEE","options":["#006FEE","#9353D3","#17C964","#F5A524"],"section":"Tema"},"navigate":{"editor":null},"openNotifs":{"editor":null},"notifCount":{"editor":null},"openPerson":{"editor":null},"openTopic":{"editor":null},"openGame":{"editor":null},"openReview":{"editor":null},"presence":{"editor":null},"openInbox":{"editor":null},"avatarUri":{"editor":null},"avatars":{"editor":null},"unread":{"editor":null},"friends":{"editor":null},"myReviews":{"editor":null},"$preview":{"width":390,"height":776}}'>
+<script type="text/x-dc" data-dc-script data-props='{"myName":{"editor":null},"accent":{"editor":"color","default":"#006FEE","options":["#006FEE","#9353D3","#17C964","#F5A524"],"section":"Tema"},"navigate":{"editor":null},"openNotifs":{"editor":null},"notifCount":{"editor":null},"openPerson":{"editor":null},"openTopic":{"editor":null},"openGame":{"editor":null},"openReview":{"editor":null},"presence":{"editor":null},"openInbox":{"editor":null},"avatarUri":{"editor":null},"avatars":{"editor":null},"unread":{"editor":null},"friends":{"editor":null},"myReviews":{"editor":null},"$preview":{"width":390,"height":776}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -261,7 +263,7 @@ class Component extends DCLogic {
   }
 
   coverId(title) {
-    const ids = {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de"};
+    const ids = {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de","Overcooked 2":"08358ae88bb5038010ec6a4b29955341","Terraria":"37b60466878dc8bbff14cd1244d38a48","Spiritfarer":"629594ec048e06391d5e857ee7eedeb0","Valorant":"0e54fb099968bd0be86a9f11816aea5b","Minecraft":"72916fb011b937d5cc4484eb544b083e","Fortnite":"f88993be9efaade42973d54da7bc1cdc","Roblox":"a011c0a3b459c0e4862e8c067b108ffa","League of Legends":"2bd3229816ab366a964f85867ec3e7cb","EA Sports FC 26":"f1a2fd35f7d34560cb66ff1a85c03912","Hades II":"c7a0a91859a3f9d57f33fa3b26d516e7","Balatro":"876ec694c0b9782ffcf763b90b957483","Baldur's Gate 3":"6490507b2eb068db99c6cefe6167390f","Clair Obscur: Expedition 33":"4dd7e97fa238c7df3ecdc38e7ca7eca5","Hollow Knight: Silksong":"da218c12c9c3cecc1559235193e9eb1b","Split Fiction":"3d412176c0e6c80c640a2ff9570d5b93","Mario Kart World":"376c72f8268aeb287b74c7d348428ce6","Marvel Rivals":"f399a215df449a526854bb16557e7592","Peak":"ae6b819d861516471db5bac86fb802af","Animal Crossing: New Horizons":"e41a2a7f39a18c962a58f16fd7d7ba9a","Flip 7":"1cb51113d2898c17aa115e4cc0e416fa","Bomb Busters":"a02207c9f69133a74666be0f21a2450d","Ark Nova":"c175bedb524ebead22a41802545ce3da","Brass: Birmingham":"979c7a808a5137f33364a9df2d1414f0","Harmonies":"7695216e80ca93c012b261c81a1f03c4","Sky Team":"302ebd955c99e2f026c10c1069b5ec6c","Heat: Pedal to the Metal":"b9b502cc0ed7a001d04a28d7c85c43aa","Dixit":"0b6a1f17cf0de43902145e7edfe7c1b9","Codenames":"92364de14103f5f849081e41580fe25f","Everdell":"d53a372fecb74622625e7513cf3d38f4","Scythe":"cad56f4980b9715315fa094de182183a","Love Letter":"9f25a857418386fe80f6dce639fd13ff","Dungeons & Dragons":"ef8ec394327e884431515f5d322a182b","Tormenta20":"f163fee498d320fb99ed9f00bc1700f8","Ordem Paranormal RPG":"839bbaec37d25c462840b6ff43caaa51","Chamado de Cthulhu":"2134bc5d9cead0fc198f1147cb62aac7","Vampiro: A Máscara":"7830fb7a374652ac29735b76024a2cff","Pathfinder":"7c57a8550ea4ac5799b97d29713a4670"};
     return ids[title];
   }
 
@@ -404,7 +406,7 @@ class Component extends DCLogic {
     const pedro = this.reviewer('Pedro Salgado', '@pedrosalg', 8);
     const bianca = this.reviewer('Bianca R.', '@biarabelo', 0);
 
-    const me = this.reviewer('Carol Guimarães', '@marina.rolls', 0);
+    const me = this.reviewer(this.props.myName || 'Carol Guimarães', '@marina.rolls', 0);
     const mine = (this.props.myReviews || []).filter((m) => !m.seed).map((m) => Object.assign(this.review(m.id, me, m.gameIdx, m.game, m.rating, m.text || 'Avaliou ' + m.game + '.', 0, 0), { playedOn: m.playedOn || '', playedWith: m.playedWith || [] }));
 
     const feeds = {
@@ -432,8 +434,8 @@ class Component extends DCLogic {
     const kindFilter = this.state.kindFilter || 'todos';
     const kindChips = [
       { key: 'todos', label: 'Todos', icon: '', color: 'var(--t-text,#ECEDEE)', bg: 'rgba(var(--t-ink,255,255,255),0.12)', ring: 'rgba(var(--t-ink,255,255,255),0.2)' },
-      { key: 'Digital', label: 'Digital', icon: this.kindOf('Celeste').kindIcon, color: 'var(--t-accsoft,#8FC7FF)', bg: 'rgba(0,111,238,0.18)', ring: 'rgba(0,111,238,0.45)' },
-      { key: 'Analógico', label: 'Analógico', icon: this.kindOf('Catan').kindIcon, color: 'var(--t-amber,#F5C451)', bg: 'rgba(245,165,36,0.18)', ring: 'rgba(245,165,36,0.45)' }
+      { key: 'Digital', label: 'Digital', icon: '', color: 'var(--t-accsoft,#8FC7FF)', bg: 'rgba(0,111,238,0.18)', ring: 'rgba(0,111,238,0.45)' },
+      { key: 'Analógico', label: 'Analógico', icon: '', color: 'var(--t-amber,#F5C451)', bg: 'rgba(245,165,36,0.18)', ring: 'rgba(245,165,36,0.45)' }
     ].map((c) => {
       const active = kindFilter === c.key;
       return {
@@ -495,7 +497,7 @@ class Component extends DCLogic {
       pIsOnline: (this.props.presence || 'online') === 'online',
       pIsBusy: this.props.presence === 'busy',
       pIsInvis: this.props.presence === 'invisible',
-      presenceLabel: this.props.presence === 'busy' ? 'Ausente' : (this.props.presence === 'invisible' ? 'Invisível' : 'Disponível'),
+      presenceLabel: this.props.presence === 'busy' ? 'Ocupado' : (this.props.presence === 'invisible' ? 'Invisível' : 'Disponível'),
       goPerfil: () => { if (this.props.navigate) this.props.navigate('perfil'); },
       goMenu: () => { if (this.props.openMenu) this.props.openMenu(); },
       hasCustomAvatar: !!this.props.avatarUri,

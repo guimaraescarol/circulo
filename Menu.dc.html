@@ -116,7 +116,13 @@
     </nav>
 
     <div style="flex: none; height: 1px; margin: 0 22px; background: rgba(var(--t-ink,255,255,255),0.08);"></div>
-    <div style="flex: none; padding: 8px 10px 22px;">
+    <div style="flex: none; padding: 10px 22px 0;">
+      <button type="button" onClick="{{resetTap}}" aria-label="{{resetAria}}" style="{{resetStyle}}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+        <span>{{resetLabel}}</span>
+      </button>
+    </div>
+    <div style="flex: none; padding: 4px 10px 22px;">
       <button type="button" class="mn-item" onClick="{{logout}}" style="width: 100%; height: 52px; padding: 0 12px; border: none; border-radius: 14px; background: transparent; color: var(--t-red,#F31260); cursor: pointer; display: flex; align-items: center; gap: 16px; text-align: left;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
         <span style="flex: 1; font-size: 15px; font-weight: 600;">Sair da conta</span>
@@ -125,11 +131,11 @@
   </aside>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#006FEE","options":["#006FEE","#9353D3","#17C964","#F5A524"],"section":"Tema"},"avatarUri":{"editor":null},"name":{"editor":null},"handle":{"editor":null},"presence":{"editor":null},"setPresence":{"editor":null},"notifCount":{"editor":null},"unread":{"editor":null},"close":{"editor":null},"goPerfil":{"editor":null},"goRoom":{"editor":null},"goNotifs":{"editor":null},"goInbox":{"editor":null},"goAvatar":{"editor":null},"goSettings":{"editor":null},"goReviews":{"editor":null},"goForums":{"editor":null},"goNews":{"editor":null},"goPlay":{"editor":null},"roomInfo":{"editor":null},"logout":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"resetProto":{"editor":null},"myName":{"editor":null},"accent":{"editor":"color","default":"#006FEE","options":["#006FEE","#9353D3","#17C964","#F5A524"],"section":"Tema"},"avatarUri":{"editor":null},"name":{"editor":null},"handle":{"editor":null},"presence":{"editor":null},"setPresence":{"editor":null},"notifCount":{"editor":null},"unread":{"editor":null},"close":{"editor":null},"goPerfil":{"editor":null},"goRoom":{"editor":null},"goNotifs":{"editor":null},"goInbox":{"editor":null},"goAvatar":{"editor":null},"goSettings":{"editor":null},"goReviews":{"editor":null},"goForums":{"editor":null},"goNews":{"editor":null},"goPlay":{"editor":null},"roomInfo":{"editor":null},"logout":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { statusOpen: false };
+    this.state = { statusOpen: false, resetArmed: false };
     this._x0 = null;
   }
   call(fn) { return () => { if (typeof fn === 'function') fn(); }; }
@@ -139,7 +145,7 @@ class Component extends DCLogic {
     const pres = p.presence || 'online';
     const OPTS = [
       { k: 'online', label: 'Disponível', desc: 'Seus duos veem a bolinha verde quando você está conectado.' },
-      { k: 'busy', label: 'Ausente', desc: 'Seus duos veem que você está ausente.' },
+      { k: 'busy', label: 'Ocupado', desc: 'Seus duos veem que você não pode jogar agora.' },
       { k: 'invisible', label: 'Invisível', desc: 'Você aparece offline e continua recebendo mensagens.' }
     ];
     const flags = (k) => ({ isOnline: k === 'online', isBusy: k === 'busy', isInvis: k === 'invisible' });
@@ -182,7 +188,7 @@ class Component extends DCLogic {
       avatarUri: p.avatarUri || '',
       hasCustomAvatar: !!p.avatarUri,
       noCustomAvatar: !p.avatarUri,
-      name: p.name || 'Carol Guimarães',
+      name: p.myName || 'Carol Guimarães',
       handle: p.handle || '',
       statuses: statuses,
       cur: cur,
@@ -191,6 +197,14 @@ class Component extends DCLogic {
       chevRot: this.state.statusOpen ? 180 : 0,
       toggleStatus: () => this.setState({ statusOpen: !this.state.statusOpen }),
       logout: this.call(p.logout),
+      resetTap: () => {
+        if (this.state.resetArmed) { this.setState({ resetArmed: false }); if (p.resetProto) p.resetProto(); return; }
+        this.setState({ resetArmed: true });
+        clearTimeout(this._rt); this._rt = setTimeout(() => this.setState({ resetArmed: false }), 3500);
+      },
+      resetLabel: this.state.resetArmed ? 'Toque de novo para confirmar' : 'Reiniciar protótipo',
+      resetAria: this.state.resetArmed ? 'Confirmar: reiniciar o protótipo do início' : 'Reiniciar o protótipo do início, apagando o que foi feito',
+      resetStyle: 'height: 34px; padding: 0 12px; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; border: 1px solid ' + (this.state.resetArmed ? 'var(--t-red,#F31260)' : 'rgba(var(--t-ink,255,255,255),0.14)') + '; background: transparent; color: ' + (this.state.resetArmed ? 'var(--t-red,#F31260)' : 'var(--t-muted,#A1A1AA)') + ';',
       items: items,
       close: this.call(p.close),
       goPerfil: this.call(p.goPerfil),

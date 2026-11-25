@@ -262,7 +262,7 @@ class Component extends DCLogic {
     const pres = this.props.presence || 'online';
     const POP = {
       online: { label: 'Disponível', color: 'var(--t-green,#17C964)', desc: 'Seus duos veem a bolinha verde quando você está conectado.' },
-      busy: { label: 'Ausente', color: 'var(--t-amber2,#F5A524)', desc: 'Seus duos veem que você está ausente.' },
+      busy: { label: 'Ocupado', color: 'var(--t-amber2,#F5A524)', desc: 'Seus duos veem que você não pode jogar agora.' },
       invisible: { label: 'Invisível', color: 'var(--t-faint,#71717A)', desc: 'Você aparece offline e continua recebendo mensagens.' }
     };
     const presenceOpts = ['online', 'busy', 'invisible'].map((k) => {
@@ -322,8 +322,8 @@ class Component extends DCLogic {
         previewWeight: c.hasUnread ? 600 : 500,
         previewColor: c.hasUnread ? 'var(--t-text,#ECEDEE)' : 'var(--t-muted,#A1A1AA)',
         whenColor: c.hasUnread ? 'var(--t-accsoft,#8FC7FF)' : 'var(--t-faint,#71717A)',
-        kindBg: c.kind === 'match' ? 'rgba(224,68,123,0.16)' : 'rgba(0,111,238,0.16)',
-        kindColor: c.kind === 'match' ? 'var(--t-pink,#F38CB0)' : 'var(--t-accsoft,#8FC7FF)',
+        kindBg: c.kind === 'match' ? 'rgba(224,68,123,0.16)' : 'rgba(var(--t-ink,255,255,255),0.1)',
+        kindColor: c.kind === 'match' ? 'var(--t-pink,#F38CB0)' : 'var(--t-sec,#D4D4D8)',
         showKind: c.kind === 'match'
       })),
       noRows: visible === 0,

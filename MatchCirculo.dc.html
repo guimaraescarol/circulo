@@ -328,7 +328,7 @@
                   <button type="button" class="c-flipbtn" aria-label="Virar a carta" onClick="{{flipCard}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"></path><path d="M3 21v-5h5"></path></svg></button>
                 </div>
                 <div class="c-type" style="background: {{cur.headBg}};">
-                  <span style="display: flex; align-items: center; gap: 6px; color: {{cur.frameText}};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{cur.kindIcon}}"></path></svg>{{cur.kindLine}}</span>
+                  <span style="display: flex; align-items: center; gap: 6px; color: {{cur.frameText}};">{{cur.kindLine}}</span>
                   <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{cur.tagLine}}</span>
                 </div>
                 <div class="c-attacks">
@@ -429,15 +429,27 @@
     </div>
 
     <div class="sq-tools">
-      <div class="sq-search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--t-faint,#71717A)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-        <input aria-label="Buscar squad ou jogo" placeholder="Buscar squad ou jogo" value="{{squadQuery}}" onInput="{{onSquadQuery}}">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <div class="sq-search" style="flex: 1; min-width: 0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--t-faint,#71717A)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input aria-label="Buscar squad ou jogo" placeholder="Buscar squad ou jogo" value="{{squadQuery}}" onInput="{{onSquadQuery}}">
+        </div>
+        <button type="button" class="hit" aria-label="Filtrar squads" aria-expanded="{{sqFilterExpanded}}" onClick="{{toggleSqFilter}}" style="{{sqFilterBtnStyle}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5z"></path></svg>
+          <sc-if value="{{sqFilterBadge}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: #006FEE; color: #FFFFFF;">{{sqFilterCount}}</span></sc-if>
+        </button>
       </div>
-      <div class="sq-chips">
-        <sc-for list="{{squadChips}}" as="c" hint-placeholder-count="4">
-          <button type="button" class="{{c.cls}}" onClick="{{c.onClick}}">{{c.label}}</button>
-        </sc-for>
-      </div>
+      <sc-if value="{{sqFilterOpen}}" hint-placeholder-val="{{false}}">
+        <div role="group" aria-label="Filtros de squad" style="margin-top: 10px; background: var(--card2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 12px;">
+          <div>
+            <div class="p-label">Tipo de jogo</div>
+            <div class="seg-row">
+              <sc-for list="{{sqKindOpts}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" onClick="{{o.onClick}}">{{o.label}}</button></sc-for>
+            </div>
+          </div>
+          <button type="button" role="checkbox" aria-checked="{{sqOnlyOpenChecked}}" onClick="{{toggleSqOpen}}" style="min-height: 40px; padding: 0; border: none; background: transparent; color: inherit; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left;"><span style="{{sqOpenBox}}"><sc-if value="{{sqOnlyOpen}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>Só squads com vaga</button>
+        </div>
+      </sc-if>
     </div>
 
     <div class="sq-list">
@@ -454,7 +466,7 @@
           <button type="button" class="sq-open" onClick="{{q.open}}" aria-label="Ver detalhes de {{q.name}}">
             <div class="sq-cover" style="{{q.coverStyle}}">{{q.initial}}</div>
             <div class="sq-info">
-              <div class="sq-top"><span class="sq-name">{{q.name}}</span><span class="kind-pill" style="{{q.kindStyle}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 4px; flex: none;"><path d="{{q.kindIcon}}"></path></svg>{{q.kindLabel}}</span></div>
+              <div class="sq-top"><span class="sq-name">{{q.name}}</span><span class="kind-pill" style="{{q.kindStyle}}">{{q.kindLabel}}</span></div>
               <div class="sq-game">{{q.game}}</div>
               <div class="sq-when"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{q.when}}</span></div>
               <div style="display: flex; margin-top: 5px; min-width: 0;"><span style="{{q.wherePill}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="{{q.whereIcon}}"></path></svg><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{q.where}}</span></span></div>
@@ -490,7 +502,10 @@
         <div class="sq-cover" style="width: 64px; height: 86px; {{det.coverStyle}}">{{det.initial}}</div>
         <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
           <div style="font-size: 15px; font-weight: 700;">{{det.game}}</div>
-          <span class="kind-pill" style="{{det.kindStyle}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 4px; flex: none;"><path d="{{det.kindIcon}}"></path></svg>{{det.kindLabel}}</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="kind-pill" style="{{det.kindStyle}}">{{det.kindLabel}}</span>
+            <sc-if value="{{det.isRpg}}" hint-placeholder-val="{{false}}"><span class="kind-pill" style="background: rgba(var(--t-ink,255,255,255),0.08); color: var(--t-sec,#D4D4D8);">RPG</span></sc-if>
+          </div>
         </div>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 18px;">
@@ -545,16 +560,58 @@
 
     <sc-if value="{{crtIsForm}}" hint-placeholder-val="{{false}}">
     <div class="sheet-body" style="display: flex; flex-direction: column; gap: 20px;">
+      <sc-if value="{{sd.showGamePick}}" hint-placeholder-val="{{true}}">
+        <div>
+          <div class="p-label">Jogo</div>
+          <button type="button" onClick="{{crtPickGame}}" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card2); color: inherit; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px;">
+            <sc-if value="{{sd.hasGame}}" hint-placeholder-val="{{false}}"><div class="sq-cover" style="width: 36px; height: 48px; font-size: 15px; {{sd.coverStyle}}">{{sd.initial}}</div></sc-if>
+            <div style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: {{sd.gameColor}};">{{sd.gameLabel}}</div>
+            <span style="font-size: 12px; font-weight: 700; color: var(--t-accsoft,#8FC7FF);">{{sd.changeLabel}}</span>
+          </button>
+        </div>
+      </sc-if>
       <div>
-        <div class="p-label">Jogo</div>
-        <button type="button" onClick="{{crtPickGame}}" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card2); color: inherit; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px;">
-          <sc-if value="{{sd.hasGame}}" hint-placeholder-val="{{false}}"><div class="sq-cover" style="width: 36px; height: 48px; font-size: 15px; {{sd.coverStyle}}">{{sd.initial}}</div></sc-if>
-          <div style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: {{sd.gameColor}};">{{sd.gameLabel}}</div>
-          <span style="font-size: 12px; font-weight: 700; color: var(--t-accsoft,#8FC7FF);">{{sd.changeLabel}}</span>
-        </button>
+        <button type="button" role="checkbox" aria-checked="{{sd.rpgChecked}}" onClick="{{sd.toggleRpg}}" style="min-height: 44px; padding: 0; border: none; background: transparent; color: inherit; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; text-align: left;"><span style="{{sd.rpgBox}}"><sc-if value="{{sd.rpgOn}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span><span style="display: flex; flex-direction: column; gap: 2px;"><span>É um RPG autoral</span><span style="font-size: 11.5px; font-weight: 500; color: var(--t-muted,#A1A1AA);">Criado por você ou pela sua mesa, fora da base</span></span></button>
       </div>
+      <sc-if value="{{sd.rpgOn}}" hint-placeholder-val="{{false}}">
+        <div>
+          <div class="p-label">Capa do RPG <span style="font-weight: 500; color: var(--t-faint,#71717A);">(opcional)</span></div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="sq-cover" style="width: 54px; height: 72px; {{sd.rpgCoverStyle}}">{{sd.rpgCoverInitial}}</div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; gap: 8px; overflow-x: auto; padding: 3px 2px;">
+                <sc-for list="{{sd.coverPresets}}" as="c" hint-placeholder-count="6"><button type="button" aria-label="{{c.label}}" aria-pressed="{{c.pressed}}" onClick="{{c.onClick}}" style="{{c.style}}"></button></sc-for>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <label style="position: relative; height: 34px; padding: 0 12px; border-radius: 10px; border: 1px dashed var(--border); background: var(--card2); color: var(--t-accsoft,#8FC7FF); font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg>
+                  Enviar minha arte
+                  <input type="file" accept="image/*" onChange="{{sd.onCoverFile}}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0;">
+                </label>
+                <sc-if value="{{sd.hasCover}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{sd.clearCover}}" style="height: 34px; padding: 0 10px; border: none; background: transparent; color: var(--t-muted,#A1A1AA); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;">Remover</button></sc-if>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{sd.isTableRpg}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <div class="p-label">Formato</div>
+            <div class="seg-row">
+              <sc-for list="{{sd.rpgFormatOpts}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" onClick="{{o.onClick}}">{{o.label}}</button></sc-for>
+            </div>
+          </div>
+          <div>
+            <div class="p-label">Você vai ser</div>
+            <div class="seg-row">
+              <sc-for list="{{sd.rpgRoleOpts}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" onClick="{{o.onClick}}">{{o.label}}</button></sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
       <div>
-        <label class="p-label" for="sq-nome" style="display: block;">Nome do squad <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></label>
+        <label class="p-label" for="sq-nome" style="display: block;">Nome do squad <sc-if value="{{sd.nameOptional}}" hint-placeholder-val="{{true}}"><span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(opcional)</span></sc-if></label>
         <input id="sq-nome" class="sq-field" maxlength="40" placeholder="{{sd.namePlaceholder}}" value="{{sd.name}}" onInput="{{sd.onName}}">
       </div>
       <div>
@@ -585,7 +642,13 @@
             <button type="button" class="{{o.cls}}" onClick="{{o.onClick}}">{{o.label}}</button>
           </sc-for>
         </div>
-        <sc-if value="{{sd.isOnline}}" hint-placeholder-val="{{true}}">
+        <sc-if value="{{sd.showVtt}}" hint-placeholder-val="{{false}}">
+          <div class="p-label" style="margin-top: 14px;">Onde vocês vão jogar?</div>
+          <div class="chip-row">
+            <sc-for list="{{sd.vttChips}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.onClick}}">{{c.label}}</button></sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{sd.showPlat}}" hint-placeholder-val="{{true}}">
           <div class="p-label" style="margin-top: 14px;">Em qual plataforma?</div>
           <div class="chip-row">
             <sc-for list="{{sd.platChips}}" as="c" hint-placeholder-count="5">
@@ -624,13 +687,18 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--t-faint,#71717A)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
         <input aria-label="Buscar jogo" placeholder="Buscar jogo" value="{{pickQ}}" onInput="{{onPickQ}}">
       </div>
-      <sc-if value="{{pickEmpty}}" hint-placeholder-val="{{false}}"><div style="padding: 18px 12px; text-align: center; font-size: 13px; color: var(--text-faint);">Nenhum jogo encontrado.</div></sc-if>
+      <div class="chip-row" role="group" aria-label="Tipo de jogo" style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{pickKindChips}}" as="k" hint-placeholder-count="4">
+          <button type="button" class="{{k.cls}}" aria-pressed="{{k.pressed}}" onClick="{{k.onClick}}">{{k.label}}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{pickEmpty}}" hint-placeholder-val="{{false}}"><div style="padding: 18px 12px; text-align: center; font-size: 13px; color: var(--text-faint);">Nenhum jogo encontrado na base.</div></sc-if>
       <div style="display: flex; flex-direction: column; gap: 4px;">
         <sc-for list="{{pickRows}}" as="r" hint-placeholder-count="6">
           <button type="button" onClick="{{r.pick}}" style="width: 100%; padding: 8px 6px; border: none; border-radius: 10px; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px;">
             <div class="sq-cover" style="width: 36px; height: 48px; font-size: 15px; {{r.coverStyle}}">{{r.initial}}</div>
             <div style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.title}}</div>
-            <span class="kind-pill" style="{{r.kindStyle}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 4px; flex: none;"><path d="{{r.kindIcon}}"></path></svg>{{r.kindLabel}}</span>
+            <span class="kind-pill" style="{{r.kindStyle}}">{{r.kindLabel}}</span>
           </button>
         </sc-for>
       </div>
@@ -852,6 +920,10 @@ class Component extends DCLogic {
   // ---- Squad ----
   seedSquads() {
     return [
+      { id: 's-rpg1', isRpg: true, name: 'Campanha nova de Tormenta20', game: 'Tormenta20', when: 'Sábado · 14h', where: 'Presencial · Botafogo', total: 5, members: ['@caio.mesa', '@nina.dados'], host: '@caio.mesa', desc: 'Campanha · Caio mestra. Mesa para iniciantes, a gente ensina as regras e ajuda a montar a ficha.' },
+      { id: 's-rpg2', name: 'One-shot de Ordem Paranormal', game: 'Ordem Paranormal RPG', when: 'Sexta · 20h', where: 'Online · Discord', total: 4, members: ['@yaz.codes', '@theov'], host: '@yaz.codes', desc: 'Sessão única de investigação, umas 3 horas. Fichas prontas, é só chegar.', isRpg: true },
+      { id: 's-rpg3', name: 'Playtest do meu RPG', game: 'Crônicas de Arvoredo', when: 'Domingo · 15h', where: 'Online · Foundry VTT', total: 5, members: ['@nina.dados'], host: '@nina.dados', desc: 'Sessão única · Eu mestro. RPG autoral de fantasia que estou criando. Procuro gente com paciência para testar regras e dar opinião.', isRpg: true, rpgCustom: true, cover: 'p:floresta', kind: 'analogico' },
+      { id: 's-rpg4', name: 'Co-op de Baldur\'s Gate 3', game: "Baldur's Gate 3", when: 'Quinta · 21h', where: 'Online · PC', total: 4, members: ['@lunaplay', '@theov'], host: '@lunaplay', desc: 'Campanha nova no modo tático, uma sessão por semana. Combinamos as classes no chat antes de começar.' },
       { id: 's1', name: 'Ranked sem toxicidade', game: 'Valorant', when: 'Hoje · 21h', where: 'Online · Discord', total: 5, members: ['@davi.ranked', '@lunaplay', '@theov'], host: '@davi.ranked', desc: 'Procuramos mais duas pessoas para ranked. Comunicação clara, sem gritaria.' },
       { id: 's2', name: 'Mesa de estratégia', game: '7 Wonders', when: 'Sábado · 15h', where: 'Presencial · Pinheiros', total: 5, members: ['@caio.mesa', '@nina.dados', '@sofi.alm'], host: '@caio.mesa', desc: 'Mesa grande e regras explicadas com calma. Quem chegar primeiro escolhe o jogo de abertura.' },
       { id: 's3', name: 'Cozinha caótica', game: 'Overcooked 2', when: 'Hoje · 20h', where: 'Online · Discord', total: 4, members: ['@lunaplay', '@bia.cozy'], host: '@lunaplay', desc: 'Foco em rir e perder pontos juntos. Pode vir sem experiência.' },
@@ -868,10 +940,17 @@ class Component extends DCLogic {
   }
 
   digitalGames() {
-    return ['Valorant', 'Overcooked 2', 'Terraria', 'Spiritfarer', 'Hollow Knight', 'Portal 2', 'Frostpunk', 'It Takes Two', 'Firewatch', 'Counter-Strike 2', 'Outer Wilds', 'Stardew Valley', 'Celeste', 'Disco Elysium', 'Elden Ring', 'A Short Hike'];
+    return ['Valorant', 'Overcooked 2', 'Terraria', 'Spiritfarer', 'Hollow Knight', 'Portal 2', 'Frostpunk', 'It Takes Two', 'Firewatch', 'Counter-Strike 2', 'Outer Wilds', 'Stardew Valley', 'Celeste', 'Disco Elysium', 'Elden Ring', 'A Short Hike', 'Minecraft', 'Fortnite', 'Roblox', 'League of Legends', 'EA Sports FC 26', 'Hades II', 'Balatro', 'Baldur\'s Gate 3', 'Clair Obscur: Expedition 33', 'Hollow Knight: Silksong', 'Split Fiction', 'Mario Kart World', 'Marvel Rivals', 'Peak', 'Animal Crossing: New Horizons'];
   }
+  digitalRpgs() { return ["Baldur's Gate 3", 'Clair Obscur: Expedition 33', 'Elden Ring', 'Disco Elysium']; }
+  isRpgTitle(t) { return this.rpgGames().indexOf(t) >= 0 || this.digitalRpgs().indexOf(t) >= 0; }
+  isRpgSquad(sq) { return !!sq && (!!sq.isRpg || this.isRpgTitle(sq.game)); }
+  isTableRpgSquad(sq) { return !!sq && this.isRpgSquad(sq) && this.squadKindOf(sq) === 'analogico'; }
+  squadKindOf(sq) { if (sq && sq.kind) return sq.kind; return this.kindOfGame(sq.game); }
+  vttOpts() { return [['discord', 'Discord'], ['roll20', 'Roll20'], ['foundry', 'Foundry VTT'], ['owlbear', 'Owlbear Rodeo']]; }
+  rpgGames() { return ['Dungeons & Dragons', 'Tormenta20', 'Ordem Paranormal RPG', 'Chamado de Cthulhu', 'Vampiro: A Máscara', 'Pathfinder']; }
   analogGames() {
-    return ['Ticket to Ride', 'Coup', 'Catan', '7 Wonders', 'Cascadia', 'Azul', 'Terraforming Mars', 'Agricola', 'Cartographers', 'The Resistance: Avalon', 'Pandemic', 'Wingspan', 'Santorini', 'Splendor', 'Camel Up', 'Cosmic Encounter', 'Century: Spice Road', 'Patchwork', 'Carcassonne'];
+    return ['Ticket to Ride', 'Coup', 'Catan', '7 Wonders', 'Cascadia', 'Azul', 'Terraforming Mars', 'Agricola', 'Cartographers', 'The Resistance: Avalon', 'Pandemic', 'Wingspan', 'Santorini', 'Splendor', 'Camel Up', 'Cosmic Encounter', 'Century: Spice Road', 'Patchwork', 'Carcassonne', 'Flip 7', 'Bomb Busters', 'Ark Nova', 'Brass: Birmingham', 'Harmonies', 'Sky Team', 'Heat: Pedal to the Metal', 'Dixit', 'Codenames', 'Everdell', 'Scythe', 'Love Letter'].concat(this.rpgGames());
   }
   whereOf(w) {
     const txt = String(w || '').replace(/\s*·\s*Discord/i, '');
@@ -882,6 +961,42 @@ class Component extends DCLogic {
   kindStyle(kind) {
     return kind === 'analogico' ? 'background: rgba(245,165,36,0.18); color: var(--t-amber,#F5C451);' : 'background: rgba(0,111,238,0.18); color: var(--t-accsoft,#8FC7FF);';
   }
+  rpgPresets() {
+    const svg = (bg1, bg2, body) => 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" shape-rendering="crispEdges"><defs><linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="' + bg1 + '"/><stop offset="1" stop-color="' + bg2 + '"/></linearGradient></defs><rect width="120" height="160" fill="url(#g)"/>' + body + '</svg>');
+    return [
+      { id: 'dado', label: 'Capa dado', url: svg('#3B2A7A', '#14102E', '<polygon points="60,36 92,54 92,92 60,110 28,92 28,54" fill="#8E5BD9" stroke="#E9DBFF" stroke-width="3"/><polygon points="60,36 92,54 60,66 28,54" fill="#B59BFF"/><polygon points="60,66 92,92 60,110 28,92" fill="#6C3FC0"/><text x="60" y="94" font-size="22" font-weight="800" text-anchor="middle" fill="#FFF" font-family="sans-serif">20</text><rect x="20" y="124" width="80" height="4" fill="#E9DBFF" opacity=".5"/>') },
+      { id: 'espada', label: 'Capa espada', url: svg('#7A2B2B', '#241010', '<rect x="57" y="22" width="6" height="74" fill="#E9E9EE"/><rect x="57" y="22" width="3" height="74" fill="#FFF"/><polygon points="57,22 60,12 63,22" fill="#E9E9EE"/><rect x="42" y="96" width="36" height="6" fill="#E0A030"/><rect x="57" y="102" width="6" height="20" fill="#6B4630"/><rect x="54" y="122" width="12" height="6" fill="#E0A030"/>') },
+      { id: 'lua', label: 'Capa lua', url: svg('#1B2B63', '#0A0E24', '<circle cx="62" cy="64" r="28" fill="#F6E7A8"/><circle cx="74" cy="56" r="24" fill="#1B2B63"/><rect x="20" y="28" width="4" height="4" fill="#FFF"/><rect x="96" y="40" width="4" height="4" fill="#FFF"/><rect x="30" y="100" width="4" height="4" fill="#CFE0FF"/><rect x="88" y="104" width="4" height="4" fill="#FFF"/><rect x="0" y="126" width="120" height="34" fill="#0A0E24"/>') },
+      { id: 'floresta', label: 'Capa floresta', url: svg('#1F5A3B', '#0B2418', '<polygon points="34,100 52,56 70,100" fill="#2FA672"/><polygon points="58,112 80,50 102,112" fill="#3CC07F"/><polygon points="22,118 40,80 58,118" fill="#2E7D4F"/><rect x="48" y="112" width="6" height="14" fill="#6B4630"/><rect x="76" y="112" width="6" height="14" fill="#6B4630"/><circle cx="92" cy="28" r="9" fill="#F6E7A8"/>') },
+      { id: 'torre', label: 'Capa torre', url: svg('#5A4B3A', '#1C1710', '<rect x="40" y="52" width="40" height="76" fill="#9A9AA6"/><rect x="36" y="42" width="48" height="12" fill="#B9B9C3"/><rect x="36" y="32" width="8" height="10" fill="#B9B9C3"/><rect x="56" y="32" width="8" height="10" fill="#B9B9C3"/><rect x="76" y="32" width="8" height="10" fill="#B9B9C3"/><rect x="54" y="98" width="12" height="30" fill="#3A2A20"/><rect x="56" y="68" width="8" height="14" fill="#F6D27A"/><rect x="0" y="128" width="120" height="32" fill="#1C1710"/>') },
+      { id: 'bussola', label: 'Capa bússola', url: svg('#0E5A66', '#06222A', '<circle cx="60" cy="72" r="34" fill="none" stroke="#9FD6D2" stroke-width="4"/><polygon points="60,40 66,72 60,104 54,72" fill="#E9E9EE"/><polygon points="60,40 66,72 54,72" fill="#E5484D"/><rect x="58" y="70" width="4" height="4" fill="#06222A"/><rect x="56" y="30" width="8" height="4" fill="#9FD6D2"/>') }
+    ];
+  }
+  coverFromValue(v, fallbackGame, fallbackName) {
+    if (v) {
+      if (v.indexOf('p:') === 0) { const pr = this.rpgPresets().filter((x) => x.id === v.slice(2))[0]; if (pr) return { style: 'background-color: var(--t-card3,#26262B); background-image: url("' + pr.url + '"); background-size: cover; background-position: center;', initial: '' }; }
+      if (v.indexOf('u:') === 0) return { style: 'background-color: var(--t-card3,#26262B); background-image: url("' + v.slice(2) + '"); background-size: cover; background-position: center;', initial: '' };
+    }
+    return null;
+  }
+  onCoverFile = (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f || !/^image\//.test(f.type)) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const W = 300, H = 400, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+          const ctx = cv.getContext('2d'), sc = Math.max(W / img.width, H / img.height), w = img.width * sc, h = img.height * sc;
+          ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+          this.setSq({ cover: 'u:' + cv.toDataURL('image/jpeg', 0.82) });
+        } catch (err) { this.setSq({ cover: 'u:' + rd.result }); }
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f); try { e.target.value = ''; } catch (err) { /* ok */ }
+  };
+  coverStyleForSquad(sq) { return this.coverFromValue(sq.cover) || this.coverStyleFor(sq.game); }
   coverStyleFor(game) {
     const id = this.coverId(game);
     return id ? { style: 'background-color: var(--t-card,#16161A); background-image: url(./covers/' + id + '.jpg);', initial: '' } : { style: 'background-color: var(--t-card3,#26262B);', initial: game ? game.charAt(0).toUpperCase() : '' };
@@ -1035,7 +1150,7 @@ class Component extends DCLogic {
   };
 
   squadInfo(sq) {
-    const cv = this.coverStyleFor(sq.game);
+    const cv = this.coverStyleForSquad(sq);
     return { id: sq.id, name: sq.name, game: sq.game, host: sq.host, mine: !!sq.mine, coverStyle: cv.style, initial: cv.initial, members: sq.members.map((h) => ({ handle: h, name: this.personName(h) })) };
   }
   openSquadChatFor = (id) => { if (this.props.openSquadChat) this.props.openSquadChat(id); };
@@ -1105,17 +1220,24 @@ class Component extends DCLogic {
   setSq = (patch) => this.setState((p) => ({ sqDraft: Object.assign({}, p.sqDraft, patch) }));
   createSquad = () => {
     const d = this.state.sqDraft;
-    if (!d || !d.game) return;
+    if (!d) return;
+    const custom = !!d.autoral;
+    const game = (custom ? (d.name || '') : (d.game || '')).trim();
+    if (!game) return;
+    const kind = custom ? 'analogico' : this.kindOfGame(game);
+    const isRpg = custom ? true : this.isRpgTitle(game);
+    const tableRpg = isRpg && kind === 'analogico';
+    const vtt = (this.vttOpts().filter((o) => o[0] === (d.vtt || 'discord'))[0] || ['', 'Discord'])[1];
     const squad = {
-      id: 'sq' + Date.now(), name: (d.name || '').trim() || 'Squad de ' + d.game, game: d.game, when: this.whenLabel(d.date, d.time),
-      where: d.where === 'online' ? 'Online · ' + (this.platInfo().filter((x) => x[0] === d.platform)[0] || ['', 'PC'])[1] : 'Presencial · ' + ((d.local || '').trim() || 'perto de você'),
-      total: d.total, members: ['@marina.rolls'], host: '@marina.rolls', desc: (d.desc || '').trim(), mine: true
+      id: 'sq' + Date.now(), isRpg: isRpg, rpgCustom: custom, cover: custom ? (d.cover || '') : '', kind: kind, name: (d.name || '').trim() || (tableRpg ? 'Mesa de ' + game : 'Squad de ' + game), game: game, when: this.whenLabel(d.date, d.time),
+      where: d.where === 'online' ? 'Online · ' + (tableRpg ? vtt : (this.platInfo().filter((x) => x[0] === d.platform)[0] || ['', 'PC'])[1]) : 'Presencial · ' + ((d.local || '').trim() || 'perto de você'),
+      total: d.total, members: ['@marina.rolls'], host: '@marina.rolls', desc: tableRpg ? ((custom ? 'RPG autoral · ' : '') + ((d.rpgFormat || 'sessao') === 'campanha' ? 'Campanha' : 'Sessão única') + ' · ' + ((d.rpgRole || 'mestre') === 'mestre' ? 'Eu mestro' : 'Procurando mestre(a)') + ((d.desc || '').trim() ? '. ' + (d.desc || '').trim() : '.')) : (d.desc || '').trim(), mine: true
     };
     if (this.props.onSquadJoin) this.props.onSquadJoin(this.squadInfo(squad));
     this.setState((p) => ({ squads: [squad].concat(p.squads), createOpen: false, squadKind: 'todos', squadOnlyOpen: false, squadQuery: '', mode: 'squad' }));
     this.flashToast('Squad criado.');
   };
-  choosePickGame = (title) => { this.setSq({ game: title }); this.setState({ createView: 'form' }); };
+  choosePickGame = (title) => { this.setSq({ game: title, autoral: false }); this.setState({ createView: 'form' }); };
 
   extras() {
     return {
@@ -1200,7 +1322,7 @@ class Component extends DCLogic {
   }
 
   coverId(title) {
-    const ids = {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de","Overcooked 2":"08358ae88bb5038010ec6a4b29955341","Terraria":"37b60466878dc8bbff14cd1244d38a48","Spiritfarer":"629594ec048e06391d5e857ee7eedeb0","Valorant":"0e54fb099968bd0be86a9f11816aea5b"};
+    const ids = {"Hollow Knight":"277d28967fa386097af861953e14c25f","Portal 2":"f69e027e61a24f07a19a3433aaecdfe1","Frostpunk":"d742b55ab9327ec41279d35e7c1b47bf","It Takes Two":"25796a36da18db9bcdd877ad619ed6cf","Firewatch":"e827863b8b1a27c4d177ceb3e4186395","Counter-Strike 2":"b8dfc9323e08ff0d93f2e392ca123355","Outer Wilds":"84956e4bd9cc98eb7fc3a4cc59f78199","Stardew Valley":"103f33fce63cae312c88a26ac07c7325","Celeste":"740c979d64acc42d4ba3a58f7ffa6a07","Disco Elysium":"d6115fe460bc39f64134a3402745b571","Elden Ring":"7e6cc755eda69cc8903a3b38f4003be8","A Short Hike":"24ffd7c04c925b38abc331f4ff276712","Ticket to Ride":"7be1e7e9ef4d7e068198aea62e5c9b73","The Resistance: Avalon":"6f872a9e1e47c881c8c363eaacffe9fe","Cartographers":"2bbafa5ca50297d2d82527d2f186cea3","Coup":"1020e23c2256a72d35ce37bb20e32668","Terraforming Mars":"0fa40174c3d845217e68f9c6e4ed684b","7 Wonders":"3bf63fefca0970a962b3e1bde7616f94","Azul":"c4c2cd9b0c44034d4efe02e766897765","Agricola":"6c7e1dacf1122287d23526e948240fca","Pandemic":"5ebd23f87077370fb8d2eaa31bf425a2","Catan":"da39f348cf772fc5ff8bba976f206c34","Cascadia":"64320339d4d335373144fc3d8dc5c754","Wingspan":"8c5229074fe8117741b15f1bb1b7d3cc","Santorini":"2983ff88878edaad77e2467d03683778","Splendor":"145b0ba42fa5438cc488c322647af2c8","Camel Up":"4944f8f284daf231f3db3f754042e43a","Cosmic Encounter":"ecc4d9078a1524ea374f44a8cf0e9968","Century: Spice Road":"365ca0c856c7d6417ed0bf9d65de4a73","Patchwork":"fb10dbfa1f8dc3011920e51b6ecd4700","Carcassonne":"47b380e0b6a3c8cecefd66cd986a44de","Overcooked 2":"08358ae88bb5038010ec6a4b29955341","Terraria":"37b60466878dc8bbff14cd1244d38a48","Spiritfarer":"629594ec048e06391d5e857ee7eedeb0","Valorant":"0e54fb099968bd0be86a9f11816aea5b","Minecraft":"72916fb011b937d5cc4484eb544b083e","Fortnite":"f88993be9efaade42973d54da7bc1cdc","Roblox":"a011c0a3b459c0e4862e8c067b108ffa","League of Legends":"2bd3229816ab366a964f85867ec3e7cb","EA Sports FC 26":"f1a2fd35f7d34560cb66ff1a85c03912","Hades II":"c7a0a91859a3f9d57f33fa3b26d516e7","Balatro":"876ec694c0b9782ffcf763b90b957483","Baldur's Gate 3":"6490507b2eb068db99c6cefe6167390f","Clair Obscur: Expedition 33":"4dd7e97fa238c7df3ecdc38e7ca7eca5","Hollow Knight: Silksong":"da218c12c9c3cecc1559235193e9eb1b","Split Fiction":"3d412176c0e6c80c640a2ff9570d5b93","Mario Kart World":"376c72f8268aeb287b74c7d348428ce6","Marvel Rivals":"f399a215df449a526854bb16557e7592","Peak":"ae6b819d861516471db5bac86fb802af","Animal Crossing: New Horizons":"e41a2a7f39a18c962a58f16fd7d7ba9a","Flip 7":"1cb51113d2898c17aa115e4cc0e416fa","Bomb Busters":"a02207c9f69133a74666be0f21a2450d","Ark Nova":"c175bedb524ebead22a41802545ce3da","Brass: Birmingham":"979c7a808a5137f33364a9df2d1414f0","Harmonies":"7695216e80ca93c012b261c81a1f03c4","Sky Team":"302ebd955c99e2f026c10c1069b5ec6c","Heat: Pedal to the Metal":"b9b502cc0ed7a001d04a28d7c85c43aa","Dixit":"0b6a1f17cf0de43902145e7edfe7c1b9","Codenames":"92364de14103f5f849081e41580fe25f","Everdell":"d53a372fecb74622625e7513cf3d38f4","Scythe":"cad56f4980b9715315fa094de182183a","Love Letter":"9f25a857418386fe80f6dce639fd13ff","Dungeons & Dragons":"ef8ec394327e884431515f5d322a182b","Tormenta20":"f163fee498d320fb99ed9f00bc1700f8","Ordem Paranormal RPG":"839bbaec37d25c462840b6ff43caaa51","Chamado de Cthulhu":"2134bc5d9cead0fc198f1147cb62aac7","Vampiro: A Máscara":"7830fb7a374652ac29735b76024a2cff","Pathfinder":"7c57a8550ea4ac5799b97d29713a4670"};
     return ids[title];
   }
 
@@ -1439,13 +1561,13 @@ class Component extends DCLogic {
       if (requested[s.id]) return { label: 'Pedido enviado', style: base + 'background: rgba(23,201,100,0.16); color: var(--t-mint,#5FE3A1);', run: openFn };
       return { label: 'Pedir para entrar', style: base + 'background: #006FEE; color: #FFFFFF;', run: () => this.requestJoin(s.id) };
     };
-    const squadsFiltered = this.state.squads.filter((s) => (sKind === 'todos' || this.kindOfGame(s.game) === sKind) && (!onlyOpen || s.members.length < s.total) && (!sq || this.normS(s.name + ' ' + s.game).indexOf(sq) >= 0));
+    const squadsFiltered = this.state.squads.filter((s) => (sKind === 'todos' || this.squadKindOf(s) === sKind) && (!onlyOpen || s.members.length < s.total) && (!sq || this.normS(s.name + ' ' + s.game).indexOf(sq) >= 0));
     const squadCards = squadsFiltered.map((s) => {
-      const kind = this.kindOfGame(s.game);
-      const cv = this.coverStyleFor(s.game);
+      const kind = this.squadKindOf(s);
+      const cv = this.coverStyleForSquad(s);
       const info = ctaInfo(s, () => this.openDetail(s.id));
       return {
-        name: s.name, game: s.game, when: s.when, where: this.whereOf(s.where).label, whereIcon: this.whereOf(s.where).icon, wherePill: 'max-width: 100%; height: 22px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--t-sec,#D4D4D8); background: var(--t-card3,#27272A);', kindLabel: kind === 'analogico' ? 'Analógico' : 'Digital', kindIcon: kind === 'analogico' ? 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01' : 'M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.6 8A3 3 0 0 0 5.1 20c.8 0 1.5-.4 2-1l1.4-1.8c.4-.5 1-.8 1.6-.8h3.8c.6 0 1.2.3 1.6.8l1.4 1.8c.5.6 1.2 1 2 1a3 3 0 0 0 2.9-3.8l-1.6-8A4 4 0 0 0 17.3 5Z', kindStyle: this.kindStyle(kind),
+        name: s.name, game: (s.rpgCustom && s.name === s.game) ? 'RPG autoral' : s.game, when: s.when, where: this.whereOf(s.where).label, whereIcon: this.whereOf(s.where).icon, wherePill: 'max-width: 100%; height: 22px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--t-sec,#D4D4D8); background: var(--t-card3,#27272A);', kindLabel: kind === 'analogico' ? 'Analógico' : 'Digital', kindIcon: kind === 'analogico' ? 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01' : 'M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.6 8A3 3 0 0 0 5.1 20c.8 0 1.5-.4 2-1l1.4-1.8c.4-.5 1-.8 1.6-.8h3.8c.6 0 1.2.3 1.6.8l1.4 1.8c.5.6 1.2 1 2 1a3 3 0 0 0 2.9-3.8l-1.6-8A4 4 0 0 0 17.3 5Z', kindStyle: this.kindStyle(kind),
         coverStyle: cv.style, initial: cv.initial,
         avs: s.members.slice(0, 4).map((h) => ({ uri: avMap[h] || '' })),
         slotsLabel: slotsText(s), ctaLabel: info.label, ctaStyle: info.style, cta: info.run,
@@ -1453,17 +1575,15 @@ class Component extends DCLogic {
       };
     });
     const sChip = (label, on, fn) => ({ label: label, cls: 'filter-chip' + (on ? ' on' : ''), onClick: fn });
-    const squadChips = [
-      sChip('Todos', sKind === 'todos', () => this.setState({ squadKind: 'todos' })),
-      sChip('Digital', sKind === 'digital', () => this.setState({ squadKind: sKind === 'digital' ? 'todos' : 'digital' })),
-      sChip('Analógico', sKind === 'analogico', () => this.setState({ squadKind: sKind === 'analogico' ? 'todos' : 'analogico' })),
-      sChip('Com vaga', onlyOpen, () => this.setState({ squadOnlyOpen: !onlyOpen }))
-    ];
+    const sqKindOpts = [['todos', 'Todos'], ['digital', 'Digital'], ['analogico', 'Analógico']].map((o) => ({ label: o[1], cls: 'seg-btn' + (sKind === o[0] ? ' on' : ''), onClick: () => this.setState({ squadKind: o[0] }) }));
+    const sqActive = (sKind !== 'todos' ? 1 : 0) + (onlyOpen ? 1 : 0);
+    const sqFilterOn = sqActive > 0 || !!this.state.sqFilterOpen;
+    const sqOpenBox = 'flex: none; width: 22px; height: 22px; border-radius: 7px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background: ' + (onlyOpen ? '#006FEE' : 'transparent') + '; border: 2px solid ' + (onlyOpen ? '#006FEE' : 'var(--t-faint2,#52525B)') + ';';
     const detS = this.state.squads.filter((s) => s.id === this.state.detailId)[0] || null;
-    let det = { name: '', game: '', when: '', where: '', kindLabel: '', kindStyle: '', coverStyle: '', initial: '', hasDesc: false, desc: '', slotsLabel: '', barStyle: '', members: [], hasChat: false, chat: () => {}, ctaLabel: '', ctaStyle: '', cta: () => {} };
+    let det = { isRpg: false, name: '', game: '', when: '', where: '', kindLabel: '', kindStyle: '', coverStyle: '', initial: '', hasDesc: false, desc: '', slotsLabel: '', barStyle: '', members: [], hasChat: false, chat: () => {}, ctaLabel: '', ctaStyle: '', cta: () => {} };
     if (detS) {
-      const kind = this.kindOfGame(detS.game);
-      const cv = this.coverStyleFor(detS.game);
+      const kind = this.squadKindOf(detS);
+      const cv = this.coverStyleForSquad(detS);
       const full = detS.members.length >= detS.total;
       const pct = Math.round((detS.members.length / detS.total) * 100);
       const bigBase = 'width: 100%; ';
@@ -1474,7 +1594,7 @@ class Component extends DCLogic {
       else if (requested[detS.id]) cta = { label: 'Cancelar pedido', style: bigBase + 'background: var(--t-card3,#27272A); color: var(--t-text,#ECEDEE);', run: () => this.cancelRequest(detS.id) };
       else cta = { label: 'Pedir para entrar', style: bigBase + 'background: #006FEE; color: #FFFFFF;', run: () => this.requestJoin(detS.id) };
       det = {
-        name: detS.name, game: detS.game, when: detS.when, where: this.whereOf(detS.where).label, whereIcon: this.whereOf(detS.where).icon, kindLabel: kind === 'analogico' ? 'Analógico' : 'Digital', kindIcon: kind === 'analogico' ? 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01' : 'M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.6 8A3 3 0 0 0 5.1 20c.8 0 1.5-.4 2-1l1.4-1.8c.4-.5 1-.8 1.6-.8h3.8c.6 0 1.2.3 1.6.8l1.4 1.8c.5.6 1.2 1 2 1a3 3 0 0 0 2.9-3.8l-1.6-8A4 4 0 0 0 17.3 5Z', kindStyle: this.kindStyle(kind),
+        name: detS.name, game: (detS.rpgCustom && detS.name === detS.game) ? 'RPG autoral' : detS.game, when: detS.when, where: this.whereOf(detS.where).label, whereIcon: this.whereOf(detS.where).icon, kindLabel: kind === 'analogico' ? 'Analógico' : 'Digital', isRpg: this.isRpgSquad(detS), kindIcon: kind === 'analogico' ? 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01' : 'M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.6 8A3 3 0 0 0 5.1 20c.8 0 1.5-.4 2-1l1.4-1.8c.4-.5 1-.8 1.6-.8h3.8c.6 0 1.2.3 1.6.8l1.4 1.8c.5.6 1.2 1 2 1a3 3 0 0 0 2.9-3.8l-1.6-8A4 4 0 0 0 17.3 5Z', kindStyle: this.kindStyle(kind),
         coverStyle: cv.style, initial: cv.initial, hasDesc: !!detS.desc, desc: detS.desc,
         slotsLabel: slotsText(detS),
         barStyle: 'height: 6px; border-radius: 999px; width: ' + pct + '%; background: ' + (full ? 'var(--t-faint,#71717A)' : '#006FEE') + ';',
@@ -1486,11 +1606,27 @@ class Component extends DCLogic {
     }
     const sdRaw = this.state.sqDraft || Object.assign({ game: '', name: '', where: 'online', platform: 'pc', local: '', total: 3, desc: '' }, this.nowDraft());
     const sdCv = sdRaw.game ? this.coverStyleFor(sdRaw.game) : { style: '', initial: '' };
-    const valid = !!sdRaw.game;
+    const sdAut = !!sdRaw.autoral;
+    const sdKind = sdAut ? 'analogico' : (sdRaw.game ? this.kindOfGame(sdRaw.game) : '');
+    const sdIsRpg = sdAut || (!!sdRaw.game && this.isRpgTitle(sdRaw.game));
+    const sdTableRpg = sdIsRpg && sdKind === 'analogico';
+    const valid = sdAut ? !!(sdRaw.name || '').trim() : !!sdRaw.game;
+    const sdRpg = sdIsRpg;
     const sd = {
+      coverPresets: this.rpgPresets().map((pr) => { const on = sdRaw.cover === 'p:' + pr.id; return { label: pr.label, pressed: on ? 'true' : 'false', onClick: () => this.setSq({ cover: 'p:' + pr.id }), style: 'flex: none; width: 38px; height: 50px; padding: 0; border-radius: 7px; cursor: pointer; background-color: var(--t-card3,#26262B); background-image: url("' + pr.url + '"); background-size: cover; background-position: center; border: none; box-shadow: ' + (on ? '0 0 0 2px var(--t-bg2,#0E0E12), 0 0 0 4px #006FEE' : 'inset 0 0 0 1px rgba(var(--t-ink,255,255,255),.14)') + ';' }; }),
+      rpgCoverStyle: (this.coverFromValue(sdRaw.cover) || { style: 'background-color: var(--t-card3,#26262B);' }).style, rpgCoverInitial: this.coverFromValue(sdRaw.cover) ? '' : ((sdRaw.name || '').trim().charAt(0).toUpperCase() || '?'),
+      hasCover: !!sdRaw.cover, clearCover: () => this.setSq({ cover: '' }), onCoverFile: this.onCoverFile,
+      isRpg: sdRpg, isTableRpg: sdTableRpg, showGamePick: !sdAut, nameOptional: !sdAut, rpgOn: sdAut,
+      rpgChecked: sdAut ? 'true' : 'false',
+      rpgBox: 'flex: none; width: 22px; height: 22px; border-radius: 7px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background: ' + (sdAut ? '#006FEE' : 'transparent') + '; border: 2px solid ' + (sdAut ? '#006FEE' : 'var(--t-faint2,#52525B)') + ';',
+      toggleRpg: () => this.setSq({ autoral: !sdAut }),
+      vttChips: this.vttOpts().map((o) => ({ label: o[1], cls: 'filter-chip' + ((sdRaw.vtt || 'discord') === o[0] ? ' on' : ''), pressed: (sdRaw.vtt || 'discord') === o[0] ? 'true' : 'false', onClick: () => this.setSq({ vtt: o[0] }) })),
+      showPlat: sdRaw.where === 'online' && !sdTableRpg, showVtt: sdRaw.where === 'online' && sdTableRpg,
+      rpgFormatOpts: [['sessao', 'Sessão única'], ['campanha', 'Campanha']].map((o) => ({ label: o[1], cls: 'seg-btn' + ((sdRaw.rpgFormat || 'sessao') === o[0] ? ' on' : ''), onClick: () => this.setSq({ rpgFormat: o[0] }) })),
+      rpgRoleOpts: [['mestre', 'Mestre(a)'], ['jogador', 'Jogador(a)']].map((o) => ({ label: o[1], cls: 'seg-btn' + ((sdRaw.rpgRole || 'mestre') === o[0] ? ' on' : ''), onClick: () => this.setSq({ rpgRole: o[0] }) })),
       hasGame: !!sdRaw.game, coverStyle: sdCv.style, initial: sdCv.initial,
       gameLabel: sdRaw.game || 'Escolher jogo', gameColor: sdRaw.game ? 'var(--t-text,#ECEDEE)' : 'var(--t-faint,#71717A)', changeLabel: sdRaw.game ? 'Trocar' : 'Escolher',
-      name: sdRaw.name, namePlaceholder: 'Squad de ' + (sdRaw.game || 'jogo'), onName: (e) => this.setSq({ name: e.target.value }),
+      name: sdRaw.name, namePlaceholder: sdAut ? 'Ex.: Crônicas de Arvoredo' : (sdTableRpg ? 'Ex.: Campanha de sábado' : 'Squad de ' + (sdRaw.game || 'jogo')), onName: (e) => this.setSq({ name: e.target.value }),
       minDate: this.nowDraft().date, date: sdRaw.date, time: sdRaw.time,
       onDate: (e) => this.setSq({ date: e.target.value }), onTime: (e) => this.setSq({ time: e.target.value }),
       isOnline: sdRaw.where === 'online',
@@ -1503,10 +1639,13 @@ class Component extends DCLogic {
     };
     const crtView = this.state.createView;
     const pq = this.normS(this.state.pickQ);
-    const pickPool = this.digitalGames().concat(this.analogGames()).filter((t) => !pq || this.normS(t).indexOf(pq) >= 0);
+    const pk = this.state.pickKind || 'todos';
+    const pickPool = this.digitalGames().concat(this.analogGames()).filter((t) => (!pq || this.normS(t).indexOf(pq) >= 0) && (pk === 'todos' || (pk === 'rpg' ? this.isRpgTitle(t) : this.kindOfGame(t) === pk)));
+    const pickKindChips = [['todos', 'Todos'], ['digital', 'Digital'], ['analogico', 'Analógico']].map((o) => ({ label: o[1], cls: 'filter-chip' + (pk === o[0] ? ' on' : ''), pressed: pk === o[0] ? 'true' : 'false', onClick: () => this.setState({ pickKind: o[0] }) }));
     const pickRows = pickPool.map((t) => {
       const cv = this.coverStyleFor(t);
       const kind = this.kindOfGame(t);
+      const isRpg = this.rpgGames().indexOf(t) >= 0;
       return { title: t, coverStyle: cv.style, initial: cv.initial, kindLabel: kind === 'analogico' ? 'Analógico' : 'Digital', kindIcon: kind === 'analogico' ? 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01' : 'M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.6 8A3 3 0 0 0 5.1 20c.8 0 1.5-.4 2-1l1.4-1.8c.4-.5 1-.8 1.6-.8h3.8c.6 0 1.2.3 1.6.8l1.4 1.8c.5.6 1.2 1 2 1a3 3 0 0 0 2.9-3.8l-1.6-8A4 4 0 0 0 17.3 5Z', kindStyle: this.kindStyle(kind), pick: () => this.choosePickGame(t) };
     });
     const mode = this.props.squadOnly === false ? this.state.mode : 'squad';
@@ -1552,7 +1691,12 @@ class Component extends DCLogic {
       addWant: this.addWant,
       pickSquad: this.pickSquad,
       deckCaption: n === 0 ? 'Ninguém por aqui agora' : (n === 1 ? '1 pessoa combina com você' : n + ' pessoas combinam com você') + (n > 0 ? ' · toque na carta para virar' : ''),
-      squadChips: squadChips,
+      sqKindOpts: sqKindOpts, sqFilterOpen: !!this.state.sqFilterOpen, sqFilterExpanded: this.state.sqFilterOpen ? 'true' : 'false',
+      toggleSqFilter: () => this.setState((p) => ({ sqFilterOpen: !p.sqFilterOpen })),
+      sqFilterBadge: sqActive > 0, sqFilterCount: String(sqActive),
+      sqFilterBtnStyle: 'position: relative; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; border: 1px solid ' + (sqFilterOn ? '#006FEE' : 'var(--border)') + '; background: ' + (sqFilterOn ? 'rgba(0,111,238,0.12)' : 'var(--card2)') + '; color: ' + (sqFilterOn ? 'var(--t-accsoft,#8FC7FF)' : 'var(--t-sec,#D4D4D8)') + ';',
+      sqOnlyOpen: onlyOpen, sqOnlyOpenChecked: onlyOpen ? 'true' : 'false', sqOpenBox: sqOpenBox,
+      toggleSqOpen: () => this.setState({ squadOnlyOpen: !onlyOpen }),
       squadQuery: this.state.squadQuery,
       onSquadQuery: (e) => this.setState({ squadQuery: e.target.value }),
       squadCountLabel: squadCards.length === 0 ? 'Nenhum squad' : (squadCards.length === 1 ? '1 squad aberto' : squadCards.length + ' squads abertos'),
@@ -1577,6 +1721,7 @@ class Component extends DCLogic {
       onPickQ: (e) => this.setState({ pickQ: e.target.value }),
       pickEmpty: pickRows.length === 0,
       pickRows: pickRows,
+      pickKindChips: pickKindChips,
 
       cur: Object.assign({}, cur, { avUri: (this.props.avatars || {})[cur.handle] || '', cardNo: (() => { const idx = deck.all.map((x) => x.id).indexOf(cur.id); const pad = (k) => (k < 10 ? '0' : '') + k; return idx >= 0 ? pad(idx + 1) + '/' + pad(deck.all.length) : ''; })() }),
       mp: Object.assign({}, mp, { avUri: (this.props.avatars || {})[mp.handle] || '' }),
