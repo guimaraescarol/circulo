@@ -10,7 +10,7 @@
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Dela+Gothic+One&amp;display=swap">
   <style>
     .hit::after { content: ''; position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
     * { scrollbar-width: none; -ms-overflow-style: none; }
@@ -32,7 +32,8 @@
     .ed-sheet.s3 { z-index: 37; top: auto; max-height: calc(100% - 60px); }
     .pf-actions button { flex: 1 1 0; display: flex; align-items: center; justify-content: center; }
     .sec-title { font-family: 'Space Grotesk', 'Segoe UI', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
-  </style>
+    [style*="Dela Gothic"],[class$="-title"]{font-synthesis:none}
+</style>
 </helmet>
 <div style="position: relative; width: 390px; height: 776px; overflow: hidden; background: var(--t-bg,#000000);">
 

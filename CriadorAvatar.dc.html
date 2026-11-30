@@ -10,7 +10,7 @@
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Dela+Gothic+One&amp;display=swap">
   <style>
     .hit::after { content: ''; position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
     * { scrollbar-width: none; -ms-overflow-style: none; }
@@ -22,7 +22,8 @@
     .av-px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
     .av-scroll { scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; touch-action: pan-x; overscroll-behavior-x: contain; cursor: grab; }
     .av-scroll::-webkit-scrollbar { display: none; }
-  </style>
+    [style*="Dela Gothic"],[class$="-title"]{font-synthesis:none}
+</style>
 </helmet>
 <div style="position: relative; width: 390px; height: 776px; overflow: hidden; background: var(--t-bg2,#09090B); display: flex; flex-direction: column;">
 
@@ -31,7 +32,7 @@
     <button class="hit" type="button" onClick="{{goBack}}" aria-label="Voltar sem salvar" style="position: relative; width: 38px; height: 38px; padding: 0; border: none; border-radius: 12px; background: var(--t-card2,#212124); color: var(--t-text,#ECEDEE); cursor: pointer; display: flex; align-items: center; justify-content: center;">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
     </button>
-    <div class="av-title" style="font-size: 18px; font-weight: 700;">Criar avatar</div>
+    <div class="av-title" style="font-family: 'Dela Gothic One', sans-serif; font-weight: 400; letter-spacing: -0.02em; font-size: 18px; ">Criar avatar</div>
     <button class="hit" type="button" onClick="{{save}}" style="position: relative; height: 38px; padding: 0 16px; border: none; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font-size: 13.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 7px;">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><path d="M17 21v-8H7v8M7 3v5h8"></path></svg>Salvar
     </button>

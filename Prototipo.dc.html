@@ -12,12 +12,13 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Space+Grotesk:wght@500;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
     * { scrollbar-width: none; -ms-overflow-style: none; }
     *::-webkit-scrollbar { width: 0; height: 0; display: none; }
   html,body{margin:0;background:var(--t-bg,#000000);overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none;}
   button{font-family:'Manrope','Segoe UI',system-ui,sans-serif;}
+  [style*="Dela Gothic"],[class$="-title"]{font-synthesis:none}
 </style>
 </helmet>
 
@@ -33,7 +34,7 @@
   </div>
   <div style="{{matchStyle}}">
     <div style="{{duoPaneStyle}}">
-      <dc-import name="JogarA" hint-size="390px,776px" sound="{{soundOn}}" platforms="{{platforms}}" modality="{{duoModality}}" avatars="{{avatars}}" on-match="{{onMatch}}" open-chat="{{openChat}}" open-inbox="{{openInbox}}" unread="{{unreadTotal}}" on-pick-squad="{{pickSquadMode}}" my-name="{{profileName}}" my-bio="{{profileBio}}" my-handle="{{myHandle}}" location="{{location}}" profile-cfg="{{profileCfg}}"></dc-import>
+      <dc-import name="JogarA" jogar-active="{jogarOn}" hint-size="390px,776px" sound="{{soundOn}}" platforms="{{platforms}}" modality="{{duoModality}}" avatars="{{avatars}}" on-match="{{onMatch}}" open-chat="{{openChat}}" open-inbox="{{openInbox}}" unread="{{unreadTotal}}" on-pick-squad="{{pickSquadMode}}" my-name="{{profileName}}" my-bio="{{profileBio}}" my-handle="{{myHandle}}" location="{{location}}" profile-cfg="{{profileCfg}}"></dc-import>
     </div>
     <div style="{{squadPaneStyle}}">
       <dc-import name="MatchCirculo" hint-size="390px,776px" squad-only="{{true}}" on-pick-duo="{{pickDuoMode}}" on-squad-join="{{joinSquad}}" on-squad-leave="{{leaveSquad}}" open-squad-chat="{{openSquadChat}}" notify="{{notify}}" avatars="{{avatars}}" prefs="{{prefs}}" save-prefs="{{savePrefs}}" prefs-open="{{prefsOpen}}" set-prefs-open="{{setPrefsOpen}}" ratings="{{ratings}}" follows="{{follows}}" toggle-follow="{{toggleFollow}}" open-rate="{{openRate}}" open-chat="{{openChat}}" open-inbox="{{openInbox}}" on-match="{{onMatch}}" unread="{{unreadTotal}}"></dc-import>
@@ -1080,7 +1081,7 @@ class Component extends DCLogic {
     setTimeout(() => this.setState({ toast: '' }), 2200);
   };
 
-  themeVars() { return {'bg': '#E9E9EE', 'bg2': '#F1F1F4', 'card': '#FFFFFF', 'card2': '#EEEEF2', 'card3': '#E0E0E6', 'line': '#CDCDD5', 'faint2': '#B3B3BC', 'faint': '#62626C', 'muted2': '#5A5A64', 'muted': '#4D4D57', 'sec': '#3F3F46', 'text': '#18181B', 'white': '#0F0F12', 'accsoft': '#003F8C', 'blue': '#0058C2', 'green': '#08672F', 'purple': '#6A2FB5', 'red': '#C80E4F', 'red2': '#B01F16', 'rose': '#A11D4E', 'tintblue': '#E8F0FC', 'acctext': '#0058C2', 'dcbg': '#E7E9FF', 'dcgrad': '#D9DCFF', 'dckick': '#3B45C4', 'dcsub': '#4B5080', 'dcoff': '#C8CCF3', 'dcofftext': '#4A4F8C', 'invbg': '#E1F4E8', 'amber': '#8A5600', 'amber2': '#8F5300', 'pink': '#C42D6A', 'mint': '#0A6B3D', 'cyan': '#046A93', 'violet': '#6B3FD0', 'ink': '24,24,27', 'bg2rgb': '241,241,244', 'cardrgb': '255,255,255', 'glass': '1'}; }
+  themeVars() { return {'bg': '#F2F0EA', 'bg2': '#F7F5EF', 'card': '#FFFFFF', 'card2': '#ECE9E1', 'card3': '#E2DED4', 'line': '#D6D1C4', 'faint2': '#B3B3BC', 'faint': '#62626C', 'muted2': '#5A5A64', 'muted': '#4D4D57', 'sec': '#3F3F46', 'text': '#18181B', 'white': '#0F0F12', 'accsoft': '#003F8C', 'blue': '#0058C2', 'green': '#08672F', 'purple': '#6A2FB5', 'red': '#C80E4F', 'red2': '#B01F16', 'rose': '#A11D4E', 'tintblue': '#E8F0FC', 'acctext': '#0058C2', 'dcbg': '#E7E9FF', 'dcgrad': '#D9DCFF', 'dckick': '#3B45C4', 'dcsub': '#4B5080', 'dcoff': '#C8CCF3', 'dcofftext': '#4A4F8C', 'invbg': '#E1F4E8', 'amber': '#8A5600', 'amber2': '#8F5300', 'pink': '#C42D6A', 'mint': '#0A6B3D', 'cyan': '#046A93', 'violet': '#6B3FD0', 'ink': '24,24,27', 'bg2rgb': '241,241,244', 'cardrgb': '255,255,255', 'glass': '1'}; }
   darkFix() { return { faint: '#8A8A94', blue: '#3D8BFF', purple: '#A877EC' }; }
   applyTheme(t) {
     if (this._themeApplied === t || typeof document === 'undefined') return;
@@ -1306,7 +1307,7 @@ class Component extends DCLogic {
       toastText: this.state.toast,
       inicioStyle: layer('inicio'),
       forunsStyle: layer('foruns'),
-      matchStyle: layer('match'),
+      matchStyle: layer('match'), jogarOn: screen === 'match',
       duoPaneStyle: 'position:absolute;left:0;top:0;width:390px;height:776px;overflow:hidden;display:' + (this.state.matchMode === 'duo' ? 'block' : 'none') + ';',
       squadPaneStyle: 'position:absolute;left:0;top:0;width:390px;height:776px;overflow:hidden;display:' + (this.state.matchMode === 'squad' ? 'block' : 'none') + ';',
       pickDuoMode: this.pickDuoMode,

@@ -10,7 +10,7 @@
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Dela+Gothic+One&amp;display=swap">
   <style>
     .hit::after { content: ''; position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
     * { scrollbar-width: none; -ms-overflow-style: none; }
@@ -23,7 +23,8 @@
     .fr-label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--t-muted2,#8E8E99); margin: 0 0 10px; }
     .fr-clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .fr-title { font-family: 'Space Grotesk', 'Segoe UI', sans-serif; letter-spacing: -0.01em; }
-  </style>
+    [style*="Dela Gothic"],[class$="-title"]{font-synthesis:none}
+</style>
 </helmet>
 <div data-froot="" style="position: relative; width: 390px; height: 776px; overflow: hidden; background: var(--t-bg,#000000);">
 
@@ -33,7 +34,7 @@
 
 <div style="position: sticky; top: 0; z-index: 5; background: var(--t-bg,#000000); padding-bottom: 10px;">
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 0; height: 55px;">
-      <div class="fr-title" style="font-size: 24px; font-weight: 700;">Fóruns</div>
+      <div class="fr-title" style="font-family: 'Dela Gothic One', sans-serif; font-weight: 400; letter-spacing: -0.02em; font-size: 24px; ">Fóruns</div>
       <button class="hit" type="button" onClick="{{openComposer}}" style="position: relative; height: 38px; padding: 0 14px 0 11px; border: none; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Novo tópico
       </button>

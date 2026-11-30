@@ -10,7 +10,7 @@
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Dela+Gothic+One&amp;display=swap">
   <style>
     .hit::after { content: ''; position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
     * { scrollbar-width: none; -ms-overflow-style: none; box-sizing: border-box; }
@@ -24,7 +24,8 @@
     @keyframes qt-rise { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     .qt-px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
     a { color: #3391FF; } a:hover { color: #66ABFF; }
-  </style>
+    [style*="Dela Gothic"],[class$="-title"]{font-synthesis:none}
+</style>
 </helmet>
 <div onMouseMove="{{hMove}}" onMouseUp="{{hUp}}" onMouseLeave="{{hUp}}" style="position: relative; width: 390px; height: {{rootH}}px; overflow: hidden; background: var(--t-bg2,#09090B); display: flex; flex-direction: column;">
 
@@ -541,7 +542,7 @@
   <sc-if value="{{welcomeOpen}}" hint-placeholder-val="{{false}}">
     <div style="position: absolute; inset: 0; z-index: 40; background: rgba(0,0,0,0.62); display: flex; align-items: center; justify-content: center; padding: 16px;">
       <div role="dialog" aria-modal="true" aria-label="Bem-vindo ao seu quarto" style="width: 100%; max-height: calc(100% - 40px); overflow-y: auto; border-radius: 24px; background: var(--t-card,#18181B); border: 1px solid rgba(var(--t-ink,255,255,255),0.12); box-shadow: 0 24px 60px rgba(0,0,0,0.6); padding: 22px 18px 18px; animation: qt-rise .25s ease;">
-        <div class="qt-title" style="font-size: 22px; font-weight: 700; line-height: 1.15;">Este é o seu quarto</div>
+        <div class="qt-title" style="font-family: 'Dela Gothic One', sans-serif; font-weight: 400; letter-spacing: -0.02em; font-size: 22px; line-height: 1.15;">Este é o seu quarto</div>
         <div style="margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: var(--t-muted,#A1A1AA);">Seu cantinho no Círculo: um lugar para mostrar quem você é e receber os amigos.</div>
         <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px;">
           <sc-for list="{{welcomeItems}}" as="wi" hint-placeholder-count="5">
